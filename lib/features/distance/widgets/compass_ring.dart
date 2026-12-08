@@ -7,12 +7,11 @@ import '../../../l10n/gen/app_localizations.dart';
 import '../../../services/heading_service.dart';
 import '../../../services/navigation_math.dart';
 
-/// Watch-style bezel around the distance: faint ticks that turn with the phone
-/// (orange tick = north) and a glowing dot on the ring where Kenny is, with a
-/// short fading trail behind it.
+/// An invisible circle around the distance with one tiny glowing dot on it
+/// where Kenny is, and a short fading trail while the phone turns.
 ///
 /// With a compass the dot shows where to walk. Without one (no sensor, desktop,
-/// emulator) the bezel stays north-up and the dot shows Kenny's map direction.
+/// emulator) the dot shows Kenny's map direction.
 ///
 /// Pure Flutter drawing (no images, no platform code), identical on iOS.
 class CompassRing extends StatefulWidget {
@@ -47,7 +46,6 @@ class _CompassRingState extends State<CompassRing> {
   bool _needsCalibration = false;
 
   // Unwrapped degrees so tweens always take the short way round.
-  double _dialDeg = 0;
   double _dotDeg = 0;
 
   @override
@@ -85,7 +83,6 @@ class _CompassRingState extends State<CompassRing> {
 
   void _update() {
     final h = _heading ?? 0;
-    _dialDeg = _closest(_dialDeg, -h);
     _dotDeg = _closest(_dotDeg, widget.bearingToKenny - h);
   }
 
@@ -123,9 +120,6 @@ class _CompassRingState extends State<CompassRing> {
             // Dot moves quickly; the trail end follows more slowly, so turning
             // the phone stretches the glow out behind the dot.
             TweenAnimationBuilder<double>(
-              tween: Tween(end: _dialDeg),
-              duration: const Duration(milliseconds: 250),
-              builder: (context, dial, _) => TweenAnimationBuilder<double>(
                 key: const ValueKey('kenny-dot'),
                 tween: Tween(end: _dotDeg),
                 duration: const Duration(milliseconds: 250),
@@ -136,10 +130,9 @@ class _CompassRingState extends State<CompassRing> {
                   curve: Curves.easeOut,
                   builder: (context, tail, _) => CustomPaint(
                     size: Size.square(d),
-                    painter: _RingPainter(dialDeg: dial, dotDeg: dot, tailDeg: tail, color: widget.color),
+                    painter: _RingPainter(dotDeg: dot, tailDeg: tail, color: widget.color),
                   ),
                 ),
-              ),
             ),
             SizedBox(
               width: d * 0.74,
@@ -162,9 +155,8 @@ class _CompassRingState extends State<CompassRing> {
 }
 
 class _RingPainter extends CustomPainter {
-  _RingPainter({required this.dialDeg, required this.dotDeg, required this.tailDeg, required this.color});
+  _RingPainter({required this.dotDeg, required this.tailDeg, required this.color});
 
-  final double dialDeg;
   final double dotDeg;
   final double tailDeg;
   final Color color;
@@ -179,21 +171,6 @@ class _RingPainter extends CustomPainter {
     Offset at(double deg, double radius) {
       final a = deg * math.pi / 180;
       return c + Offset(math.sin(a), -math.cos(a)) * radius;
-    }
-
-    // Bezel: 60 faint ticks, every 5th a bit longer, north in orange.
-    final tick = Paint()..strokeCap = StrokeCap.round;
-    for (var i = 0; i < 60; i++) {
-      final deg = dialDeg + i * 6;
-      final north = i == 0;
-      final major = i % 5 == 0;
-      final len = north ? 11.0 : (major ? 8.0 : 4.5);
-      tick
-        ..strokeWidth = north ? 2.2 : (major ? 1.6 : 1.1)
-        ..color = north
-            ? color.withValues(alpha: 0.7)
-            : Colors.white.withValues(alpha: major ? 0.16 : 0.07);
-      canvas.drawLine(at(deg, r), at(deg, r - len), tick);
     }
 
     // Trail: from the lagging end to the dot. It only exists while the dot
@@ -230,5 +207,5 @@ class _RingPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_RingPainter old) =>
-      old.dialDeg != dialDeg || old.dotDeg != dotDeg || old.tailDeg != tailDeg || old.color != color;
+      old.dotDeg != dotDeg || old.tailDeg != tailDeg || old.color != color;
 }
