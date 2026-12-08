@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -7,6 +7,8 @@ import '../../services/location_service.dart';
 import '../../services/audio_service.dart';
 import '../../services/unit_converter.dart';
 import '../../services/settings_service.dart';
+import '../../services/ads_service.dart';
+import '../../config/constants.dart';
 import '../../config/distance_messages.dart';
 import '../about/about_screen.dart';
 import 'widgets/animated_distance.dart';
@@ -81,6 +83,7 @@ class _DistanceScreenState extends State<DistanceScreen> {
     final prefs = await SharedPreferences.getInstance();
     final hasOpenedBefore = prefs.getBool('has_opened_before') ?? false;
 
+    if (!mounted) return;
     setState(() {
       _isFirstOpen = !hasOpenedBefore;
     });
@@ -90,17 +93,21 @@ class _DistanceScreenState extends State<DistanceScreen> {
       await prefs.setBool('has_opened_before', true);
     }
 
-    // If not first open, start timer to show ad after 30 seconds
+    // No ads (and no consent prompt) on the very first launch, so the GDPR
+    // form never collides with the location permission dialog. On later
+    // launches: consent check + SDK init now, banner after 30 seconds.
     if (!_isFirstOpen) {
+      adsService.init();
       _adTimer = Timer(const Duration(seconds: 30), () {
         _loadAd();
       });
     }
   }
 
-  void _loadAd() {
-    // Production ad unit ID
-    const adUnitId = 'ca-app-pub-1987794856464100/5192066510';
+  Future<void> _loadAd() async {
+    final adUnitId = AdConfig.bannerUnitId;
+    if (adUnitId == null) return; // No ad unit configured for this platform
+    if (!await adsService.ready || !mounted) return; // No consent / SDK not ready
 
     _bannerAd = BannerAd(
       adUnitId: adUnitId,
@@ -116,6 +123,7 @@ class _DistanceScreenState extends State<DistanceScreen> {
         },
         onAdFailedToLoad: (ad, error) {
           ad.dispose();
+          _bannerAd = null;
         },
       ),
     );

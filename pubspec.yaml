@@ -1,7 +1,7 @@
 name: where_is_kenny
 description: "Find Kenny from South Park! Distance tracker, soundboard, and 3D model explorer."
 publish_to: 'none'
-version: 1.0.0+19
+version: 1.0.1+20
 
 environment:
   sdk: ^3.10.4
@@ -9,10 +9,10 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  cupertino_icons: ^1.0.8
+  cupertino_icons: ^2.0.0
 
   # Location & Maps
-  geolocator: ^13.0.2
+  geolocator: ^14.2.0
 
   # Audio
   audioplayers: ^6.1.0
@@ -21,14 +21,8 @@ dependencies:
   model_viewer_plus: ^1.8.1
 
   # State Management
-  provider: ^6.1.2
-
   # Utilities
-  intl: ^0.20.2
-
   # HTTP for potential remote content
-  http: ^1.2.2
-
   # Settings persistence
   shared_preferences: ^2.3.5
 
@@ -36,7 +30,8 @@ dependencies:
   url_launcher: ^6.3.0
 
   # Ads
-  google_mobile_ads: ^5.2.0
+  google_mobile_ads: ^9.2.0
+  material_ui: ^1.13.0
 
 dev_dependencies:
   flutter_test:
@@ -65,7 +60,7 @@ flutter_native_splash:
   android_gravity: center  # Center image without fill scaling
   ios_content_mode: center  # iOS: center without scaling
   web_image_mode: center  # Web: center the image
-  fullscreen: true
+  fullscreen: false  # edge-to-edge (Android 15+); fullscreen flag is deprecated
   android: true
   ios: true
   web: true

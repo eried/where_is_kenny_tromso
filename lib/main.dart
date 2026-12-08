@@ -1,27 +1,30 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
-import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'app.dart';
 import 'services/settings_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // Initialize AdMob
-  await MobileAds.instance.initialize();
-
-  // Initialize settings
+  // Initialize settings (fast, local)
   await settingsService.init();
+
+  // AdMob is NOT initialized here any more. Awaiting MobileAds.initialize()
+  // before runApp delayed the first frame and caused "Input dispatching timed
+  // out (No focused window)" startup ANRs (Play Console, Galaxy A13).
+  // See AdsService - started from DistanceScreen after the UI is up.
 
   // Orientation will be set per-device in the app widget
 
-  // Set system UI style
+  // Edge-to-edge mode (Android 15+ requirement). System bars stay transparent;
+  // icon brightness is the only thing we control directly here.
+  SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
   SystemChrome.setSystemUIOverlayStyle(
     const SystemUiOverlayStyle(
-      statusBarColor: Colors.transparent,
       statusBarIconBrightness: Brightness.light,
-      systemNavigationBarColor: Color(0xFF0f0f1a),
+      statusBarBrightness: Brightness.dark,
       systemNavigationBarIconBrightness: Brightness.light,
+      systemNavigationBarContrastEnforced: false,
     ),
   );
 

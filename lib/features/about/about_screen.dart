@@ -1,6 +1,8 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
+import '../../services/ads_service.dart';
 
 class AboutScreen extends StatefulWidget {
   const AboutScreen({super.key});
@@ -12,11 +14,15 @@ class AboutScreen extends StatefulWidget {
 class _AboutScreenState extends State<AboutScreen> {
   bool _locationRevealed = false;
 
-  Future<void> _launchUrl(String url) async {
+  /// Returns true if the URL was opened.
+  Future<bool> _launchUrl(String url) async {
     final uri = Uri.parse(url);
-    if (await canLaunchUrl(uri)) {
-      await launchUrl(uri, mode: LaunchMode.externalApplication);
-    }
+    try {
+      if (await canLaunchUrl(uri)) {
+        return await launchUrl(uri, mode: LaunchMode.externalApplication);
+      }
+    } catch (_) {}
+    return false;
   }
 
   void _showRevealConfirmation() {
@@ -437,6 +443,24 @@ class _AboutScreenState extends State<AboutScreen> {
                 ],
               ),
             ),
+            // Ad consent: Google requires EEA users to be able to change it.
+            FutureBuilder<bool>(
+              future: adsService.isPrivacyOptionsRequired(),
+              builder: (context, snapshot) {
+                if (snapshot.data != true) return const SizedBox.shrink();
+                return Padding(
+                  padding: const EdgeInsets.only(top: 16),
+                  child: TextButton.icon(
+                    onPressed: adsService.showPrivacyOptions,
+                    icon: const Icon(Icons.privacy_tip_outlined, size: 18),
+                    label: const Text('Privacy settings'),
+                    style: TextButton.styleFrom(
+                      foregroundColor: Colors.white.withValues(alpha: 0.6),
+                    ),
+                  ),
+                );
+              },
+            ),
             const SizedBox(height: 16),
           ],
         ),
@@ -477,13 +501,17 @@ class _AboutScreenState extends State<AboutScreen> {
     );
   }
 
-  void _openInMaps() {
-    // Open in device's default map app
-    final url = 'geo:69.705561,18.832721?q=69.705561,18.832721(Kenny)';
-    final webUrl = 'https://www.google.com/maps/search/?api=1&query=69.705561,18.832721';
+  Future<void> _openInMaps() async {
+    const lat = 69.705561, lon = 18.832721;
+    // Native map app first: Apple Maps on iOS, geo: intent on Android.
+    final nativeUrl = defaultTargetPlatform == TargetPlatform.iOS
+        ? 'https://maps.apple.com/?ll=$lat,$lon&q=Kenny'
+        : 'geo:$lat,$lon?q=$lat,$lon(Kenny)';
+    const webUrl = 'https://www.google.com/maps/search/?api=1&query=$lat,$lon';
 
-    // Try geo: URI first (works on Android), fallback to web URL
-    _launchUrl(url).catchError((_) => _launchUrl(webUrl));
+    if (!await _launchUrl(nativeUrl)) {
+      await _launchUrl(webUrl);
+    }
   }
 
   Widget _buildRevealedLocation() {
@@ -687,39 +715,6 @@ class _AboutScreenState extends State<AboutScreen> {
               Icons.open_in_new,
               color: Colors.white.withValues(alpha: 0.5),
               size: 16,
-            ),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildInstagramTag(String tag) {
-    return GestureDetector(
-      onTap: () => _launchUrl('https://www.instagram.com/explore/tags/${tag.replaceAll('#', '').replaceAll('ø', 'o')}/'),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            colors: [
-              Colors.purple.withValues(alpha: 0.3),
-              Colors.pink.withValues(alpha: 0.3),
-              Colors.orange.withValues(alpha: 0.3),
-            ],
-          ),
-          borderRadius: BorderRadius.circular(16),
-          border: Border.all(
-            color: Colors.pink.withValues(alpha: 0.5),
-          ),
-        ),
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(Icons.camera_alt, color: Colors.pink.withValues(alpha: 0.8), size: 14),
-            const SizedBox(width: 6),
-            Text(
-              tag,
-              style: const TextStyle(color: Colors.white, fontSize: 13),
             ),
           ],
         ),

@@ -1,5 +1,5 @@
 import 'dart:convert';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:model_viewer_plus/model_viewer_plus.dart';
 import 'model_part.dart';
@@ -415,7 +415,7 @@ class _ModelViewerScreenState extends State<ModelViewerScreen> {
                                         if (!style) {
                                           style = document.createElement('style');
                                           style.id = 'hide-prompts-style';
-                                          style.textContent = \`
+                                          style.textContent = `
                                             .interaction-prompt,
                                             [part="interaction-prompt"],
                                             .dot, .ring, .finger,
@@ -428,7 +428,7 @@ class _ModelViewerScreenState extends State<ModelViewerScreen> {
                                               visibility: hidden !important;
                                               pointer-events: none !important;
                                             }
-                                          \`;
+                                          `;
                                           shadow.appendChild(style);
                                         }
                                         const prompts = shadow.querySelectorAll('.interaction-prompt, .dot, .ring, .finger, #prompt, .prompt, .pan-target');

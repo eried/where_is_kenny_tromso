@@ -2,6 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 	<dict>
+		<key>CADisableMinimumFrameDurationOnPhone</key>
+		<true/>
 		<key>CFBundleDevelopmentRegion</key>
 		<string>$(DEVELOPMENT_LANGUAGE)</string>
 		<key>CFBundleDisplayName</key>
@@ -24,10 +26,63 @@
 		<string>$(FLUTTER_BUILD_NUMBER)</string>
 		<key>LSRequiresIPhoneOS</key>
 		<true/>
+		<!-- No custom encryption: skips the export-compliance prompt on every TestFlight upload -->
+		<key>ITSAppUsesNonExemptEncryption</key>
+		<false/>
+		<!-- Location (foreground only; the Always key is present only because the geolocator
+	     binary references that API and App Store Connect rejects a missing purpose string) -->
+		<key>NSLocationWhenInUseUsageDescription</key>
+		<string>Where Is Kenny uses your location to show how far you are from the Kenny sculpture in Tromsø.</string>
+		<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+		<string>Where Is Kenny uses your location to show how far you are from the Kenny sculpture in Tromsø. Location is only used while the app is open.</string>
+		<!-- AdMob. TODO(ios): this is Google's public TEST app id. Replace with the real
+	     iOS app id from AdMob (ca-app-pub-1987794856464100~XXXXXXXXXX) before App Store release.
+	     The SDK crashes at launch if this key is missing. -->
+		<key>GADApplicationIdentifier</key>
+		<string>ca-app-pub-3940256099942544~1458002511</string>
+		<key>SKAdNetworkItems</key>
+		<array>
+			<dict>
+				<key>SKAdNetworkIdentifier</key>
+				<string>cstr6suwn9.skadnetwork</string>
+			</dict>
+		</array>
+		<!-- model_viewer_plus serves the 3D model from a localhost server inside a WebView -->
+		<key>io.flutter.embedded_views_preview</key>
+		<true/>
+		<key>NSAppTransportSecurity</key>
+		<dict>
+			<key>NSAllowsLocalNetworking</key>
+			<true/>
+		</dict>
+		<key>UIApplicationSceneManifest</key>
+		<dict>
+			<key>UIApplicationSupportsMultipleScenes</key>
+			<false/>
+			<key>UISceneConfigurations</key>
+			<dict>
+				<key>UIWindowSceneSessionRoleApplication</key>
+				<array>
+					<dict>
+						<key>UISceneClassName</key>
+						<string>UIWindowScene</string>
+						<key>UISceneConfigurationName</key>
+						<string>flutter</string>
+						<key>UISceneDelegateClassName</key>
+						<string>$(PRODUCT_MODULE_NAME).SceneDelegate</string>
+						<key>UISceneStoryboardFile</key>
+						<string>Main</string>
+					</dict>
+				</array>
+			</dict>
+		</dict>
+		<key>UIApplicationSupportsIndirectInputEvents</key>
+		<true/>
 		<key>UILaunchStoryboardName</key>
 		<string>LaunchScreen</string>
 		<key>UIMainStoryboardFile</key>
 		<string>Main</string>
+		<!-- Phones are portrait-only (enforced in app.dart too); iPad allows all orientations -->
 		<key>UISupportedInterfaceOrientations</key>
 		<array>
 			<string>UIInterfaceOrientationPortrait</string>
@@ -39,23 +94,7 @@
 			<string>UIInterfaceOrientationLandscapeLeft</string>
 			<string>UIInterfaceOrientationLandscapeRight</string>
 		</array>
-		<key>CADisableMinimumFrameDurationOnPhone</key>
-		<true/>
-		<key>UIApplicationSupportsIndirectInputEvents</key>
-		<true/>
-		<!-- Location permissions -->
-		<key>NSLocationWhenInUseUsageDescription</key>
-		<string>Where Is Kenny needs your location to calculate distance to Kenny's figure in Norway.</string>
-		<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-		<string>Where Is Kenny needs your location to calculate distance to Kenny's figure in Norway, even in background.</string>
-		<key>NSLocationAlwaysUsageDescription</key>
-		<string>Where Is Kenny needs your location to calculate distance to Kenny's figure in Norway.</string>
-		<!-- Microphone (if needed for audio) -->
-		<key>NSMicrophoneUsageDescription</key>
-		<string>This app may need microphone access for audio features.</string>
 		<key>UIStatusBarHidden</key>
-		<true/>
-		<key>UIViewControllerBasedStatusBarAppearance</key>
 		<false/>
 	</dict>
 </plist>

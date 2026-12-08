@@ -1,3 +1,5 @@
+import 'package:flutter/foundation.dart';
+
 /// Kenny's location in Tromsoe, Norway
 class KennyLocation {
   static const double latitude = 69.705561;
@@ -5,6 +7,36 @@ class KennyLocation {
   static const double altitude = 488.8; // meters
 
   KennyLocation._();
+}
+
+/// AdMob configuration per platform.
+///
+/// iOS: create an iOS app in AdMob, then fill in [_iosBannerUnitId] AND set
+/// GADApplicationIdentifier in ios/Runner/Info.plist. Until then iOS release
+/// builds show no ads (null) and debug builds use Google's official test ads.
+class AdConfig {
+  static const String _androidBannerUnitId =
+      'ca-app-pub-1987794856464100/5192066510';
+  static const String? _iosBannerUnitId = null; // TODO(ios): real unit id
+
+  // Google's public test units - safe to tap during development.
+  static const String _androidTestBanner =
+      'ca-app-pub-3940256099942544/6300978111';
+  static const String _iosTestBanner = 'ca-app-pub-3940256099942544/2934735716';
+
+  static String? get bannerUnitId {
+    if (kIsWeb) return null;
+    switch (defaultTargetPlatform) {
+      case TargetPlatform.android:
+        return kDebugMode ? _androidTestBanner : _androidBannerUnitId;
+      case TargetPlatform.iOS:
+        return kDebugMode ? _iosTestBanner : _iosBannerUnitId;
+      default:
+        return null;
+    }
+  }
+
+  AdConfig._();
 }
 
 /// App configuration
