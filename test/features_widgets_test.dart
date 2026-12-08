@@ -4,7 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:where_is_kenny/features/distance/widgets/compass_arrow.dart';
+import 'package:where_is_kenny/features/distance/widgets/compass_ring.dart';
 import 'package:where_is_kenny/features/distance/widgets/found_kenny_celebration.dart';
 import 'package:where_is_kenny/features/distance/widgets/hot_cold_badge.dart';
 import 'package:where_is_kenny/services/heading_service.dart';
@@ -18,78 +18,79 @@ Widget wrap(Widget w) => MaterialApp(
       home: Scaffold(body: Center(child: w)),
     );
 
-String caption(WidgetTester t) =>
-    t.widget<Text>(find.byKey(const ValueKey('compass-caption'))).data!;
+/// Spoken description (angles are never printed on screen).
+bool says(WidgetTester t, String text) =>
+    find.bySemanticsLabel(RegExp(RegExp.escape(text))).evaluate().isNotEmpty;
 
-double arrowTurns(WidgetTester t) => t
-    .widget<AnimatedRotation>(find.byKey(const ValueKey('kenny-arrow')))
-    .turns;
+double dotDeg(WidgetTester t) => t
+    .widget<TweenAnimationBuilder<double>>(find.byKey(const ValueKey('kenny-dot')))
+    .tween
+    .end!;
+
+Widget ring({double bearing = 0, Stream<HeadingReading>? headings}) => CompassRing(
+      bearingToKenny: bearing,
+      diameter: 280,
+      headings: headings,
+      child: const Text('355 m'),
+    );
 
 void main() {
-  group('CompassArrow', () {
-    testWidgets('no compass: shows map direction, arrow points at bearing', (t) async {
-      await t.pumpWidget(wrap(const CompassArrow(bearingToKenny: 90, color: Colors.orange)));
-      expect(caption(t), 'Kenny is to the E');
-      expect(arrowTurns(t), closeTo(0.25, 1e-9));
+  group('CompassRing', () {
+    testWidgets('no compass: dot at the map bearing, number inside, no angle text', (t) async {
+      final h = t.ensureSemantics();
+      await t.pumpWidget(wrap(ring(bearing: 90)));
+      expect(find.text('355 m'), findsOneWidget);
+      expect(dotDeg(t), closeTo(90, 1e-9));
+      expect(says(t, 'Kenny is to the E'), isTrue);
+      expect(find.textContaining('°'), findsNothing);
+      h.dispose();
     });
 
-    testWidgets('with compass: tells you which way to turn', (t) async {
+    testWidgets('with compass: dot shows where to walk', (t) async {
+      final h = t.ensureSemantics();
       final c = StreamController<HeadingReading>();
-      await t.pumpWidget(wrap(CompassArrow(
-        bearingToKenny: 90,
-        color: Colors.orange,
-        headings: c.stream,
-      )));
+      await t.pumpWidget(wrap(ring(bearing: 90, headings: c.stream)));
 
       c.add(const HeadingReading(0)); // facing north, Kenny east
       await t.pump();
-      expect(caption(t), 'Turn right 90° · E');
-      expect(arrowTurns(t), closeTo(0.25, 1e-9));
+      expect(dotDeg(t), closeTo(90, 1e-9));
+      expect(says(t, 'Turn right 90° · E'), isTrue);
 
-      // Turn to face Kenny (smoothed, so feed a few readings)
       for (var i = 0; i < 30; i++) {
         c.add(const HeadingReading(85));
         await t.pump();
       }
-      expect(caption(t), 'Straight ahead · E');
-      expect((arrowTurns(t) * 360).abs(), lessThan(10));
+      expect(dotDeg(t).abs(), lessThan(10));
+      expect(says(t, 'Straight ahead · E'), isTrue);
+      expect(find.textContaining('°'), findsNothing);
       await c.close();
+      h.dispose();
     });
 
-    testWidgets('arrow takes the short way round when crossing north', (t) async {
+    testWidgets('dot takes the short way round when crossing north', (t) async {
       final c = StreamController<HeadingReading>();
-      await t.pumpWidget(wrap(CompassArrow(
-        bearingToKenny: 0,
-        color: Colors.orange,
-        headings: c.stream,
-      )));
+      await t.pumpWidget(wrap(ring(bearing: 0, headings: c.stream)));
       c.add(const HeadingReading(10));
       await t.pump();
-      final before = arrowTurns(t) * 360; // -10
+      final before = dotDeg(t); // -10
       for (var i = 0; i < 30; i++) {
         c.add(const HeadingReading(350));
         await t.pump();
       }
-      final after = arrowTurns(t) * 360; // +10, not 370 or -350
       expect(before, closeTo(-10, 0.5));
-      expect(after, closeTo(10, 1));
+      expect(dotDeg(t), closeTo(10, 1)); // not 370 or -350
       await c.close();
     });
 
     testWidgets('asks for calibration when the compass is unsure', (t) async {
       final c = StreamController<HeadingReading>();
-      await t.pumpWidget(wrap(CompassArrow(
-        bearingToKenny: 0,
-        color: Colors.orange,
-        headings: c.stream,
-      )));
+      await t.pumpWidget(wrap(ring(headings: c.stream)));
       c.add(const HeadingReading(0, accuracy: 45));
       await t.pump();
       expect(find.textContaining('figure 8'), findsOneWidget);
       await c.close();
     });
   });
-
   testWidgets('HotColdBadge shows warmer/colder and keeps its height', (t) async {
     await t.pumpWidget(wrap(const HotColdBadge(trend: Trend.none)));
     final h0 = t.getSize(find.byType(HotColdBadge)).height;

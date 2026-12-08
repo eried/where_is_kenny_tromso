@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:math' as math;
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:geolocator/geolocator.dart';
@@ -14,7 +15,7 @@ import '../../config/distance_messages.dart';
 import '../about/about_screen.dart';
 import 'widgets/animated_distance.dart';
 import 'widgets/proximity_beeper.dart';
-import 'widgets/compass_arrow.dart';
+import 'widgets/compass_ring.dart';
 import 'widgets/hot_cold_badge.dart';
 import 'widgets/found_kenny_celebration.dart';
 import '../../services/heading_service.dart';
@@ -546,55 +547,36 @@ class _DistanceScreenState extends State<DistanceScreen> {
               Expanded(
                 child: LayoutBuilder(
                   builder: (context, box) {
-                    final arrowWanted =
-                        !isTooFar && distance >= 5 && _currentDistance != null;
-                    final showArrow = arrowWanted && box.maxHeight > 240;
-                    final compactArrow = arrowWanted && !showArrow;
+                    // The ring wraps the number; message + badge need ~130 px.
+                    final ringDiameter =
+                        math.min(box.maxWidth - 8, box.maxHeight - 130).clamp(0.0, 340.0);
+                    final showRing = !isTooFar &&
+                        distance >= 5 &&
+                        _currentDistance != null &&
+                        ringDiameter >= 170;
+                    final number = FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: isTooFar
+                          ? _buildTooFarMessage()
+                          : AnimatedDistanceDisplayFancy(
+                              distanceMeters: distance,
+                              unitSystem: _unitSystem,
+                            ),
+                    );
                     return Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        if (showArrow) ...[
-                          CompassArrow(
+                        // Main distance display (inside the compass ring when
+                        // there is room) or the "too far" message.
+                        if (showRing)
+                          CompassRing(
                             bearingToKenny: _currentDistance!.bearingToKenny,
-                            color: const Color(0xFFFF6B35),
+                            diameter: ringDiameter,
                             headings: _headings,
-                            size: (box.maxHeight * 0.26).clamp(64.0, 124.0),
-                          ),
-                          const SizedBox(height: 8),
-                        ],
-                        // Main distance display or "too far" message. On very
-                        // short screens the arrow sits next to the number.
-                        Flexible(
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              if (compactArrow) ...[
-                                FittedBox(
-                                  fit: BoxFit.scaleDown,
-                                  child: CompassArrow(
-                                    bearingToKenny: _currentDistance!.bearingToKenny,
-                                    color: const Color(0xFFFF6B35),
-                                    headings: _headings,
-                                    size: 64,
-                                    compact: true,
-                                  ),
-                                ),
-                                const SizedBox(width: 12),
-                              ],
-                              Flexible(
-                                child: FittedBox(
-                                  fit: BoxFit.scaleDown,
-                                  child: isTooFar
-                                      ? _buildTooFarMessage()
-                                      : AnimatedDistanceDisplayFancy(
-                                          distanceMeters: distance,
-                                          unitSystem: _unitSystem,
-                                        ),
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
+                            child: number,
+                          )
+                        else
+                          Flexible(child: number),
                         const SizedBox(height: 16),
                         // Direction indicator with random message
                         AnimatedSwitcher(
