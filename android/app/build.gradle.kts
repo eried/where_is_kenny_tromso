@@ -51,6 +51,10 @@ android {
             applicationIdSuffix = ".dev"
             manifestPlaceholders["appLabel"] = "Kenny DEV"
         }
+        maybeCreate("profile").apply {
+            applicationIdSuffix = ".dev"
+            manifestPlaceholders["appLabel"] = "Kenny DEV"
+        }
         release {
             manifestPlaceholders["appLabel"] = "Where Is Kenny"
             proguardFiles(
