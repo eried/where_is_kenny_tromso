@@ -168,7 +168,7 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get takeSelfie => 'Maak selfie';
+  String get takeSelfie => 'Selfie maken';
 
   @override
   String get share => 'Delen';
@@ -237,7 +237,7 @@ class AppLocalizationsNl extends AppLocalizations {
       'Het mysterie werd opgelost toen de maker zich meldde. Erwin Ried, een Chileense software-engineer die in Tromsø woont, had het beeld gemaakt.\n\nKenny moest eerder dan gepland \"uit de kast komen\" toen een lokale krant een oude Reddit-post over de bouw van het beeld ontdekte. De post zorgde voor een onverwachte culturele kloof. Amerikanen hadden kritiek op een beeld in de ongerepte natuur, terwijl Noren het enthousiast omarmden. Sommige Noren vonden zelfs dat Kenny \"beriker naturen\" (de natuur verrijkt) en het berglandschap karakter geeft.\n\nOp de vraag waarom Kenny, legde Erwin uit:\n\"South Park is mijn favoriete serie! Ik vind dat Kenny en Tromsø goed bij elkaar passen. Hij gaat genieten van de sneeuw, het noorderlicht (nordlys) en nog veel meer.\"\n\nSamen met zijn vriend Cristophe Dierick droeg Erwin het Kenny-beeld van 14 kg de Finnlandsfjellet op.';
 
   @override
-  String get creationTitle => 'De creatie';
+  String get creationTitle => 'Hoe het gemaakt is';
 
   @override
   String get creationBody =>
@@ -344,23 +344,23 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get msgMediumFar =>
-      'Nu schiet het op!\nKenny begint er zin in te krijgen!\nNiet slecht! Ga zo door!\nJe kunt dit joggen in... een tijdje.\nDe berglucht komt dichterbij!\nKenny: \'Ik geloof dat ik voetstappen hoor!\'\nJe boekt vooruitgang, kampioen!\nHet beeld wacht op zijn bezoeker!\nEen stevige wandeling... van een paar uur.\nKenny poetst zijn capuchon voor je op!\nJe bent officieel \'in de buurt\'!\nLokale GPS: \'Warmer!\'\nKenny ruikt je vastberadenheid bijna.\nHet aftellen is begonnen!';
+      'Nu schiet het op!\nKenny begint er zin in te krijgen!\nNiet slecht! Ga zo door!\nJoggen kan ook... duurt alleen even.\nDe berglucht komt dichterbij!\nKenny: \'Ik geloof dat ik voetstappen hoor!\'\nJe boekt vooruitgang, kampioen!\nHet beeld wacht op zijn bezoeker!\nEen stevige wandeling... van een paar uur.\nKenny poetst zijn capuchon voor je op!\nJe bent officieel \'in de buurt\'!\nLokale GPS: \'Warmer!\'\nKenny ruikt je vastberadenheid bijna.\nHet aftellen is begonnen!';
 
   @override
   String get msgGettingCloser =>
-      'Warmer...\nKenny voelt een verstoring in de Force!\nJe bent in de buurt!\nNiet ver meer, doorgaan!\nDe laatste etappe komt eraan!\nKenny: \'Mmmph mmph!\' (Dat is enthousiasme)\nJe zou dit kunnen sprinten! Niet doen, maar het kan.\nBijna op roepafstand!\nDe berg is daar!\nKenny doet een dansje!\nJe voelt die 14 kg ABS-plastic al bijna!\nNu wordt het echt!\nDe legende wacht!\nEindbaas-terrein!\nKenny wordt zenuwachtig van de spanning!\nJe queeste is bijna voltooid!';
+      'Warmer...\nKenny voelt een verstoring in de Force!\nJe bent in de buurt!\nNiet ver meer, doorgaan!\nDe laatste etappe komt eraan!\nKenny: \'Mmmph mmph!\' (Dat is enthousiasme)\nSprinten kan! Niet doen, maar het kan.\nBijna op roepafstand!\nDe berg ligt recht voor je!\nKenny doet een dansje!\nJe voelt die 14 kg ABS-plastic al bijna!\nNu wordt het echt!\nDe legende wacht!\nEindbaas-terrein!\nKenny wordt zenuwachtig van de spanning!\nJe queeste is bijna voltooid!';
 
   @override
   String get msgPrettyClose =>
-      'Zo dichtbij! Kenny is in de buurt!\nJullie zijn nu praktisch buren!\nNog maar een klein stukje lopen!\nKenny: \'Ik hoor je telefoon!\'\nDe oranje parka is dichtbij...\nMisschien zie je al iets goud glinsteren!\nBijna tijd voor een selfie!\nKenny zet zijn beste pose klaar!\nDe stenen kring wacht!\nNet over die heuvel... misschien.\nWat een arctische workout!\nKenny\'s hart zou sneller kloppen als hij er een had!\nHet moment komt eraan!\nCheck de batterij van je camera!\nJe zit in de laatste etappe!';
+      'Zo dichtbij! Kenny is in de buurt!\nJullie zijn nu praktisch buren!\nNog maar een klein stukje lopen!\nKenny: \'Ik hoor je telefoon!\'\nDe oranje parka is dichtbij...\nMisschien zie je al iets goud glinsteren!\nBijna tijd voor een selfie!\nKenny zet zijn beste pose klaar!\nDe stenen kring wacht!\nNet over die heuvel... misschien.\nWat een arctische workout!\nKenny\'s hart zou sneller kloppen als hij er één had!\nHet moment komt eraan!\nCheck de batterij van je camera!\nJe zit in de laatste etappe!';
 
   @override
   String get msgVeryClose =>
-      'Kijk om je heen, Kenny is dichtbij!\nKenny kan je waarschijnlijk al zien!\nTijd om te gaan zoeken!\nDe oranje figuur wacht!\nJe bent er zo goed als!\nKenny: \'Hier ben ik!\'\nZie je de stenen al?\nDe heilige grond is nabij!\nFotomoment in aantocht!\nKenny zwaait! (Niet echt, hij is van plastic)\nOgen open voor oranje!\nHet mysterie ontrafelt zich!\nJe schrijft geschiedenis!\nHet beeld is binnen handbereik!\nKenny doet zijn beste standbeeld-imitatie!\nBijna aanraakafstand!';
+      'Kijk om je heen, Kenny is dichtbij!\nKenny kan je waarschijnlijk al zien!\nTijd om te gaan zoeken!\nDe oranje figuur wacht!\nJe bent er zo goed als!\nKenny: \'Hier ben ik!\'\nZie je de stenen al?\nDe heilige grond is nabij!\nFotomoment in aantocht!\nKenny zwaait! (Niet echt, hij is van plastic)\nOgen open voor oranje!\nHet mysterie ontrafelt zich!\nJe schrijft geschiedenis!\nHet beeld is binnen handbereik!\nKenny doet zijn beste standbeeld-imitatie!\nBijna binnen aanraakafstand!';
 
   @override
   String get msgAlmostThere =>
-      'Je bent ZO DICHTBIJ!\nKenny staat daar!\nNog een paar stappen!\nZie je het oranje?!\nDE LEGENDE IS NABIJ!\nKenny: \'MMMPH MMPH MMPH!\'\nDe overwinning is nabij!\nJe queeste is bijna voltooid!\nDe 14 kg glorie wacht!\nStenen kring gespot?\nKenny doet een vreugdedansje!\nPrestatie bijna ontgrendeld!\nDe profetie komt uit!\nLaatste nadering!\nBereid je voor op geweldigheid!';
+      'Je bent ZO DICHTBIJ!\nKenny staat daar!\nNog een paar stappen!\nZie je het oranje?!\nDE LEGENDE IS NABIJ!\nKenny: \'MMMPH MMPH MMPH!\'\nDe overwinning is nabij!\nJe queeste is bijna voltooid!\nDe 14 kg glorie wacht!\nStenen kring gespot?\nKenny doet een vreugdedansje!\nPrestatie bijna ontgrendeld!\nDe profetie komt uit!\nDe laatste loodjes!\nBereid je voor op iets geweldigs!';
 
   @override
   String get msgSoClose =>
@@ -368,5 +368,5 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get msgYouMadeIt =>
-      'JE BENT ER ZO GOED ALS!\nGEEF KENNY EEN KNUFFEL!\nPRESTATIE ONTGRENDELD: KENNY GEVONDEN!\nJE HEBT HET GEDAAN! ECHT WAAR!\nKenny: \'Mmmph!\' (Welkom!)\nDe stenen kring heet je welkom!\n14 kg glorieus ABS-plastic!\nJe hebt de arctische Kenny gevonden!\nDit is het moment!\nHet mysterieuze beeld onthult zich!\nMaak ALLE foto\'s!\nKenny waardeert je toewijding!\nStatus arctische legende: BEHAALD!\nJe bent nu deel van het verhaal!\nKenny heeft op je gewacht!\nDe reis was het waard!\nVergeet geen foto te maken!\nKenny: *blije gedempte geluiden*\nJe hebt de pelgrimstocht volbracht!\nLEGENDARISCH!';
+      'JE BENT ER ZO GOED ALS!\nGEEF KENNY EEN KNUFFEL!\nPRESTATIE ONTGRENDELD: KENNY GEVONDEN!\nJE HEBT HET GEFLIKT! ECHT WAAR!\nKenny: \'Mmmph!\' (Welkom!)\nDe stenen kring heet je welkom!\n14 kg glorieus ABS-plastic!\nJe hebt de arctische Kenny gevonden!\nDit is het moment!\nHet mysterieuze beeld onthult zich!\nMaak ALLE foto\'s!\nKenny waardeert je toewijding!\nStatus arctische legende: BEHAALD!\nJe bent nu deel van het verhaal!\nKenny heeft op je gewacht!\nDe reis was het waard!\nVergeet geen foto te maken!\nKenny: *blije gedempte geluiden*\nJe hebt de pelgrimstocht volbracht!\nLEGENDARISCH!';
 }

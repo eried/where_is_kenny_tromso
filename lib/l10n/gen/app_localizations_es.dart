@@ -108,10 +108,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get accuracyLabel => 'Precisión (m)';
 
   @override
-  String get soundOn => 'Sonido SÍ';
+  String get soundOn => 'Con sonido';
 
   @override
-  String get soundOff => 'Sonido NO';
+  String get soundOff => 'Sin sonido';
 
   @override
   String get tooFarTitle => '¡Estás demasiado lejos!';
@@ -120,7 +120,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tooFarSubtitle => 'Acércate a Noruega';
 
   @override
-  String get youFoundKenny => '¡ENCONTRASTE A KENNY!';
+  String get youFoundKenny => '¡HAS ENCONTRADO A KENNY!';
 
   @override
   String get cardinals => 'N,NE,E,SE,S,SO,O,NO';
@@ -146,7 +146,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get compassCalibrate => 'Brújula dudosa: mueve el móvil haciendo un 8';
+  String get compassCalibrate =>
+      'Brújula imprecisa: mueve el móvil dibujando un 8';
 
   @override
   String compassSemantics(String caption) {
@@ -160,7 +161,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get colder => 'Frío…';
 
   @override
-  String get cardTitle => '¡ENCONTRÉ A KENNY!';
+  String get cardTitle => '¡HE ENCONTRADO A KENNY!';
 
   @override
   String cardVisit(String date, int count) {
@@ -187,7 +188,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get shareCaption =>
-      '¡Encontré a Kenny en Finnlandsfjellet, Tromsø! 🧡';
+      '¡He encontrado a Kenny en Finnlandsfjellet, Tromsø! 🧡';
 
   @override
   String get modelParts => 'Piezas';
@@ -322,7 +323,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get disclaimerBody =>
-      'South Park, Kenny McCormick y todos los personajes y elementos relacionados son marcas comerciales de Comedy Central / Paramount Global.\n\nEste es un proyecto no oficial hecho por fans. Ni esta app ni su creador tienen ninguna afiliación con, autorización de, ni respaldo de Comedy Central, Paramount, South Park Studios, Matt Stone o Trey Parker.\n\nEste proyecto se hizo con cariño y respeto por la serie. No se pretende infringir ningún derecho de autor.';
+      'South Park, Kenny McCormick y todos los personajes y elementos relacionados son marcas comerciales de Comedy Central / Paramount Global.\n\nEste es un proyecto no oficial hecho por fans. Ni esta app ni su creador tienen relación alguna con Comedy Central, Paramount, South Park Studios, Matt Stone ni Trey Parker, ni cuentan con su autorización o respaldo.\n\nEste proyecto se hizo con cariño y respeto por la serie. No se pretende infringir ningún derecho de autor.';
 
   @override
   String get privacyPolicy => 'Política de privacidad';
@@ -336,15 +337,15 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get msgVeryFar =>
-      'Todavía bastante lejos, ¡pero al menos lo intentas!\n¿Estás más o menos cerca de Noruega, quizás?\nKenny casi siente tu presencia... la verdad es que no.\nUn maratonista ya estaría agotado.\n¿Has pensado en teletransportarte?\n¡Te espera un viaje con vistas!\nCaliente, caliente... bueno, geográficamente más frío.\nKenny: «¿Viene alguien? ¿Hola?»\nUn viaje de mil kilómetros empieza con... muchos kilómetros más.\nLlévate algo de picar, esto va para largo.';
+      'Todavía bastante lejos, ¡pero al menos lo intentas!\n¿Estás más o menos cerca de Noruega, quizás?\nKenny casi siente tu presencia... la verdad es que no.\nUn corredor de maratón ya estaría agotado.\n¿Has pensado en teletransportarte?\n¡Te espera un viaje con vistas!\nCaliente, caliente... bueno, geográficamente más frío.\nKenny: «¿Viene alguien? ¿Hola?»\nUn viaje de mil kilómetros empieza con... muchos kilómetros más.\nLlévate algo de picar, esto va para largo.';
 
   @override
   String get msgFar =>
-      'Queda mucho, ¡pero vale la pena!\n¡Sigue, que al final llegas!\nKenny está allá arriba en algún sitio, esperando...\n¡Distancia perfecta para una aventura!\nTómate un café, te queda un buen trecho.\n¡El viento ártico te llama!\nKenny: «Puedo esperar. Soy de plástico».\n¡Vas por buen camino!\nSolo unas cuantas colinas más... y montañas... y fiordos.\n¡Para esto sirven las piernas!\nUna buena caminata nunca le hizo daño a nadie.\nKenny ensaya sus poses para tu llegada.\n¡Las vistas valdrán la pena!\nModo aventura: ACTIVADO';
+      'Queda mucho, ¡pero merece la pena!\n¡Sigue, que al final llegas!\nKenny está allá arriba en algún sitio, esperando...\n¡Distancia perfecta para una aventura!\nTómate un café, te queda un buen trecho.\n¡El viento ártico te llama!\nKenny: «Puedo esperar. Soy de plástico».\n¡Vas por buen camino!\nSolo unas cuantas colinas más... y montañas... y fiordos.\n¡Para esto sirven las piernas!\nUna buena caminata nunca le hizo daño a nadie.\nKenny ensaya sus poses para tu llegada.\n¡Las vistas merecerán la pena!\nModo aventura: ACTIVADO';
 
   @override
   String get msgMediumFar =>
-      '¡Esto va avanzando!\n¡Kenny empieza a emocionarse!\n¡Nada mal! ¡Sigue así!\nPodrías ir trotando en... un buen rato.\n¡El aire de montaña está cada vez más cerca!\nKenny: «¡Creo que oigo pasos!»\n¡Vas progresando, campeón!\n¡La estatua espera a su visitante!\nUn paseo ligero... de varias horas.\n¡Kenny está sacándole brillo a su capucha para ti!\n¡Ya estás oficialmente «por la zona»!\nGPS local: «¡Caliente!»\nKenny casi puede oler tu determinación.\n¡Empieza la cuenta atrás!';
+      '¡Esto va avanzando!\n¡Kenny empieza a emocionarse!\n¡Nada mal! ¡Sigue así!\nPodrías llegar corriendo en... un buen rato.\n¡El aire de montaña está cada vez más cerca!\nKenny: «¡Creo que oigo pasos!»\n¡Vas progresando, campeón!\n¡La estatua espera a su visitante!\nUn paseo ligero... de varias horas.\n¡Kenny está sacándole brillo a su capucha para ti!\n¡Ya estás oficialmente «por la zona»!\nGPS local: «¡Caliente!»\nKenny casi puede oler tu determinación.\n¡Empieza la cuenta atrás!';
 
   @override
   String get msgGettingCloser =>
@@ -356,7 +357,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get msgVeryClose =>
-      '¡Mira a tu alrededor, Kenny está cerca!\n¡Kenny seguramente ya te ve!\n¡Hora de empezar a buscar!\n¡La figura naranja te espera!\n¡Ya casi estás!\nKenny: «¡Aquí!»\n¿Ves las piedras?\n¡El lugar sagrado está cerca!\n¡Se acerca la foto!\n¡Kenny te saluda! (No, es de plástico)\n¡Busca algo naranja!\n¡El misterio se revela!\n¡Estás haciendo historia!\n¡La estatua está a tu alcance!\n¡Kenny hace su mejor imitación de estatua!\n¡Casi lo puedes tocar!';
+      '¡Mira a tu alrededor, Kenny está cerca!\n¡Kenny seguramente ya te ve!\n¡Hora de empezar a buscar!\n¡La figura naranja te espera!\n¡Ya casi estás!\nKenny: «¡Aquí!»\n¿Ves las piedras?\n¡El lugar sagrado está cerca!\n¡Se acerca la foto!\n¡Kenny te saluda! (Bueno, no, es de plástico)\n¡Busca algo naranja!\n¡El misterio se revela!\n¡Estás haciendo historia!\n¡La estatua está a tu alcance!\n¡Kenny hace su mejor imitación de estatua!\n¡Casi lo puedes tocar!';
 
   @override
   String get msgAlmostThere =>
@@ -364,9 +365,9 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get msgSoClose =>
-      '¡AHÍ MISMO!\n¡KENNY ESTÁ LITERALMENTE AHÍ!\n¡DATE LA VUELTA!\n¡PUEDES TOCARLO!\n¡HA LLEGADO EL MOMENTO!\nKenny: *ruidos de plástico emocionado*\n¡META A LA VISTA!\n¡HORA DEL BAILE DE LA VICTORIA!\n¡LA LEYENDA ESTÁ ANTE TI!\n¡14 KG DE ARTE PURO!\n¡HAZ LA FOTO!\n¡DISFRUTA DE LA GLORIA!\n¡LO ENCONTRASTE!\n¡MISIÓN CUMPLIDA!\n¡KENNY LO APRUEBA!';
+      '¡AHÍ MISMO!\n¡KENNY ESTÁ LITERALMENTE AHÍ!\n¡DATE LA VUELTA!\n¡PUEDES TOCARLO!\n¡HA LLEGADO EL MOMENTO!\nKenny: *ruidos de plástico emocionado*\n¡META A LA VISTA!\n¡HORA DEL BAILE DE LA VICTORIA!\n¡LA LEYENDA ESTÁ ANTE TI!\n¡14 KG DE ARTE PURO!\n¡HAZ LA FOTO!\n¡DISFRUTA DE LA GLORIA!\n¡LO HAS ENCONTRADO!\n¡MISIÓN CUMPLIDA!\n¡KENNY LO APRUEBA!';
 
   @override
   String get msgYouMadeIt =>
-      '¡YA PRÁCTICAMENTE ESTÁS!\n¡DALE UN ABRAZO A KENNY!\nLOGRO DESBLOQUEADO: ¡KENNY ENCONTRADO!\n¡LO LOGRASTE! ¡DE VERDAD LO LOGRASTE!\nKenny: «¡Mmmph!» (¡Bienvenido!)\n¡El círculo de piedras te da la bienvenida!\n¡14 kg de gloria en plástico ABS!\n¡Encontraste al Kenny del Ártico!\n¡Este es el momento!\n¡La misteriosa estatua se revela!\n¡Haz TODAS las fotos!\n¡Kenny valora tu dedicación!\nEstatus de leyenda ártica: ¡CONSEGUIDO!\n¡Ahora eres parte de la historia!\n¡Kenny te estaba esperando!\n¡El viaje valió la pena!\n¡No olvides hacer una foto!\nKenny: *sonidos ahogados de felicidad*\n¡Completaste la peregrinación!\n¡LEGENDARIO!';
+      '¡YA PRÁCTICAMENTE ESTÁS!\n¡DALE UN ABRAZO A KENNY!\nLOGRO DESBLOQUEADO: ¡KENNY ENCONTRADO!\n¡LO HAS CONSEGUIDO! ¡DE VERDAD LO HAS CONSEGUIDO!\nKenny: «¡Mmmph!» (¡Bienvenido!)\n¡El círculo de piedras te da la bienvenida!\n¡14 kg de gloria en plástico ABS!\n¡Has encontrado al Kenny del Ártico!\n¡Este es el momento!\n¡La misteriosa estatua se revela!\n¡Haz TODAS las fotos!\n¡Kenny valora tu dedicación!\nEstatus de leyenda ártica: ¡CONSEGUIDO!\n¡Ahora eres parte de la historia!\n¡Kenny te estaba esperando!\n¡El viaje ha merecido la pena!\n¡No olvides hacer una foto!\nKenny: *sonidos ahogados de felicidad*\n¡Has completado la peregrinación!\n¡LEGENDARIO!';
 }

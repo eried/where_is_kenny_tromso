@@ -146,7 +146,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get compassCalibrate =>
-      'Kompassi epävarma: heiluta puhelinta kahdeksikkoa';
+      'Kompassi epävarma: liikuttele puhelinta kahdeksikon muotoisesti';
 
   @override
   String compassSemantics(String caption) {
@@ -164,7 +164,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String cardVisit(String date, int count) {
-    return '$date · käynti #$count';
+    return '$date · $count. käynti';
   }
 
   @override
@@ -186,13 +186,13 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get shareCaption => 'Löysin Kennyn Finnlandsfjelletiltä, Tromsø! 🧡';
+  String get shareCaption => 'Löysin Kennyn Tromsøn Finnlandsfjelletiltä! 🧡';
 
   @override
   String get modelParts => 'Osat';
 
   @override
-  String get modelWireframe => 'Rautalanka';
+  String get modelWireframe => 'Rautalankamalli';
 
   @override
   String modelPrintedIn(String material) {
@@ -226,17 +226,17 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get mysteryBody =>
-      'Heinäkuussa 2025 retkeilijät löysivät Finnlandsfjellet-vuorelta Tromsøssa, Norjassa, jotain epätavallista: kullanhohtoisen pronssinvärisen patsaan huolellisesti asetellun kivikehän keskeltä.\n\nAina Wikestad Sundfær (52) oli kävelyllä koiransa kanssa, kun hän huomasi jotain kiiltävää avoimessa maastossa. Aluksi hän luuli sitä Buddhaksi tai uskonnolliseksi hahmoksi. Mutta piilotetut kasvot ja tunnusomainen huppu paljastivat totuuden: se oli Kenny McCormick South Parkista!\n\nMysteerinen ilmestys päätyi valtakunnallisiin uutisiin ja nousi kesän puheenaiheeksi Pohjois-Norjassa.';
+      'Heinäkuussa 2025 retkeilijät löysivät Finnlandsfjellet-vuorelta Tromsøssä, Norjassa, jotain epätavallista: kullanhohtoisen pronssinvärisen patsaan huolellisesti asetellun kivikehän keskeltä.\n\nAina Wikestad Sundfær (52) oli retkellä koiransa kanssa, kun hän huomasi jotain kiiltävää avoimessa maastossa. Aluksi hän luuli sitä Buddhaksi tai uskonnolliseksi hahmoksi. Mutta piilotetut kasvot ja tunnusomainen huppu paljastivat totuuden: se oli Kenny McCormick South Parkista!\n\nMysteerinen ilmestys päätyi valtakunnallisiin uutisiin ja nousi kesän puheenaiheeksi Pohjois-Norjassa.';
 
   @override
-  String get artistTitle => 'Patsaan takana oleva taiteilija';
+  String get artistTitle => 'Patsaan tekijä';
 
   @override
   String get artistBody =>
-      'Mysteeri ratkesi, kun taiteilija astui esiin. Patsaan oli tehnyt Erwin Ried, Tromsøssa asuva chileläinen ohjelmistoinsinööri.\n\nKennyn piti \"tulla kaapista\" suunniteltua aiemmin, kun paikallislehti löysi vanhan Reddit-julkaisun patsaan rakentamisesta. Julkaisu nosti esiin yllättävän kulttuurieron. Amerikkalaiset arvostelivat patsaan sijoittamista koskemattomaan luontoon, kun taas norjalaiset ottivat sen innolla vastaan. Jotkut norjalaiset jopa väittivät, että Kenny \"beriker naturen\" (rikastuttaa luontoa) ja tuo vuoristomaisemaan luonnetta.\n\nKun Erwiniltä kysyttiin, miksi juuri Kenny, hän selitti:\n\"South Park on lempisarjani! Minusta Kenny ja Tromsø sopivat hyvin yhteen. Hän tulee rakastamaan lunta, revontulia (nordlys) ja paljon muuta.\"\n\nYhdessä ystävänsä Cristophe Dierickin kanssa Erwin kantoi 14-kiloisen Kenny-veistoksen Finnlandsfjelletille.';
+      'Mysteeri ratkesi, kun taiteilija astui esiin. Patsaan oli tehnyt Erwin Ried, Tromsøssä asuva chileläinen ohjelmistoinsinööri.\n\nKennyn piti \"tulla kaapista\" suunniteltua aiemmin, kun paikallislehti löysi vanhan Reddit-julkaisun patsaan rakentamisesta. Julkaisu nosti esiin yllättävän kulttuurieron. Amerikkalaiset arvostelivat patsaan sijoittamista koskemattomaan luontoon, kun taas norjalaiset ottivat sen innolla vastaan. Jotkut norjalaiset jopa väittivät, että Kenny \"beriker naturen\" (rikastuttaa luontoa) ja tuo vuoristomaisemaan luonnetta.\n\nKun Erwiniltä kysyttiin, miksi juuri Kenny, hän selitti:\n\"South Park on lempisarjani! Minusta Kenny ja Tromsø sopivat hyvin yhteen. Hän tulee rakastamaan lunta, revontulia (nordlys) ja paljon muuta.\"\n\nYhdessä ystävänsä Cristophe Dierickin kanssa Erwin kantoi 14-kiloisen Kenny-veistoksen Finnlandsfjelletille.';
 
   @override
-  String get creationTitle => 'Tekovaiheet';
+  String get creationTitle => 'Näin patsas syntyi';
 
   @override
   String get creationBody =>
@@ -299,7 +299,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get visitBody =>
-      'Kenny odottaa sinua! Olitpa South Park -fani, innokas retkeilijä tai luovien taideteosten ystävä, retki Kennyn luo kannattaa.\n\nMuista:\n• Ottaa kuva Kennyn kanssa\n• Kunnioittaa kivikehää\n• Olla jättämättä jälkiä (paitsi jalanjälkiä)\n• Jakaa käyntisi somessa!';
+      'Kenny odottaa sinua! Olitpa South Park -fani, innokas retkeilijä tai luovien taideteosten ystävä, retki Kennyn luo kannattaa.\n\nMuista:\n• Ota kuva Kennyn kanssa\n• Kunnioita kivikehää\n• Älä jätä jälkiä (paitsi jalanjälkiä)\n• Jaa käyntisi somessa!';
 
   @override
   String get creditsTitle => 'Tekijät';
@@ -331,11 +331,11 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get msgTooFar =>
-      'Kenny odottaa sinua Tromsøssa, Norjassa!\nAika varata lento arktiselle alueelle!\nNorja soittaa... vastaatko?\nKenny ei näe sinua täältä edes kiikarilla.\nOlet niin kaukana, että Kenny luulee sinua myytiksi.\nJuonenkäänne: sinun pitää oikeasti matkustaa sinne.\nGPS sanoo: \'Ootko ihan tosissas?\'\nKenny: \'Odotan täällä sitten... ikuisesti kai.\'\nVoisit kävellä, mutta en suosittele.\nKennyllä alkaa olla kylmä odotellessa.';
+      'Kenny odottaa sinua Tromsøssä, Norjassa!\nAika varata lento pohjoiseen!\nNorja soittaa... vastaatko?\nKenny ei näe sinua täältä edes kiikarilla.\nOlet niin kaukana, että Kenny luulee sinua myytiksi.\nJuonenkäänne: sinun pitää oikeasti matkustaa sinne.\nGPS sanoo: \'Ootko ihan tosissas?\'\nKenny: \'Odotan täällä sitten... ikuisesti kai.\'\nVoisit kävellä, mutta en suosittele.\nKennyllä alkaa olla kylmä odotellessa.';
 
   @override
   String get msgVeryFar =>
-      'Vielä aika kaukana, mutta ainakin yrität!\nOlet ehkä jossain Norjan suunnalla?\nKenny melkein aistii läsnäolosi... ei oikeastaan.\nMaratoonari olisi jo väsynyt.\nOletko harkinnut teleporttausta?\nLuvassa maisemareitti!\nLämpenee... no, maantieteellisesti oikeastaan kylmenee.\nKenny: \'Onko joku tulossa? Haloo?\'\nTuhannen kilometrin matka alkaa... monella lisäkilometrillä.\nPakkaa eväät, tässä menee hetki.';
+      'Vielä aika kaukana, mutta ainakin yrität!\nOlet ehkä jossain Norjan suunnalla?\nKenny melkein aistii läsnäolosi... ei oikeastaan.\nMaratoonari olisi jo väsynyt.\nOletko harkinnut teleporttausta?\nLuvassa maisemareitti!\nLämpenee... no, maantieteellisesti oikeastaan kylmenee.\nKenny: \'Onko joku tulossa? Haloo?\'\nTuhannen mailin matka alkaa yhdellä askeleella... ja monella kilometrillä.\nPakkaa eväät, tässä menee hetki.';
 
   @override
   String get msgFar =>
@@ -343,15 +343,15 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get msgMediumFar =>
-      'Nyt alkaa tapahtua!\nKenny alkaa innostua!\nEi hassumpaa! Jatka samaan malliin!\nTämän voisi hölkätä... jossain ajassa.\nVuoristoilma lähestyy!\nKenny: \'Taidan kuulla askelia!\'\nEdistyt, mestari!\nPatsas odottaa vierastaan!\nReipas kävely... muutaman tunnin.\nKenny kiillottaa huppuaan sinua varten!\nOlet virallisesti \'lähistöllä\'!\nPaikallinen GPS: \'Lämpenee!\'\nKenny melkein haistaa päättäväisyytesi.\nLähtölaskenta on alkanut!';
+      'Nyt alkaa tapahtua!\nKenny alkaa innostua!\nEi hassumpaa! Jatka samaan malliin!\nTämän voisi hölkätä... jossain ajassa.\nVuoristoilma lähestyy!\nKenny: \'Taidan kuulla askelia!\'\nHyvin etenee, mestari!\nPatsas odottaa vierastaan!\nReipas kävely... muutaman tunnin.\nKenny kiillottaa huppuaan sinua varten!\nOlet virallisesti \'lähistöllä\'!\nPaikallinen GPS: \'Lämpenee!\'\nKenny melkein haistaa päättäväisyytesi.\nLähtölaskenta on alkanut!';
 
   @override
   String get msgGettingCloser =>
-      'Lämpenee...\nKenny aistii häiriön Voimassa!\nOlet jo naapurustossa!\nEi enää pitkä matka, jatka!\nLoppusuora lähestyy!\nKenny: \'Mmmph mmph!\' (Se on innostusta)\nTämän voisi spurtata! Älä tee sitä, mutta voisit.\nMelkein huutoetäisyydellä!\nVuori on tuossa!\nKenny tanssii pikku tanssia!\nMelkein tunnet ne 14 kiloa ABS-muovia!\nNyt alkaa olla totta!\nLegenda odottaa!\nLoppupomon alue!\nKennyä jännittää jo!\nSeikkailusi on lähes päätöksessä!';
+      'Lämpenee...\nKenny aistii häiriön Voimassa!\nOlet jo naapurustossa!\nEi enää pitkä matka, jatka!\nLoppusuora lähestyy!\nKenny: \'Mmmph mmph!\' (Se on innostusta)\nTämän voisi spurtata! Älä tee sitä, mutta voisit.\nMelkein huutoetäisyydellä!\nVuori on tuossa!\nKenny tanssahtelee!\nMelkein tunnet ne 14 kiloa ABS-muovia!\nNyt alkaa olla totta!\nLegenda odottaa!\nLoppupomon alue!\nKennyä jännittää jo!\nSeikkailusi on lähes päätöksessä!';
 
   @override
   String get msgPrettyClose =>
-      'Niin lähellä! Kenny on lähellä!\nOlette käytännössä naapureita!\nEnää lyhyt kävely!\nKenny: \'Kuulen puhelimesi!\'\nOranssi parka on lähellä...\nSaatat nähdä kullan välkettä!\nKohta selfien aika!\nKenny valmistelee parasta poseeraustaan!\nKivikehä odottaa!\nIhan tuon mäen takana... ehkä.\nMelkoinen arktinen treeni!\nKennyn sydän hakkaisi, jos hänellä olisi sellainen!\nHetki lähestyy!\nTarkista kameran akku!\nOlet loppusuoralla!';
+      'Niin lähellä! Kenny on ihan lähistöllä!\nOlette käytännössä naapureita!\nEnää lyhyt kävely!\nKenny: \'Kuulen puhelimesi!\'\nOranssi parka on lähellä...\nSaatat nähdä kullan välkettä!\nKohta selfien aika!\nKenny valmistelee parasta poseeraustaan!\nKivikehä odottaa!\nIhan tuon mäen takana... ehkä.\nMelkoinen arktinen treeni!\nKennyn sydän hakkaisi, jos hänellä olisi sellainen!\nHetki lähestyy!\nTarkista kameran akku!\nOlet loppusuoralla!';
 
   @override
   String get msgVeryClose =>
@@ -359,11 +359,11 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get msgAlmostThere =>
-      'Olet NIIN LÄHELLÄ!\nKenny on ihan tuossa!\nEnää muutama askel!\nNäetkö oranssin?!\nLEGENDA ON LÄHELLÄ!\nKenny: \'MMMPH MMPH MMPH!\'\nVoitto on käsillä!\nSeikkailusi on melkein valmis!\n14 kiloa loistoa odottaa!\nKivikehä näkyvissä?\nKenny tanssii ilotanssia!\nSaavutus melkein avattu!\nEnnustus toteutuu!\nLoppulähestyminen!\nValmistaudu mahtavuuteen!';
+      'Olet NIIN LÄHELLÄ!\nKenny on ihan tuossa!\nEnää muutama askel!\nNäetkö oranssin?!\nLEGENDA ON LÄHELLÄ!\nKenny: \'MMMPH MMPH MMPH!\'\nVoitto on käsillä!\nSeikkailusi on melkein valmis!\n14 kiloa loistoa odottaa!\nKivikehä näkyvissä?\nKenny tanssii ilotanssia!\nSaavutus melkein avattu!\nEnnustus toteutuu!\nLoppulähestyminen!\nValmistaudu johonkin mahtavaan!';
 
   @override
   String get msgSoClose =>
-      'IHAN TUOSSA!\nKENNY ON KIRJAIMELLISESTI IHAN TUOSSA!\nKÄÄNNY YMPÄRI!\nVOIT KOSKEA HÄNTÄ!\nHETKI ON KOITTANUT!\nKenny: *innostuneita muoviääniä*\nMAALI NÄKYVISSÄ!\nVOITONTANSSIN AIKA!\nLEGENDA SEISOO EDESSÄSI!\n14 KILOA PUHDASTA TAIDETTA!\nOTA SE KUVA!\nPAISTATTELE KUNNIASSA!\nLÖYSIT HÄNET!\nSEIKKAILU ON SUORITETTU!\nKENNY HYVÄKSYY!';
+      'IHAN TUOSSA!\nKENNY ON KIRJAIMELLISESTI IHAN TUOSSA!\nKÄÄNNY YMPÄRI!\nVOIT KOSKEA HÄNTÄ!\nHETKI ON KOITTANUT!\nKenny: *innostuneita muoviääniä*\nMAALI NÄKYVISSÄ!\nVOITONTANSSIN AIKA!\nLEGENDA SEISOO EDESSÄSI!\n14 KILOA PUHDASTA TAIDETTA!\nOTA SE KUVA!\nPAISTATTELE KUNNIASSA!\nLÖYSIT HÄNET!\nTEHTÄVÄ SUORITETTU!\nKENNY HYVÄKSYY!';
 
   @override
   String get msgYouMadeIt =>

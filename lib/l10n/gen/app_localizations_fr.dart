@@ -95,7 +95,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get actionOpenSettings => 'Ouvrir les réglages';
 
   @override
-  String get actionCheckAgain => 'Vérifier à nouveau';
+  String get actionCheckAgain => 'Réessayer';
 
   @override
   String get unitMetric => 'Métrique';
@@ -126,7 +126,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String compassKennyIsTo(String direction) {
-    return 'Kenny est au $direction';
+    return 'Kenny : direction $direction';
   }
 
   @override
@@ -234,14 +234,14 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get artistBody =>
-      'Le mystère a été résolu quand l\'artiste s\'est fait connaître. Erwin Ried, un ingénieur logiciel chilien installé à Tromsø, avait créé la statue.\n\nKenny a dû « sortir de l\'ombre » plus tôt que prévu lorsqu\'un journal local a découvert un ancien post Reddit sur la fabrication de la statue. Ce post a provoqué un clivage culturel inattendu : les Américains ont critiqué l\'installation d\'une statue en pleine nature préservée, tandis que les Norvégiens l\'ont accueillie avec enthousiasme. Certains Norvégiens ont même affirmé que Kenny \"beriker naturen\" (enrichit la nature) en donnant du caractère au paysage de montagne.\n\nQuand on lui a demandé pourquoi Kenny, Erwin a expliqué :\n« South Park est ma série préférée ! Je trouve que Kenny et Tromsø vont bien ensemble. Il va adorer la neige, les aurores boréales (nordlys) et bien plus encore. »\n\nAvec son ami Cristophe Dierick, Erwin a porté la sculpture de Kenny de 14 kg jusqu\'au sommet du Finnlandsfjellet.';
+      'Le mystère a été résolu quand l\'artiste s\'est fait connaître. Erwin Ried, un ingénieur logiciel chilien installé à Tromsø, avait créé la statue.\n\nKenny a dû « sortir de l\'ombre » plus tôt que prévu lorsqu\'un journal local a découvert un ancien post Reddit sur la fabrication de la statue. Ce post a provoqué un clivage culturel inattendu : les Américains ont critiqué l\'installation d\'une statue en pleine nature préservée, tandis que les Norvégiens l\'ont accueillie avec enthousiasme. Certains Norvégiens ont même affirmé que Kenny « beriker naturen » (enrichit la nature) en donnant du caractère au paysage de montagne.\n\nQuand on lui a demandé pourquoi Kenny, Erwin a expliqué :\n« South Park est ma série préférée ! Je trouve que Kenny et Tromsø vont bien ensemble. Il va adorer la neige, les aurores boréales (nordlys) et bien plus encore. »\n\nAvec son ami Cristophe Dierick, Erwin a porté la sculpture de Kenny de 14 kg jusqu\'au sommet du Finnlandsfjellet.';
 
   @override
   String get creationTitle => 'La création';
 
   @override
   String get creationBody =>
-      'Ce n\'est pas une statue comme les autres. C\'est un travail d\'amour et d\'ingénierie :\n\n• 14 kilogrammes de plastique ABS\n• Imprimée en 3D pendant deux semaines\n• Imprimée en plusieurs pièces\n• D\'innombrables heures d\'assemblage et de collage\n• Construction résistante aux intempéries\n• Portée jusqu\'en haut de la montagne par deux personnes\n\nLa statue a été conçue pour résister aux rudes conditions arctiques. Des hivers glacials aux étés sous le soleil de minuit.\n\nVoir la section Crédits ci-dessous pour les détails du modèle 3D et de l\'impression.';
+      'Ce n\'est pas une statue comme les autres. C\'est le fruit de beaucoup d\'amour et d\'ingénierie :\n\n• 14 kilogrammes de plastique ABS\n• Imprimée en 3D pendant deux semaines\n• Imprimée en plusieurs pièces\n• D\'innombrables heures d\'assemblage et de collage\n• Construction résistante aux intempéries\n• Portée jusqu\'en haut de la montagne par deux personnes\n\nLa statue a été conçue pour résister aux rudes conditions arctiques. Des hivers glacials aux étés sous le soleil de minuit.\n\nVoir la section Crédits ci-dessous pour les détails du modèle 3D et de l\'impression.';
 
   @override
   String get locationTitle => 'L\'emplacement';
@@ -267,7 +267,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get tapToOpenMaps => 'Touche pour ouvrir dans Plans';
+  String get tapToOpenMaps => 'Touche pour ouvrir la carte';
 
   @override
   String get officialTitle => 'Réponse officielle';
@@ -322,7 +322,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get disclaimerBody =>
-      'South Park, Kenny McCormick ainsi que tous les personnages et éléments associés sont des marques de Comedy Central / Paramount Global.\n\nCeci est un projet de fan non officiel. Ni cette application ni son créateur n\'ont de lien avec Comedy Central, Paramount, South Park Studios, Matt Stone ou Trey Parker, ni n\'ont reçu d\'autorisation ou de soutien de leur part.\n\nCe projet a été réalisé avec amour et respect pour la série. Aucune violation du droit d\'auteur n\'est intentionnelle.';
+      'South Park, Kenny McCormick ainsi que tous les personnages et éléments associés sont des marques de Comedy Central / Paramount Global.\n\nCeci est un projet de fan non officiel. Ni cette application ni son créateur n\'ont de lien avec Comedy Central, Paramount, South Park Studios, Matt Stone ou Trey Parker, ni n\'ont reçu d\'autorisation ou de soutien de leur part.\n\nCe projet a été réalisé avec amour et respect pour la série. Aucune atteinte au droit d\'auteur n\'est recherchée.';
 
   @override
   String get privacyPolicy => 'Politique de confidentialité';
@@ -348,7 +348,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get msgGettingCloser =>
-      'Tu chauffes...\nKenny ressent une perturbation dans la Force !\nTu es dans le quartier !\nPlus très loin, continue !\nLa dernière ligne droite approche !\nKenny : « Mmmph mmph ! » (C\'est de l\'excitation)\nTu pourrais sprinter ! Ne le fais pas, mais tu pourrais.\nPresque à portée de voix !\nLa montagne est juste là !\nKenny fait une petite danse !\nTu sens presque les 14 kg de plastique ABS !\nÇa devient sérieux !\nLa légende t\'attend !\nTerritoire du boss final !\nKenny est tout nerveux d\'impatience !\nTa quête touche à sa fin !';
+      'Tu chauffes...\nKenny ressent une perturbation dans la Force !\nTu es dans le quartier !\nPlus très loin, continue !\nLa dernière ligne droite approche !\nKenny : « Mmmph mmph ! » (Traduction : il est ravi)\nTu pourrais sprinter ! Ne le fais pas, mais tu pourrais.\nPresque à portée de voix !\nLa montagne est juste là !\nKenny fait une petite danse !\nTu sens presque les 14 kg de plastique ABS !\nÇa devient sérieux !\nLa légende t\'attend !\nTerritoire du boss final !\nKenny est tout nerveux d\'impatience !\nTa quête touche à sa fin !';
 
   @override
   String get msgPrettyClose =>

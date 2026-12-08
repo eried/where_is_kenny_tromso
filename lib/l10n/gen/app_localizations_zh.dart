@@ -15,7 +15,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get navDistance => '距离';
 
   @override
-  String get navSounds => '声音';
+  String get navSounds => '音效';
 
   @override
   String get navModel => '3D 模型';
@@ -69,7 +69,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get errorPermissionText => '我们需要位置权限来定位 Kenny';
 
   @override
-  String get errorBlockedTitle => '位置权限被阻止';
+  String get errorBlockedTitle => '位置权限已被拒绝';
 
   @override
   String get errorBlockedText => '请在设置中授予位置权限';
@@ -171,7 +171,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get close => '关闭';
 
   @override
-  String get hashtagsHint => '分享时会自动复制话题标签：粘贴到你的帖子里即可';
+  String get hashtagsHint => '分享时会自动复制话题标签，粘贴到你的帖子里即可';
 
   @override
   String shareError(String error) {
@@ -189,7 +189,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String modelPrintedIn(String material) {
-    return '$material 打印';
+    return '使用 $material 打印';
   }
 
   @override
@@ -200,7 +200,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get revealBody =>
-      '确定要查看 Kenny 的确切位置吗？\n\n亲自在 Finnlandsfjellet 找到他，才是一半的乐趣！';
+      '确定要查看 Kenny 的确切位置吗？\n\n亲自在 Finnlandsfjellet 把他找出来，才是最大的乐趣！';
 
   @override
   String get keepHidden => '继续保密';
@@ -219,7 +219,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get mysteryBody =>
-      '2025 年 7 月，在挪威 Tromsø 的 Finnlandsfjellet 山上，徒步者发现了一件不寻常的东西：一座金铜色的雕像，矗立在一圈精心摆放的石头中间。\n\nAina Wikestad Sundfær（52 岁）正带着狗徒步，忽然在空旷的山野中看到了闪闪发光的东西。起初她以为那是一尊佛像或某种宗教人物。但被遮住的脸和标志性的兜帽揭示了真相：那是 South Park 里的 Kenny McCormick！\n\n这次神秘现身登上了挪威全国新闻，成为北挪威的夏日轰动事件。';
+      '2025 年 7 月，在挪威 Tromsø 的 Finnlandsfjellet 山上，徒步者发现了一件不寻常的东西：一座金铜色的雕像，矗立在一圈精心摆放的石头中间。\n\nAina Wikestad Sundfær（52 岁）正带着狗徒步，忽然在空旷的山野中看到了闪闪发光的东西。起初她以为那是一尊佛像或某种宗教人物。但被遮住的脸和标志性的兜帽揭示了真相：那是 South Park（南方公园）里的 Kenny McCormick！\n\n这次神秘现身登上了挪威全国新闻，成为北挪威的夏日轰动事件。';
 
   @override
   String get artistTitle => '雕像背后的艺术家';
@@ -292,7 +292,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get visitBody =>
-      'Kenny 在等你！无论你是 South Park 粉丝、徒步爱好者，还是喜欢创意艺术装置的人，去见 Kenny 的这趟旅程都值得。\n\n别忘了：\n• 和 Kenny 合个影\n• 爱护石圈的摆放\n• 不留痕迹（脚印除外）\n• 在网上分享你的到访！';
+      'Kenny 在等你！无论你是 South Park 粉丝、徒步爱好者，还是喜欢创意艺术装置的人，去见 Kenny 的这趟旅程都值得。\n\n别忘了：\n• 和 Kenny 合个影\n• 保持石圈原样，别弄乱\n• 不留痕迹（脚印除外）\n• 在网上分享你的到访！';
 
   @override
   String get creditsTitle => '致谢';
@@ -328,7 +328,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get msgVeryFar =>
-      '还是挺远的，但至少你在努力！\n你大概……在挪威附近？\nKenny 几乎能感觉到你的存在……才怪。\n马拉松选手到这儿也该累了。\n考虑过瞬间移动吗？\n一段风景优美的旅程在等着你！\n越来越近了……不过地理上是越来越冷。\nKenny：“有人要来吗？喂？”\n千里之行，始于……又一个千里。\n带点零食吧，这得花上一阵子。';
+      '还是挺远的，但至少你在努力！\n你大概……在挪威附近？\nKenny 几乎能感觉到你的存在……才怪。\n马拉松选手到这儿也该累了。\n考虑过瞬间移动吗？\n一段风景优美的旅程在等着你！\n离 Kenny 越来越近……离暖气越来越远。\nKenny：“有人要来吗？喂？”\n千里之行，始于足下……然后还有好几个千里。\n带点零食吧，这得花上一阵子。';
 
   @override
   String get msgFar =>
@@ -336,15 +336,15 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get msgMediumFar =>
-      '有进展了！\nKenny 开始兴奋了！\n不错！继续加油！\n跑过去也行……就是得跑一阵子。\n山间空气越来越近了！\nKenny：“我好像听到脚步声了！”\n你在进步，冠军！\n雕像在等待它的访客！\n轻快散步……走上几个小时。\nKenny 正在为你擦亮他的兜帽！\n你已经正式进入“附近”范围！\n本地 GPS：“越来越近了！”\nKenny 几乎能闻到你的决心。\n倒计时开始！';
+      '有进展了！\nKenny 开始兴奋了！\n不错！继续加油！\n跑过去也行……就是得跑一阵子。\n已经能闻到山里的空气了！\nKenny：“我好像听到脚步声了！”\n有进步，好样的！\n雕像在等待它的访客！\n轻快散步……走上几个小时。\nKenny 正在为你擦亮他的兜帽！\n你已经正式进入“附近”范围！\n本地 GPS：“越来越近了！”\nKenny 几乎能闻到你的决心。\n倒计时开始！';
 
   @override
   String get msgGettingCloser =>
-      '越来越近了……\nKenny 感受到了原力的扰动！\n你已经到附近了！\n不远了，继续走！\n最后一段路就要到了！\nKenny：“Mmmph mmph!”（这是兴奋）\n你都能冲刺过去了！别真冲，但你可以。\n快到喊一声就能听见的距离了！\n山就在眼前！\nKenny 在跳小舞！\n你几乎能感受到那 14 公斤的 ABS 塑料了！\n来真的了！\n传奇在等你！\n最终 Boss 区域！\nKenny 期待得都紧张了！\n你的任务即将完成！';
+      '越来越近了……\nKenny 感受到了原力的扰动！\n你已经到附近了！\n不远了，继续走！\n最后一段路就要到了！\nKenny：“Mmmph mmph!”（这是兴奋）\n你都能冲刺过去了！别真冲，但你可以。\n快到喊一声就能听见的距离了！\n山就在眼前！\nKenny 高兴得手舞足蹈！\n你几乎能感受到那 14 公斤的 ABS 塑料了！\n来真的了！\n传奇在等你！\n最终 Boss 区域！\nKenny 期待得都紧张了！\n你的任务即将完成！';
 
   @override
   String get msgPrettyClose =>
-      '好近！Kenny 就在附近！\n你们几乎是邻居了！\n只要再走一小段！\nKenny：“我听到你的手机了！”\n橙色派克大衣就在附近……\n你可能会看到一抹金光！\n快到自拍时间了！\nKenny 正在摆出他最好的姿势！\n石圈在等着你！\n就在那座小山后面……大概吧。\n来一场北极健身！\n如果 Kenny 有心脏，现在一定跳得飞快！\n那一刻就要来了！\n检查一下相机电量！\n最后冲刺阶段！';
+      '好近！Kenny 就在附近！\n你们几乎是邻居了！\n只要再走一小段！\nKenny：“我听到你的手机了！”\n那件橙色连帽大衣就在附近……\n你可能会看到一抹金光！\n快到自拍时间了！\nKenny 正在摆出他最好的姿势！\n石圈在等着你！\n就在那座小山后面……大概吧。\n来一场北极健身！\n如果 Kenny 有心脏，现在一定跳得飞快！\n那一刻就要来了！\n检查一下相机电量！\n最后冲刺阶段！';
 
   @override
   String get msgVeryClose =>
@@ -352,11 +352,11 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get msgAlmostThere =>
-      '你离得超级近！\nKenny 就在那儿！\n再走几步！\n看到橙色了吗？！\n传奇就在眼前！\nKenny：“MMMPH MMPH MMPH!”\n胜利在望！\n你的任务快完成了！\n14 公斤的荣耀在等你！\n看到石圈了吗？\nKenny 在跳快乐舞！\n成就即将解锁！\n预言即将应验！\n最后接近！\n准备迎接震撼吧！';
+      '你离得超级近！\nKenny 就在那儿！\n再走几步！\n看到橙色了吗？！\n传奇就在眼前！\nKenny：“MMMPH MMPH MMPH!”\n胜利在望！\n你的任务快完成了！\n14 公斤的荣耀在等你！\n看到石圈了吗？\nKenny 开心得跳起舞来！\n成就即将解锁！\n预言即将应验！\n终点就在前方！\n准备迎接震撼吧！';
 
   @override
   String get msgSoClose =>
-      '就在那儿！\nKENNY 真的就在那儿！\n转过身！\n你能摸到他了！\n时刻到了！\nKenny：*兴奋的塑料声*\n目标已出现！\n胜利之舞时间！\n传奇就站在你面前！\n14 公斤的纯粹艺术！\n快拍照！\n沐浴荣耀吧！\n你找到他了！\n任务完成！\nKENNY 点赞！';
+      '就在那儿！\nKENNY 真的就在那儿！\n转过身！\n你能摸到他了！\n就是现在！\nKenny：*兴奋的塑料声*\n目标已出现！\n胜利之舞时间！\n传奇就站在你面前！\n14 公斤的纯粹艺术！\n快拍照！\n沐浴荣耀吧！\n你找到他了！\n任务完成！\nKENNY 点赞！';
 
   @override
   String get msgYouMadeIt =>

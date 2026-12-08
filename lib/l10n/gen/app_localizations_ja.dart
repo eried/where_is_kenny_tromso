@@ -25,7 +25,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get loadingMessages =>
-      'Mmmph mmph mmmph!\nKenny はどこ？\nなんてこった、Kenny はどこだ？！\nKenny？ KENNY！\n金色の像を探しています…\nこもった声をスキャン中…';
+      'Mmmph mmph mmmph!\nKenny はどこ？\nなんてこった、Kenny はどこだ？！\nKenny？ KENNY！\n金色の像を捜索中…\nこもった声をスキャン中…';
 
   @override
   String get gpsAccuracyTitle => 'GPS精度';
@@ -126,7 +126,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String compassStraightAhead(String direction) {
-    return 'まっすぐ前 · $direction';
+    return '正面 · $direction';
   }
 
   @override
@@ -171,7 +171,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get close => '閉じる';
 
   @override
-  String get hashtagsHint => 'シェア時にハッシュタグがコピーされます。投稿に貼り付けてね';
+  String get hashtagsHint => 'シェアするとハッシュタグもコピーされます。投稿に貼り付けてください';
 
   @override
   String shareError(String error) {
@@ -200,10 +200,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get revealBody =>
-      '本当に Kenny の正確な場所を表示しますか？\n\nFinnlandsfjellet で自分で見つけるのが楽しみの半分ですよ！';
+      '本当に Kenny の正確な場所を表示しますか？\n\nFinnlandsfjellet で自分の力で見つけるのが、いちばんの醍醐味ですよ！';
 
   @override
-  String get keepHidden => '秘密のままに';
+  String get keepHidden => '秘密にしておく';
 
   @override
   String get reveal => '表示';
@@ -219,7 +219,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get mysteryBody =>
-      '2025年7月、ノルウェー・Tromsø の Finnlandsfjellet 山で、ハイカーたちが奇妙なものを発見しました。丁寧に並べられた石の輪の中に立つ、金色がかったブロンズ色の像です。\n\nAina Wikestad Sundfær さん（52歳）は犬と山歩きをしていたとき、開けた景色の中で何かが光っているのに気づきました。最初は仏像か何かの宗教的な像だと思ったそうです。しかし、隠れた顔と特徴的なフードが正体を明かしました。それは South Park の Kenny McCormick だったのです！\n\nこの謎の出現は全国ニュースになり、北ノルウェーの夏の大きな話題となりました。';
+      '2025年7月、ノルウェー・Tromsø の Finnlandsfjellet 山で、ハイカーたちが奇妙なものを発見しました。丁寧に並べられた石の輪の中に立つ、金色がかったブロンズ色の像です。\n\nAina Wikestad Sundfær さん（52歳）は犬と山歩きをしていたとき、開けた景色の中で何かが光っているのに気づきました。最初は仏像か何かの宗教的な像だと思ったそうです。しかし、隠れた顔と特徴的なフードが正体を明かしました。それは South Park（サウスパーク）の Kenny McCormick だったのです！\n\nこの謎の出現は全国ニュースになり、北ノルウェーの夏の大きな話題となりました。';
 
   @override
   String get artistTitle => '像を作ったアーティスト';
@@ -273,7 +273,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get whyBody =>
-      '\"Oh my God, they placed Kenny!\"\n\nKenny McCormick は、フードのせいでこもった話し方、ほぼ毎回のエピソードで死んでしまう不運な体質、そして不朽の決めゼリフで知られています：\"Oh my God, they killed Kenny! You bastard!\"\n\nKenny を選んだのは、ユーモア、不屈の精神、そして美しく人里離れた場所でばかげたものに出会う、思いがけない喜びを表すためです。';
+      '\"Oh my God, they placed Kenny!\"\n\nKenny McCormick は、フードのせいでこもった話し方、ほぼ毎話死んでしまう不運な体質、そして不朽の決めゼリフで知られています：\"Oh my God, they killed Kenny! You bastard!\"\n\nKenny を選んだのは、ユーモア、不屈の精神、そして美しく人里離れた場所でばかげたものに出会う、思いがけない喜びを表すためです。';
 
   @override
   String get newsTitle => 'ニュース';
@@ -324,11 +324,11 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get msgTooFar =>
-      'Kenny はノルウェーの Tromsø で待ってるよ！\n北極圏行きの航空券を予約しよう！\nノルウェーから着信中…出る？\nここからじゃ Kenny にはあなたが見えない。\n遠すぎて、Kenny はあなたを伝説だと思ってる。\n衝撃の展開：実際に行く必要があります。\nGPS：「本気で言ってる？」\nKenny：「じゃあここで待ってるよ…永遠に、たぶん。」\n歩いても行けるけど、おすすめはしない。\nKenny が待ちくたびれて凍えてるよ。';
+      'Kenny はノルウェーの Tromsø で待ってるよ！\n北極圏行きの航空券を予約しよう！\nノルウェーから着信中…出る？\nここからじゃ Kenny にはあなたが見えない。\n遠すぎて、Kenny はあなたを伝説だと思ってる。\nまさかの展開：現地に行かないと始まらない。\nGPS：「本気で言ってる？」\nKenny：「じゃあここで待ってるよ…永遠に、たぶん。」\n歩いても行けるけど、おすすめはしない。\nKenny が待ちくたびれて凍えてるよ。';
 
   @override
   String get msgVeryFar =>
-      'まだかなり遠いけど、その心意気やよし！\nたぶん…ノルウェーの近くにはいる？\nKenny はあなたの気配を感じてる…気がしないでもない。\nマラソンランナーでももうバテてる距離。\nテレポートは検討した？\n景色のいいドライブが待ってるよ！\n近づいてる…地理的にはむしろ寒くなってるけど。\nKenny：「誰か来るの？もしもーし？」\n千里の道も…まだまだ千里。\nおやつを持っていこう。しばらくかかるよ。';
+      'まだかなり遠いけど、その心意気やよし！\nたぶん…ノルウェーの近くにはいる？\nKenny があなたの気配を感じてる…わけない。\nマラソンランナーでももうバテてる距離。\nテレポートは検討した？\n景色のいいドライブが待ってるよ！\n近づいてる…地理的にはむしろ寒くなってるけど。\nKenny：「誰か来るの？もしもーし？」\n千里の道も…まだまだ千里。\nおやつを持っていこう。しばらくかかるよ。';
 
   @override
   String get msgFar =>
@@ -336,7 +336,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get msgMediumFar =>
-      'いい感じに進んでる！\nKenny がワクワクしてきた！\nいいね！その調子！\n走っても行ける…しばらくかかるけど。\n山の空気が近づいてきた！\nKenny：「足音が聞こえる気がする！」\n着実に前進中、チャンピオン！\n像が訪問者を待っている！\n軽い散歩…数時間の。\nKenny があなたのためにフードを磨いてる！\n正式に「この辺」に到着！\nローカルGPS：「近づいてる！」\nKenny はあなたの決意のにおいを感じてる。\nカウントダウン開始！';
+      'いい感じに進んでる！\nKenny がワクワクしてきた！\nいいね！その調子！\n走っても行ける…しばらくかかるけど。\n山の空気を感じてきた！\nKenny：「足音が聞こえる気がする！」\n着実に前進中！さすが！\n像が訪問者を待っている！\n軽い散歩…数時間の。\nKenny があなたのためにフードを磨いてる！\n正式に「この辺」に到着！\nローカルGPS：「近づいてる！」\nKenny はあなたの決意のにおいを感じてる。\nカウントダウン開始！';
 
   @override
   String get msgGettingCloser =>
@@ -348,7 +348,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get msgVeryClose =>
-      'あたりを見回して、Kenny は近い！\nKenny にはもう見えてるかも！\n探し始めよう！\nオレンジの姿が待っている！\nもう着いたも同然！\nKenny：「こっちだよ！」\n石が見える？\n聖地は近い！\nシャッターチャンス到来！\nKenny が手を振ってる！（嘘、プラスチックだから）\nオレンジ色を見逃すな！\n謎が明らかになる！\nあなたは歴史を作っている！\n像は手の届くところに！\nKenny が全力で像のフリをしてる！\nもう触れられそう！';
+      'あたりを見回して！Kenny は近いよ！\nKenny にはもう見えてるかも！\n探し始めよう！\nオレンジの姿が待っている！\nもう着いたも同然！\nKenny：「こっちだよ！」\n石が見える？\n聖地は近い！\nシャッターチャンス到来！\nKenny が手を振ってる！（嘘、プラスチックだから）\nオレンジ色を見逃すな！\n謎が明らかになる！\nあなたは歴史を作っている！\n像は手の届くところに！\nKenny が全力で像のフリをしてる！\nもう触れられそう！';
 
   @override
   String get msgAlmostThere =>

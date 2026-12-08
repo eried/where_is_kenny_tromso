@@ -9,7 +9,7 @@ Where Is Kenny? ti guida fino a una statua di Kenny da 14 kg stampata in 3D, com
 
 Funzionalità:
 • Distanza da Kenny in tempo reale, in metri o piedi
-• Freccia bussola che ti indica la direzione da seguire
+• Freccia della bussola che ti indica la direzione da seguire
 • Indizi «Fuocherello! / Acqua…» mentre ti muovi
 • Bip di prossimità che accelera man mano che ti avvicini
 • Una festa quando lo trovi, con una card da condividere e un pulsante selfie (#WhereIsKennyNorway)
@@ -21,4 +21,4 @@ Vestiti per il clima artico, rispetta il cerchio di pietre intorno a Kenny e non
 
 La tua posizione viene usata solo sul tuo telefono per calcolare la distanza e non ci viene mai inviata.
 
-Progetto amatoriale non ufficiale. Non affiliato né approvato da South Park Studios, Comedy Central o Paramount.
+Progetto non ufficiale creato da fan. Non è affiliato a South Park Studios, Comedy Central o Paramount, né da loro approvato.

@@ -127,12 +127,12 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String compassKennyIsTo(String direction) {
-    return 'Kenny è verso $direction';
+    return 'Kenny è a $direction';
   }
 
   @override
   String compassStraightAhead(String direction) {
-    return 'Dritto davanti · $direction';
+    return 'Sempre dritto · $direction';
   }
 
   @override
@@ -188,7 +188,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get shareCaption =>
-      'Ho trovato Kenny sul Finnlandsfjellet, Tromsø! 🧡';
+      'Ho trovato Kenny sul Finnlandsfjellet, a Tromsø! 🧡';
 
   @override
   String get modelParts => 'Parti';
@@ -202,7 +202,7 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get aboutTitle => 'Su Kenny';
+  String get aboutTitle => 'Info su Kenny';
 
   @override
   String get revealTitle => 'Rivelare la posizione?';
@@ -228,14 +228,14 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get mysteryBody =>
-      'Nel luglio 2025, alcuni escursionisti sul monte Finnlandsfjellet a Tromsø, in Norvegia, scoprirono qualcosa di insolito: una statua color bronzo dorato, al centro di un cerchio di pietre disposte con cura.\n\nAina Wikestad Sundfær (52 anni) stava camminando con il suo cane quando notò qualcosa di luccicante nel paesaggio aperto. All\'inizio pensò che fosse un Buddha o una figura religiosa. Ma il volto nascosto e l\'inconfondibile cappuccio rivelarono la verità: era Kenny McCormick di South Park!\n\nLa misteriosa apparizione finì sui notiziari nazionali e diventò il tormentone dell\'estate nel nord della Norvegia.';
+      'Nel luglio 2025, alcuni escursionisti sul monte Finnlandsfjellet a Tromsø, in Norvegia, hanno scoperto qualcosa di insolito: una statua color bronzo dorato, al centro di un cerchio di pietre disposte con cura.\n\nAina Wikestad Sundfær (52 anni) stava camminando con il suo cane quando ha notato qualcosa di luccicante nel paesaggio aperto. All\'inizio ha pensato che fosse un Buddha o una figura religiosa. Ma il volto nascosto e l\'inconfondibile cappuccio hanno rivelato la verità: era Kenny McCormick di South Park!\n\nLa misteriosa apparizione è finita sui notiziari nazionali ed è diventata il caso dell\'estate nel nord della Norvegia.';
 
   @override
   String get artistTitle => 'L\'artista dietro la statua';
 
   @override
   String get artistBody =>
-      'Il mistero fu risolto quando l\'artista si fece avanti. Erwin Ried, un ingegnere informatico cileno che vive a Tromsø, aveva creato la statua.\n\nKenny dovette fare \"coming out\" prima del previsto, quando un giornale locale scoprì un vecchio post su Reddit sulla costruzione della statua. Il post scatenò un inaspettato scontro culturale: gli americani criticarono l\'idea di mettere una statua nella natura incontaminata, mentre i norvegesi la accolsero con entusiasmo. Alcuni norvegesi sostennero perfino che Kenny \"beriker naturen\" (arricchisce la natura), dando carattere al paesaggio di montagna.\n\nAlla domanda \"perché proprio Kenny?\", Erwin spiegò:\n\"South Park è la mia serie preferita! Secondo me Kenny e Tromsø sono fatti l\'uno per l\'altra. Adorerà la neve, l\'aurora boreale (nordlys) e molto altro.\"\n\nInsieme al suo amico Cristophe Dierick, Erwin ha portato la scultura di Kenny da 14 kg fin sul Finnlandsfjellet.';
+      'Il mistero è stato risolto quando l\'artista si è fatto avanti: a creare la statua era stato Erwin Ried, un ingegnere informatico cileno che vive a Tromsø.\n\nKenny è dovuto \"uscire allo scoperto\" prima del previsto, quando un giornale locale ha scovato un vecchio post su Reddit sulla costruzione della statua. Il post ha scatenato un inaspettato scontro culturale: gli americani hanno criticato l\'idea di mettere una statua nella natura incontaminata, mentre i norvegesi l\'hanno accolta con entusiasmo. Alcuni norvegesi hanno perfino sostenuto che Kenny \"beriker naturen\" (arricchisce la natura), dando carattere al paesaggio di montagna.\n\nAlla domanda \"perché proprio Kenny?\", Erwin ha spiegato:\n\"South Park è la mia serie preferita! Secondo me Kenny e Tromsø sono fatti l\'uno per l\'altra. Adorerà la neve, l\'aurora boreale (nordlys) e molto altro.\"\n\nInsieme al suo amico Cristophe Dierick, Erwin ha portato la scultura di Kenny da 14 kg fin sul Finnlandsfjellet.';
 
   @override
   String get creationTitle => 'La creazione';
@@ -285,7 +285,7 @@ class AppLocalizationsIt extends AppLocalizations {
       '\"Oh my God, they placed Kenny!\"\n\nKenny McCormick è famoso per il suo parlare soffocato (colpa del cappuccio), per la sfortunata abitudine di morire in quasi ogni episodio e per l\'immortale tormentone: \"Oh my God, they killed Kenny! You bastard!\"\n\nLa scelta di Kenny rappresenta l\'umorismo, la resilienza e la gioia inaspettata di trovare qualcosa di assurdo in un luogo bellissimo e remoto.';
 
   @override
-  String get newsTitle => 'Nelle notizie';
+  String get newsTitle => 'Sui media';
 
   @override
   String get tagTitle => 'Tagga Kenny online';
@@ -323,7 +323,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get disclaimerBody =>
-      'South Park, Kenny McCormick e tutti i personaggi ed elementi correlati sono marchi di Comedy Central / Paramount Global.\n\nQuesto è un progetto non ufficiale creato da fan. Né questa app né il suo creatore hanno alcuna affiliazione con, autorizzazione da o approvazione da parte di Comedy Central, Paramount, South Park Studios, Matt Stone o Trey Parker.\n\nQuesto progetto è stato realizzato con amore e rispetto per la serie. Non si intende violare alcun diritto d\'autore.';
+      'South Park, Kenny McCormick e tutti i personaggi ed elementi correlati sono marchi di Comedy Central / Paramount Global.\n\nQuesto è un progetto non ufficiale creato da fan. Né questa app né il suo creatore sono affiliati a Comedy Central, Paramount, South Park Studios, Matt Stone o Trey Parker, né sono stati da loro autorizzati o approvati.\n\nQuesto progetto è stato realizzato con amore e rispetto per la serie. Non si intende violare alcun diritto d\'autore.';
 
   @override
   String get privacyPolicy => 'Informativa sulla privacy';
@@ -337,7 +337,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get msgVeryFar =>
-      'Ancora parecchio lontano, ma almeno ci provi!\nSei più o meno dalle parti della Norvegia, forse?\nKenny quasi percepisce la tua presenza... non proprio.\nUn maratoneta a quest\'ora sarebbe già stanco.\nHai mai pensato al teletrasporto?\nTi aspetta un viaggio panoramico!\nFuocherello... anzi, geograficamente sempre più freddo.\nKenny: \'Sta arrivando qualcuno? C\'è nessuno?\'\nUn viaggio di mille chilometri inizia con... tanti altri chilometri.\nPorta qualche snack, ci vorrà un po\'.';
+      'Ancora parecchio lontano, ma almeno ci provi!\nSei più o meno dalle parti della Norvegia, forse?\nKenny quasi percepisce la tua presenza... anzi no.\nUn maratoneta a quest\'ora sarebbe già stanco.\nHai mai pensato al teletrasporto?\nTi aspetta un viaggio panoramico!\nFuocherello... anzi, geograficamente sempre più freddo.\nKenny: \'Sta arrivando qualcuno? C\'è nessuno?\'\nUn viaggio di mille chilometri inizia con... tanti altri chilometri.\nPorta qualche snack, ci vorrà un po\'.';
 
   @override
   String get msgFar =>
@@ -345,15 +345,15 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get msgMediumFar =>
-      'Adesso sì che ci siamo!\nKenny comincia a emozionarsi!\nNiente male! Continua così!\nPotresti arrivarci di corsa in... un bel po\'.\nL\'aria di montagna si avvicina!\nKenny: \'Mi sembra di sentire dei passi!\'\nStai facendo progressi, campione!\nLa statua attende il suo visitatore!\nUna passeggiata veloce... di qualche ora.\nKenny si sta lucidando il cappuccio per te!\nSei ufficialmente \'in zona\'!\nGPS locale: \'Fuocherello!\'\nKenny quasi sente l\'odore della tua determinazione.\nIl conto alla rovescia è iniziato!';
+      'Adesso sì che si ragiona!\nKenny comincia a emozionarsi!\nNiente male! Continua così!\nPotresti arrivarci di corsa in... un bel po\'.\nL\'aria di montagna si avvicina!\nKenny: \'Mi sembra di sentire dei passi!\'\nStai facendo progressi, campione!\nLa statua attende il suo visitatore!\nUna passeggiata veloce... di qualche ora.\nKenny si sta lucidando il cappuccio per te!\nSei ufficialmente \'in zona\'!\nGPS locale: \'Fuocherello!\'\nKenny quasi sente l\'odore della tua determinazione.\nIl conto alla rovescia è iniziato!';
 
   @override
   String get msgGettingCloser =>
-      'Fuoco, fuocherello...\nKenny avverte un disturbo nella Forza!\nSei nei paraggi!\nManca poco, continua!\nL\'ultimo tratto si avvicina!\nKenny: \'Mmmph mmph!\' (È emozionato)\nPotresti fare uno sprint! Non farlo, ma potresti.\nQuasi a portata di urlo!\nLa montagna è proprio lì!\nKenny sta facendo un balletto!\nSenti già i 14 kg di plastica ABS!\nSi fa sul serio!\nLa leggenda ti aspetta!\nZona boss finale!\nKenny è nervoso per l\'attesa!\nLa tua missione sta per compiersi!';
+      'Fuoco, fuocherello...\nKenny avverte un disturbo nella Forza!\nSei nei paraggi!\nManca poco, continua!\nL\'ultimo tratto si avvicina!\nKenny: \'Mmmph mmph!\' (È emozionato)\nPotresti fare uno sprint! Non farlo, ma potresti.\nQuasi a portata di voce!\nLa montagna è proprio lì!\nKenny sta facendo un balletto!\nSenti già i 14 kg di plastica ABS!\nSi fa sul serio!\nLa leggenda ti aspetta!\nZona boss finale!\nKenny è nervoso per l\'attesa!\nLa tua missione sta per compiersi!';
 
   @override
   String get msgPrettyClose =>
-      'Vicinissimo! Kenny è qui vicino!\nOrmai siete praticamente vicini di casa!\nSolo una breve camminata!\nKenny: \'Sento il tuo telefono!\'\nIl parka arancione è vicino...\nPotresti vedere un luccichio dorato!\nQuasi ora di un selfie!\nKenny sta preparando la sua posa migliore!\nIl cerchio di pietre ti aspetta!\nAppena dietro quella collina... forse.\nChe allenamento artico!\nA Kenny batterebbe forte il cuore, se ne avesse uno!\nIl momento si avvicina!\nControlla la batteria della fotocamera!\nSei nell\'ultimo tratto!';
+      'Ci sei quasi! Kenny è qui vicino!\nOrmai siete praticamente vicini di casa!\nSolo una breve camminata!\nKenny: \'Sento il tuo telefono!\'\nIl parka arancione è vicino...\nPotresti vedere un luccichio dorato!\nQuasi ora del selfie!\nKenny sta preparando la sua posa migliore!\nIl cerchio di pietre ti aspetta!\nAppena dietro quella collina... forse.\nChe allenamento artico!\nA Kenny batterebbe forte il cuore, se ne avesse uno!\nIl momento si avvicina!\nControlla la batteria della fotocamera!\nSei nell\'ultimo tratto!';
 
   @override
   String get msgVeryClose =>
@@ -361,7 +361,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get msgAlmostThere =>
-      'Sei VICINISSIMO!\nKenny è proprio lì!\nAncora qualche passo!\nVedi l\'arancione?!\nLA LEGGENDA È VICINA!\nKenny: \'MMMPH MMPH MMPH!\'\nLa vittoria è imminente!\nLa tua missione è quasi compiuta!\n14 kg di gloria ti aspettano!\nCerchio di pietre avvistato?\nKenny fa la danza della gioia!\nObiettivo quasi sbloccato!\nLa profezia si avvera!\nAvvicinamento finale!\nPreparati alla meraviglia!';
+      'Sei VICINISSIMO!\nKenny è proprio lì!\nAncora qualche passo!\nVedi l\'arancione?!\nLA LEGGENDA È VICINA!\nKenny: \'MMMPH MMPH MMPH!\'\nLa vittoria è imminente!\nLa tua missione è quasi compiuta!\n14 kg di gloria ti aspettano!\nCerchio di pietre avvistato?\nKenny fa la danza della gioia!\nObiettivo quasi sbloccato!\nLa profezia si avvera!\nAvvicinamento finale!\nPreparati a qualcosa di epico!';
 
   @override
   String get msgSoClose =>

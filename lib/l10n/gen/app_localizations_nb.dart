@@ -125,7 +125,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String compassKennyIsTo(String direction) {
-    return 'Kenny er mot $direction';
+    return 'Kenny er i retning $direction';
   }
 
   @override
@@ -135,16 +135,17 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String compassTurnRight(int degrees, String direction) {
-    return 'Snu $degrees° til høyre · $direction';
+    return 'Drei $degrees° til høyre · $direction';
   }
 
   @override
   String compassTurnLeft(int degrees, String direction) {
-    return 'Snu $degrees° til venstre · $direction';
+    return 'Drei $degrees° til venstre · $direction';
   }
 
   @override
-  String get compassCalibrate => 'Usikkert kompass: vift mobilen i et åttetall';
+  String get compassCalibrate =>
+      'Kompasset er usikkert: vift mobilen i et åttetall';
 
   @override
   String compassSemantics(String caption) {
@@ -231,7 +232,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get artistBody =>
-      'Mysteriet ble løst da kunstneren stod fram. Erwin Ried, en chilensk programvareingeniør bosatt i Tromsø, hadde laget statuen.\n\nKenny måtte «komme ut» tidligere enn planlagt da en lokalavis fant et gammelt Reddit-innlegg om hvordan statuen ble laget. Innlegget skapte et uventet kulturelt skille. Amerikanere kritiserte at en statue ble satt i uberørt natur, mens nordmenn tok den imot med begeistring. Noen mente til og med at Kenny \"beriker naturen\" og gir fjellandskapet litt ekstra karakter.\n\nPå spørsmål om hvorfor akkurat Kenny, forklarte Erwin:\n«South Park er favorittserien min! Jeg føler at Kenny og Tromsø passer godt sammen. Han kommer til å elske snøen, nordlys og mye mer.»\n\nSammen med kompisen Cristophe Dierick bar Erwin den 14 kg tunge Kenny-skulpturen opp på Finnlandsfjellet.';
+      'Mysteriet ble løst da kunstneren stod fram. Erwin Ried, en chilensk programvareingeniør bosatt i Tromsø, hadde laget statuen.\n\nKenny måtte «komme ut» tidligere enn planlagt da en lokalavis fant et gammelt Reddit-innlegg om hvordan statuen ble laget. Innlegget skapte et uventet kulturelt skille. Amerikanere kritiserte at en statue ble satt i uberørt natur, mens nordmenn tok den imot med begeistring. Noen mente til og med at Kenny «beriker naturen» og gir fjellandskapet litt ekstra karakter.\n\nPå spørsmål om hvorfor akkurat Kenny, forklarte Erwin:\n«South Park er favorittserien min! Jeg føler at Kenny og Tromsø passer godt sammen. Han kommer til å elske snøen, nordlys og mye mer.»\n\nSammen med kompisen Cristophe Dierick bar Erwin den 14 kg tunge Kenny-skulpturen opp på Finnlandsfjellet.';
 
   @override
   String get creationTitle => 'Skapelsen';
@@ -333,11 +334,11 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get msgVeryFar =>
-      'Fortsatt et godt stykke, men du prøver i hvert fall!\nDu er kanskje i nærheten av Norge?\nKenny kan nesten fornemme deg... nei, egentlig ikke.\nMaratonløpere hadde vært slitne nå.\nHar du vurdert teleportering?\nEn flott kjøretur venter!\nDet blir varmere... eller, geografisk sett kaldere.\nKenny: «Kommer det noen? Hallo?»\nEn lang reise starter med... mange flere mil.\nPakk matpakke, dette tar sin tid.';
+      'Fortsatt et godt stykke, men du prøver i hvert fall!\nDu er kanskje i nærheten av Norge?\nKenny kan nesten fornemme deg... nei, egentlig ikke.\nMaratonløpere hadde vært slitne nå.\nHar du vurdert teleportering?\nEn flott kjøretur venter!\nDet blir varmere... eller, geografisk sett kaldere.\nKenny: «Kommer det noen? Hallo?»\nDen lengste reisen starter med ett skritt... og mange, mange mil.\nPakk matpakke, dette tar sin tid.';
 
   @override
   String get msgFar =>
-      'Langt igjen, men det er verdt det!\nFortsett, du kommer fram til slutt!\nKenny står der oppe et sted og venter...\nPerfekt avstand for et eventyr!\nTa en kaffe, du har en del å gå.\nArktisk vind roper navnet ditt!\nKenny: «Jeg kan vente. Jeg er laget av plast.»\nDu er på rett spor!\nBare noen bakker til... og fjell... og fjorder.\nDet er dette beina er til for!\nEn god tur har aldri skadet noen.\nKenny øver på posene sine til du kommer.\nUtsikten blir verdt det!\nEventyrmodus: AKTIVERT';
+      'Langt igjen, men det er verdt det!\nFortsett, du kommer fram til slutt!\nKenny står der oppe et sted og venter...\nPerfekt avstand for et eventyr!\nTa en kaffe, du har en del å gå.\nDen arktiske vinden roper navnet ditt!\nKenny: «Jeg kan vente. Jeg er laget av plast.»\nDu er på rett spor!\nBare noen bakker til... og fjell... og fjorder.\nDet er dette beina er til for!\nEn god tur har aldri skadet noen.\nKenny øver på posituren til du kommer.\nUtsikten blir verdt det!\nEventyrmodus: AKTIVERT';
 
   @override
   String get msgMediumFar =>
@@ -345,7 +346,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get msgGettingCloser =>
-      'Det blir varmere...\nKenny merker en forstyrrelse i Kraften!\nDu er i nabolaget!\nIkke langt igjen, fortsett!\nInnspurten nærmer seg!\nKenny: «Mmmph mmph!» (Det betyr at han er spent)\nDu kunne spurtet dette! Ikke gjør det, men du kunne.\nSnart innen rekkevidde for et rop!\nFjellet er rett der!\nKenny tar en liten dans!\nDu kan nesten kjenne de 14 kiloene med ABS-plast!\nNå blir det alvor!\nLegenden venter!\nSiste boss-territorium!\nKenny blir nervøs av forventning!\nOppdraget ditt nærmer seg slutten!';
+      'Det blir varmere...\nKenny merker en forstyrrelse i Kraften!\nDu er i nabolaget!\nIkke langt igjen, fortsett!\nInnspurten nærmer seg!\nKenny: «Mmmph mmph!» (Det betyr at han er spent)\nDu kunne spurtet dette! Ikke gjør det, men du kunne.\nSnart på ropeavstand!\nFjellet er rett der!\nKenny tar en liten dans!\nDu kan nesten kjenne de 14 kiloene med ABS-plast!\nNå blir det alvor!\nLegenden venter!\nSluttboss-territorium!\nKenny blir nervøs av forventning!\nOppdraget ditt nærmer seg slutten!';
 
   @override
   String get msgPrettyClose =>
@@ -353,7 +354,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get msgVeryClose =>
-      'Se deg rundt, Kenny er nær!\nKenny ser deg sikkert allerede!\nPå tide å begynne å lete!\nDen oransje figuren venter!\nDu er så godt som framme!\nKenny: «Her borte!»\nSer du steinene?\nDen hellige grunnen er nær!\nFotomulighet i sikte!\nKenny vinker! (Egentlig ikke, han er av plast)\nHold utkikk etter oransje!\nMysteriet avslører seg!\nDu skriver historie!\nStatuen er innen rekkevidde!\nKenny gjør sitt beste statue-inntrykk!\nNesten så du kan ta på ham!';
+      'Se deg rundt, Kenny er nær!\nKenny ser deg sikkert allerede!\nPå tide å begynne å lete!\nDen oransje figuren venter!\nDu er så godt som framme!\nKenny: «Her borte!»\nSer du steinene?\nDen hellige grunnen er nær!\nFotomulighet i sikte!\nKenny vinker! (Egentlig ikke, han er av plast)\nHold utkikk etter oransje!\nMysteriet avslører seg!\nDu skriver historie!\nStatuen er innen rekkevidde!\nKenny gjør sin beste statue-imitasjon!\nNesten så du kan ta på ham!';
 
   @override
   String get msgAlmostThere =>

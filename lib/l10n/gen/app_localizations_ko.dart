@@ -111,7 +111,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get tooFarTitle => '너무 멀리 있어요!';
 
   @override
-  String get tooFarSubtitle => '노르웨이로 가까이 오세요';
+  String get tooFarSubtitle => '노르웨이로 와 주세요';
 
   @override
   String get youFoundKenny => 'KENNY를 찾았다!';
@@ -126,7 +126,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String compassStraightAhead(String direction) {
-    return '바로 앞 · $direction';
+    return '직진 · $direction';
   }
 
   @override
@@ -171,7 +171,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get close => '닫기';
 
   @override
-  String get hashtagsHint => '공유할 때 해시태그가 복사돼요: 게시물에 붙여 넣으세요';
+  String get hashtagsHint => '공유하면 해시태그가 복사돼요. 게시물에 붙여 넣으세요';
 
   @override
   String shareError(String error) {
@@ -200,7 +200,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get revealBody =>
-      '정말 Kenny의 정확한 위치를 공개할까요?\n\nFinnlandsfjellet에서 직접 찾는 게 재미의 절반이에요!';
+      '정말 Kenny의 정확한 위치를 공개할까요?\n\nFinnlandsfjellet에서 직접 찾아내는 게 진짜 재미예요!';
 
   @override
   String get keepHidden => '비밀로 두기';
@@ -219,7 +219,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mysteryBody =>
-      '2025년 7월, 노르웨이 Tromsø의 Finnlandsfjellet 산을 오르던 등산객들이 특이한 것을 발견했습니다. 정성스럽게 놓인 돌 고리 한가운데 서 있는 황금빛 청동색 동상이었죠.\n\nAina Wikestad Sundfær(52세)는 개와 함께 하이킹을 하다가 탁 트인 풍경 속에서 반짝이는 무언가를 발견했습니다. 처음에는 불상이나 종교적인 형상이라고 생각했습니다. 하지만 가려진 얼굴과 독특한 후드가 정체를 드러냈습니다. 바로 South Park의 Kenny McCormick이었던 거죠!\n\n이 미스터리한 등장은 전국 뉴스에 보도되었고, 북부 노르웨이의 여름 화제가 되었습니다.';
+      '2025년 7월, 노르웨이 Tromsø의 Finnlandsfjellet 산을 오르던 등산객들이 특이한 것을 발견했습니다. 정성스럽게 동그랗게 놓인 돌들 한가운데 서 있는 황금빛 청동색 동상이었죠.\n\nAina Wikestad Sundfær(52세)는 개와 함께 하이킹을 하다가 탁 트인 풍경 속에서 반짝이는 무언가를 발견했습니다. 처음에는 불상이나 종교적인 형상이라고 생각했습니다. 하지만 가려진 얼굴과 독특한 후드가 정체를 드러냈습니다. 바로 South Park(사우스 파크)의 Kenny McCormick이었던 거죠!\n\n이 미스터리한 등장은 전국 뉴스에 보도되었고, 북부 노르웨이의 여름 화제가 되었습니다.';
 
   @override
   String get artistTitle => '동상을 만든 아티스트';
@@ -292,7 +292,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get visitBody =>
-      'Kenny가 기다리고 있어요! South Park 팬이든, 등산 애호가든, 창의적인 예술 설치물을 좋아하는 사람이든, Kenny를 만나러 가는 길은 그만한 가치가 있어요.\n\n잊지 마세요:\n• Kenny와 함께 사진 찍기\n• 돌 고리 배치를 존중하기\n• 흔적 남기지 않기 (발자국 빼고)\n• 방문 소식을 온라인에 공유하기!';
+      'Kenny가 기다리고 있어요! South Park 팬이든, 등산 애호가든, 창의적인 예술 설치물을 좋아하는 사람이든, Kenny를 만나러 가는 길은 그만한 가치가 있어요.\n\n잊지 마세요:\n• Kenny와 함께 사진 찍기\n• 주변에 놓인 돌 흐트러뜨리지 않기\n• 흔적 남기지 않기 (발자국 빼고)\n• 방문 소식을 온라인에 공유하기!';
 
   @override
   String get creditsTitle => '크레딧';
@@ -332,19 +332,19 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get msgFar =>
-      '갈 길이 멀지만, 그만한 가치가 있어요!\n계속 가세요, 언젠가는 도착해요!\nKenny는 저 위 어딘가에서 기다리는 중...\n모험하기 딱 좋은 거리!\n커피 한 잔 챙기세요, 갈 길이 꽤 남았어요.\n북극의 바람이 당신의 이름을 부르고 있어요!\nKenny: \'기다릴 수 있어. 난 플라스틱이니까.\'\n제대로 가고 있어요!\n언덕 몇 개만 더... 그리고 산... 그리고 피오르.\n다리는 이럴 때 쓰라고 있는 거죠!\n건강한 하이킹은 누구에게도 해롭지 않아요.\nKenny가 당신을 맞이할 포즈를 연습 중이에요.\n경치가 다 보상해 줄 거예요!\n모험 모드: 활성화';
+      '갈 길이 멀지만, 그만한 가치가 있어요!\n계속 가세요, 언젠가는 도착해요!\nKenny는 저 위 어딘가에서 기다리는 중...\n모험하기 딱 좋은 거리!\n커피 한 잔 챙기세요, 갈 길이 꽤 남았어요.\n북극의 바람이 당신의 이름을 부르고 있어요!\nKenny: \'기다릴 수 있어. 난 플라스틱이니까.\'\n제대로 가고 있어요!\n언덕 몇 개만 더... 그리고 산... 그리고 피오르.\n다리는 이럴 때 쓰라고 있는 거죠!\n하이킹은 건강에 최고죠!\nKenny가 당신을 맞이할 포즈를 연습 중이에요.\n경치가 다 보상해 줄 거예요!\n모험 모드: 활성화';
 
   @override
   String get msgMediumFar =>
-      '이제 좀 진전이 있네요!\nKenny가 들뜨기 시작했어요!\n좋아요! 계속 그렇게!\n뛰어갈 수도 있어요... 한참 걸리겠지만.\n산 공기가 가까워지고 있어요!\nKenny: \'발소리가 들리는 것 같아!\'\n잘하고 있어요, 챔피언!\n동상이 방문객을 기다리고 있어요!\n가벼운 산책... 몇 시간짜리.\nKenny가 당신을 위해 후드를 닦고 있어요!\n공식적으로 \'근처\'에 왔어요!\n현지 GPS: \'가까워지고 있어!\'\nKenny가 당신의 의지를 거의 냄새로 느끼고 있어요.\n카운트다운 시작!';
+      '이제 좀 진전이 있네요!\nKenny가 들뜨기 시작했어요!\n좋아요! 계속 그렇게!\n뛰어갈 수도 있어요... 한참 걸리겠지만.\n산 공기가 느껴지기 시작해요!\nKenny: \'발소리가 들리는 것 같아!\'\n잘하고 있어요, 챔피언!\n동상이 방문객을 기다리고 있어요!\n가벼운 산책... 몇 시간짜리.\nKenny가 당신을 위해 후드를 닦고 있어요!\n공식적으로 \'근처\'에 왔어요!\n현지 GPS: \'가까워지고 있어!\'\nKenny가 당신의 의지를 냄새로 느낄 정도예요.\n카운트다운 시작!';
 
   @override
   String get msgGettingCloser =>
-      '가까워지고 있어요...\nKenny가 포스의 흔들림을 느꼈어요!\n이제 동네까지 왔어요!\n얼마 안 남았어요, 계속 가요!\n마지막 구간이 다가와요!\nKenny: \'Mmmph mmph!\' (신났다는 뜻)\n전력 질주로도 갈 수 있어요! 하지 마세요, 하지만 갈 수는 있어요.\n소리치면 들릴 거리예요!\n산이 바로 저기 있어요!\nKenny가 작은 춤을 추고 있어요!\nABS 플라스틱 14kg이 거의 느껴져요!\n이제 진짜예요!\n전설이 기다리고 있어요!\n최종 보스 구역!\nKenny가 기대감에 긴장하고 있어요!\n퀘스트 완료가 코앞이에요!';
+      '가까워지고 있어요...\nKenny가 포스의 흔들림을 느꼈어요!\n이제 동네까지 왔어요!\n얼마 안 남았어요, 계속 가요!\n마지막 구간이 다가와요!\nKenny: \'Mmmph mmph!\' (신났다는 뜻)\n전력 질주하면 금방이에요! 하진 마세요, 할 수는 있지만.\n소리치면 들릴 거리예요!\n산이 바로 저기 있어요!\nKenny가 신나서 들썩들썩!\nABS 플라스틱 14kg이 거의 느껴져요!\n이제 진짜예요!\n전설이 기다리고 있어요!\n최종 보스 구역!\nKenny가 기대감에 긴장하고 있어요!\n퀘스트 완료가 코앞이에요!';
 
   @override
   String get msgPrettyClose =>
-      '아주 가까워요! Kenny가 근처에 있어요!\n이제 거의 이웃사촌이에요!\n조금만 걸으면 돼요!\nKenny: \'휴대폰 소리가 들려!\'\n주황색 파카가 가까이 있어요...\n황금빛 반짝임이 보일지도!\n곧 셀카 타임!\nKenny가 최고의 포즈를 준비 중이에요!\n돌 고리가 기다리고 있어요!\n저 언덕 너머에... 아마도.\n북극 운동 제대로 하는 중!\nKenny에게 심장이 있었다면 두근거리고 있을 거예요!\n그 순간이 다가와요!\n카메라 배터리 확인하세요!\n마지막 구간이에요!';
+      '아주 가까워요! Kenny가 근처에 있어요!\n이제 거의 이웃사촌이에요!\n조금만 걸으면 돼요!\nKenny: \'휴대폰 소리가 들려!\'\n주황색 파카가 가까이 있어요...\n황금빛 반짝임이 보일지도!\n곧 셀카 타임!\nKenny가 최고의 포즈를 준비 중이에요!\n돌 테두리가 기다리고 있어요!\n저 언덕 너머에... 아마도.\n북극 운동 제대로 하는 중!\nKenny에게 심장이 있었다면 두근거리고 있을 거예요!\n그 순간이 다가와요!\n카메라 배터리 확인하세요!\n마지막 구간이에요!';
 
   @override
   String get msgVeryClose =>
@@ -352,7 +352,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get msgAlmostThere =>
-      '정말 가까워요!\nKenny가 바로 저기 있어요!\n몇 걸음만 더!\n주황색 보여요?!\n전설이 가까이 있다!\nKenny: \'MMMPH MMPH MMPH!\'\n승리가 눈앞에!\n퀘스트가 거의 끝났어요!\n14kg의 영광이 기다려요!\n돌 고리 발견?\nKenny가 행복의 춤을 추고 있어요!\n업적 달성 직전!\n예언이 이루어진다!\n최종 접근!\n놀라운 순간에 대비하세요!';
+      '정말 가까워요!\nKenny가 바로 저기 있어요!\n몇 걸음만 더!\n주황색 보여요?!\n전설이 가까이 있다!\nKenny: \'MMMPH MMPH MMPH!\'\n승리가 눈앞에!\n퀘스트가 거의 끝났어요!\n14kg의 영광이 기다려요!\n돌 테두리 발견?\nKenny가 신나서 춤추고 있어요!\n업적 달성 직전!\n예언이 이루어진다!\n최종 접근!\n놀라운 순간에 대비하세요!';
 
   @override
   String get msgSoClose =>
@@ -360,5 +360,5 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get msgYouMadeIt =>
-      '사실상 도착했어요!\nKenny를 안아 주세요!\n업적 달성: KENNY 발견!\n해냈어요! 진짜 해냈어요!\nKenny: \'Mmmph!\' (환영해!)\n돌 고리가 당신을 환영해요!\nABS 플라스틱 14kg의 영광!\n북극의 Kenny를 찾았어요!\n바로 이 순간이에요!\n미스터리한 동상이 모습을 드러냈어요!\n사진을 전부 다 찍으세요!\nKenny가 당신의 열정에 감사해요!\n북극 전설 등급: 달성!\n이제 당신도 이야기의 일부예요!\nKenny가 기다리고 있었어요!\n여행할 가치가 있었죠!\n사진 찍는 거 잊지 마세요!\nKenny: *행복한 웅얼거림*\n순례 완료!\n전설 등극!';
+      '사실상 도착했어요!\nKenny를 안아 주세요!\n업적 달성: KENNY 발견!\n해냈어요! 진짜 해냈어요!\nKenny: \'Mmmph!\' (환영해!)\n돌 테두리가 당신을 환영해요!\nABS 플라스틱 14kg의 영광!\n북극의 Kenny를 찾았어요!\n바로 이 순간이에요!\n미스터리한 동상이 모습을 드러냈어요!\n사진 왕창 찍으세요!\nKenny가 당신의 열정에 감사해요!\n북극 전설 등급: 달성!\n이제 당신도 이야기의 일부예요!\nKenny가 기다리고 있었어요!\n여행할 가치가 있었죠!\n사진 찍는 거 잊지 마세요!\nKenny: *행복한 웅얼거림*\n순례 완료!\n전설 등극!';
 }

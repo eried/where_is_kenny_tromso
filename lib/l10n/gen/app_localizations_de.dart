@@ -118,7 +118,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get tooFarTitle => 'Du bist viel zu weit weg!';
 
   @override
-  String get tooFarSubtitle => 'Komm näher an Norwegen';
+  String get tooFarSubtitle => 'Komm Norwegen mal etwas näher';
 
   @override
   String get youFoundKenny => 'DU HAST KENNY GEFUNDEN!';
@@ -180,7 +180,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get hashtagsHint =>
-      'Beim Teilen werden die Hashtags kopiert: füge sie in deinen Post ein';
+      'Beim Teilen werden die Hashtags kopiert: Füge sie in deinen Post ein';
 
   @override
   String shareError(String error) {
@@ -199,7 +199,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String modelPrintedIn(String material) {
-    return 'gedruckt in $material';
+    return 'gedruckt aus $material';
   }
 
   @override
@@ -236,7 +236,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get artistBody =>
-      'Das Rätsel löste sich, als sich der Künstler zu erkennen gab: Erwin Ried, ein chilenischer Softwareentwickler, der in Tromsø lebt, hatte die Statue geschaffen.\n\nKenny musste früher als geplant „rauskommen“, als eine Lokalzeitung einen alten Reddit-Post über den Bau der Statue entdeckte. Der Post löste eine unerwartete kulturelle Debatte aus: Amerikaner kritisierten, dass eine Statue in unberührter Natur aufgestellt wurde, während Norweger sie begeistert feierten. Manche Norweger meinten sogar, Kenny \"beriker naturen\" (bereichert die Natur) und verleihe der Berglandschaft Charakter.\n\nAuf die Frage, warum ausgerechnet Kenny, erklärte Erwin:\n„South Park ist meine Lieblingsserie! Ich finde, Kenny und Tromsø passen gut zusammen. Er wird den Schnee lieben, die Nordlichter (nordlys) und noch viel mehr.“\n\nZusammen mit seinem Freund Cristophe Dierick trug Erwin die 14 kg schwere Kenny-Skulptur auf den Finnlandsfjellet.';
+      'Das Rätsel löste sich, als sich der Künstler zu erkennen gab: Erwin Ried, ein chilenischer Softwareentwickler, der in Tromsø lebt, hatte die Statue geschaffen.\n\nKenny musste sich früher als geplant „outen“, als eine Lokalzeitung einen alten Reddit-Post über den Bau der Statue entdeckte. Der Post löste eine unerwartete kulturelle Debatte aus: Amerikaner kritisierten, dass eine Statue in unberührter Natur aufgestellt wurde, während Norweger sie begeistert feierten. Manche Norweger meinten sogar, Kenny „beriker naturen“ (bereichert die Natur) und verleihe der Berglandschaft Charakter.\n\nAuf die Frage, warum ausgerechnet Kenny, erklärte Erwin:\n„South Park ist meine Lieblingsserie! Ich finde, Kenny und Tromsø passen gut zusammen. Er wird den Schnee lieben, die Nordlichter (nordlys) und noch viel mehr.“\n\nZusammen mit seinem Freund Cristophe Dierick trug Erwin die 14 kg schwere Kenny-Skulptur auf den Finnlandsfjellet.';
 
   @override
   String get creationTitle => 'Die Entstehung';
@@ -334,7 +334,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get msgTooFar =>
-      'Kenny wartet in Tromsø, Norwegen, auf dich!\nZeit, einen Flug in die Arktis zu buchen!\nNorwegen ruft... gehst du ran?\nKenny kann dich von hier nicht mal sehen.\nDu bist so weit weg, Kenny hält dich für eine Legende.\nPlot-Twist: Du musst tatsächlich hinreisen.\nGPS sagt: „Ist das dein Ernst?“\nKenny: „Ich warte dann mal hier... für immer, schätze ich.“\nDu könntest laufen, aber ich rate davon ab.\nKenny wird beim Warten langsam kalt.';
+      'Kenny wartet in Tromsø, Norwegen, auf dich!\nZeit, einen Flug in die Arktis zu buchen!\nNorwegen ruft... gehst du ran?\nKenny kann dich von hier nicht mal sehen.\nDu bist so weit weg, Kenny hält dich schon für ein Gerücht.\nPlot-Twist: Du musst tatsächlich hinreisen.\nGPS sagt: „Ist das dein Ernst?“\nKenny: „Ich warte dann mal hier... für immer, schätze ich.“\nDu könntest laufen, aber ich rate davon ab.\nKenny friert schon beim Warten auf dich.';
 
   @override
   String get msgVeryFar =>
@@ -346,11 +346,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get msgMediumFar =>
-      'Jetzt geht\'s voran!\nKenny wird langsam aufgeregt!\nNicht schlecht! Weiter so!\nDas könntest du joggen... in einer Weile.\nDie Bergluft kommt näher!\nKenny: „Ich glaube, ich höre Schritte!“\nDu machst Fortschritte, Champion!\nDie Statue erwartet Besuch!\nEin flotter Spaziergang... von ein paar Stunden.\nKenny poliert schon seine Kapuze für dich!\nDu bist offiziell „in der Gegend“!\nLokales GPS: „Wärmer!“\nKenny kann deine Entschlossenheit fast riechen.\nDer Countdown läuft!';
+      'Jetzt geht\'s voran!\nKenny wird langsam aufgeregt!\nNicht schlecht! Weiter so!\nJoggen ginge auch... dauert halt ein Weilchen.\nDie Bergluft kommt näher!\nKenny: „Ich glaube, ich höre Schritte!“\nDu machst Fortschritte, Champion!\nDie Statue erwartet Besuch!\nEin flotter Spaziergang... von ein paar Stunden.\nKenny poliert schon seine Kapuze für dich!\nDu bist offiziell „in der Gegend“!\nLokales GPS: „Wärmer!“\nKenny kann deine Entschlossenheit fast riechen.\nDer Countdown läuft!';
 
   @override
   String get msgGettingCloser =>
-      'Es wird wärmer...\nKenny spürt eine Erschütterung der Macht!\nDu bist in der Nachbarschaft!\nNicht mehr weit, weiter so!\nDie Zielgerade naht!\nKenny: „Mmmph mmph!“ (Das ist Vorfreude)\nDu könntest sprinten! Lass es, aber du könntest.\nFast in Rufweite!\nDer Berg ist direkt da!\nKenny macht ein kleines Tänzchen!\nDu kannst die 14 kg ABS-Kunststoff fast spüren!\nJetzt wird\'s ernst!\nDie Legende wartet!\nEndgegner-Gebiet!\nKenny ist ganz nervös vor Vorfreude!\nDeine Mission ist fast geschafft!';
+      'Es wird wärmer...\nKenny spürt eine Erschütterung der Macht!\nDu bist in der Nachbarschaft!\nNicht mehr weit, weiter so!\nDie Zielgerade naht!\nKenny: „Mmmph mmph!“ (Das ist Vorfreude)\nDu könntest sprinten! Lass es, aber du könntest.\nFast in Rufweite!\nDer Berg ist direkt vor dir!\nKenny macht ein kleines Tänzchen!\nDu kannst die 14 kg ABS-Kunststoff fast spüren!\nJetzt wird\'s ernst!\nDie Legende wartet!\nEndgegner-Gebiet!\nKenny ist ganz nervös vor Vorfreude!\nDeine Mission ist fast geschafft!';
 
   @override
   String get msgPrettyClose =>
@@ -358,7 +358,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get msgVeryClose =>
-      'Schau dich um, Kenny ist nah!\nKenny kann dich wahrscheinlich schon sehen!\nZeit, die Augen offen zu halten!\nDie orange Figur wartet!\nDu bist praktisch da!\nKenny: „Hier drüben!“\nSiehst du die Steine?\nDer heilige Boden ist nah!\nFotomotiv in Sicht!\nKenny winkt! (Nicht wirklich, er ist aus Plastik)\nAugen auf nach Orange!\nDas Rätsel lüftet sich!\nDu schreibst Geschichte!\nDie Statue ist in Reichweite!\nKenny gibt seine beste Statuen-Imitation!\nFast zum Anfassen nah!';
+      'Schau dich um, Kenny ist nah!\nKenny kann dich wahrscheinlich schon sehen!\nZeit, die Augen offen zu halten!\nDie orange Figur wartet!\nDu bist praktisch da!\nKenny: „Hier drüben!“\nSiehst du die Steine?\nDer heilige Boden ist nah!\nFotomotiv in Sicht!\nKenny winkt! (Nicht wirklich, er ist aus Plastik)\nHalt Ausschau nach Orange!\nDas Rätsel lüftet sich!\nDu schreibst Geschichte!\nDie Statue ist in Reichweite!\nKenny gibt seine beste Statuen-Imitation!\nFast zum Anfassen nah!';
 
   @override
   String get msgAlmostThere =>

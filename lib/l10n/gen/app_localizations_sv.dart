@@ -50,7 +50,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get gpsGoodText =>
-      'GPS-signalen är bra. Avståndet kan skilja några meter.';
+      'GPS-signalen är bra. Avståndet kan variera med några meter.';
 
   @override
   String get gpsPoorText =>
@@ -63,7 +63,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get errorGpsOffTitle => 'GPS är av';
 
   @override
-  String get errorGpsOffText => 'Slå på plats för att hitta Kenny';
+  String get errorGpsOffText => 'Slå på platstjänster för att hitta Kenny';
 
   @override
   String get errorPermissionTitle => 'Platsåtkomst behövs';
@@ -145,7 +145,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get compassCalibrate =>
-      'Kompassen är osäker: vifta telefonen i en åtta';
+      'Kompassen är osäker: vifta med telefonen i en åtta';
 
   @override
   String compassSemantics(String caption) {
@@ -163,7 +163,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String cardVisit(String date, int count) {
-    return '$date · besök #$count';
+    return '$date · besök nr $count';
   }
 
   @override
@@ -196,7 +196,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String modelPrintedIn(String material) {
-    return 'utskriven i $material';
+    return 'printad i $material';
   }
 
   @override
@@ -216,7 +216,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get reveal => 'Avslöja';
 
   @override
-  String get statueTitle => 'Kennystatyn';
+  String get statueTitle => 'Kenny-statyn';
 
   @override
   String get statueSubtitle => 'Finnlandsfjellet, Tromsø, Norge';
@@ -233,14 +233,14 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get artistBody =>
-      'Mysteriet löstes när konstnären gav sig till känna. Erwin Ried, en chilensk mjukvaruingenjör som bor i Tromsø, hade skapat statyn.\n\nKenny fick \"komma ut\" tidigare än planerat när en lokaltidning hittade ett gammalt Reddit-inlägg om hur statyn byggdes. Inlägget väckte en oväntad kulturkrock. Amerikaner kritiserade att man ställt en staty i orörd natur, medan norrmän tog emot den med entusiasm. Vissa norrmän menade till och med att Kenny \"beriker naturen\" (berikar naturen) och ger fjällandskapet karaktär.\n\nPå frågan varför just Kenny svarade Erwin:\n\"South Park är min favoritserie! Jag tycker att Kenny och Tromsø passar bra ihop. Han kommer att älska snön, norrskenet (nordlys) och mycket mer.\"\n\nTillsammans med sin vän Cristophe Dierick bar Erwin den 14 kg tunga Kennyskulpturen upp på Finnlandsfjellet.';
+      'Mysteriet löstes när konstnären gav sig till känna. Erwin Ried, en chilensk mjukvaruingenjör som bor i Tromsø, hade skapat statyn.\n\nKenny fick \"komma ut\" tidigare än planerat när en lokaltidning hittade ett gammalt Reddit-inlägg om hur statyn byggdes. Inlägget väckte en oväntad kulturkrock. Amerikaner kritiserade att man ställt en staty i orörd natur, medan norrmän tog emot den med entusiasm. Vissa norrmän menade till och med att Kenny \"beriker naturen\" (berikar naturen) och ger fjällandskapet karaktär.\n\nPå frågan varför just Kenny svarade Erwin:\n\"South Park är min favoritserie! Jag tycker att Kenny och Tromsø passar bra ihop. Han kommer att älska snön, norrskenet (nordlys) och mycket mer.\"\n\nTillsammans med sin vän Cristophe Dierick bar Erwin den 14 kg tunga Kenny-skulpturen upp på Finnlandsfjellet.';
 
   @override
   String get creationTitle => 'Skapelsen';
 
   @override
   String get creationBody =>
-      'Det här är ingen vanlig staty. Den är ett verk av kärlek och ingenjörskonst:\n\n• 14 kilo ABS-plast\n• 3D-utskriven under två veckor\n• Utskriven i flera delar\n• Otaliga timmar av montering och limning\n• Väderbeständig konstruktion\n• Buren upp på berget av två personer\n\nStatyn är gjord för att tåla det tuffa arktiska klimatet. Från iskalla vintrar till somrar med midnattssol.\n\nSe avsnittet Tack nedan för detaljer om 3D-modellen och utskriften.';
+      'Det här är ingen vanlig staty. Den är ett verk av kärlek och ingenjörskonst:\n\n• 14 kilo ABS-plast\n• 3D-printad under två veckor\n• Printad i flera delar\n• Otaliga timmar av montering och limning\n• Väderbeständig konstruktion\n• Buren upp på berget av två personer\n\nStatyn är gjord för att tåla det tuffa arktiska klimatet. Från iskalla vintrar till somrar med midnattssol.\n\nSe avsnittet Tack nedan för detaljer om 3D-modellen och printningen.';
 
   @override
   String get locationTitle => 'Platsen';
@@ -311,7 +311,7 @@ class AppLocalizationsSv extends AppLocalizations {
   String get credit3dModel => '3D-modell';
 
   @override
-  String get creditPrintedOn => 'Utskriven på';
+  String get creditPrintedOn => 'Printad på';
 
   @override
   String get creditSounds => 'Ljudeffekter';
@@ -331,7 +331,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get msgTooFar =>
-      'Kenny väntar på dig i Tromsø, Norge!\nDags att boka ett flyg till Arktis!\nNorge ringer... svarar du?\nKenny kan inte ens se dig härifrån.\nDu är så långt bort att Kenny tror att du är en myt.\nOväntad vändning: du måste faktiskt resa dit.\nGPS:en säger: \'Menar du allvar?\'\nKenny: \'Jag väntar väl här... för evigt, antar jag.\'\nDu kan gå dit, men jag skulle inte rekommendera det.\nKenny börjar frysa av att vänta på dig.';
+      'Kenny väntar på dig i Tromsø, Norge!\nDags att boka ett flyg till Arktis!\nNorge ringer... svarar du?\nKenny kan inte ens se dig härifrån.\nDu är så långt bort att Kenny tror att du är en myt.\nPlot twist: du måste faktiskt åka dit.\nGPS:en säger: \'Menar du allvar?\'\nKenny: \'Jag väntar väl här... för evigt, antar jag.\'\nDu kan gå dit, men jag skulle inte rekommendera det.\nKenny börjar frysa av att vänta på dig.';
 
   @override
   String get msgVeryFar =>
@@ -339,11 +339,11 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get msgFar =>
-      'Lång väg kvar, men det är värt det!\nFortsätt, du kommer fram till slut!\nKenny står där uppe någonstans och väntar...\nPerfekt avstånd för ett äventyr!\nTa en kaffe, du har en bit kvar.\nDen arktiska vinden ropar ditt namn!\nKenny: \'Jag kan vänta. Jag är gjord av plast.\'\nDu är på rätt spår!\nBara några kullar till... och berg... och fjordar.\nDet är det här benen är till för!\nEn rejäl vandring har aldrig skadat någon.\nKenny övar på sina poser inför din ankomst.\nUtsikten blir värd det!\nÄventyrsläge: AKTIVERAT';
+      'Lång väg kvar, men det är värt det!\nFortsätt, du kommer fram till slut!\nKenny står där uppe någonstans och väntar...\nPerfekt avstånd för ett äventyr!\nTa en fika, du har en bit kvar.\nDen arktiska vinden ropar ditt namn!\nKenny: \'Jag kan vänta. Jag är gjord av plast.\'\nDu är på rätt spår!\nBara några kullar till... och berg... och fjordar.\nDet är det här benen är till för!\nEn rejäl vandring har aldrig skadat någon.\nKenny övar på sina poser inför din ankomst.\nUtsikten blir värd det!\nÄventyrsläge: AKTIVERAT';
 
   @override
   String get msgMediumFar =>
-      'Nu händer det grejer!\nKenny börjar bli taggad!\nInte illa! Fortsätt så!\nDu kan jogga hit på... ett tag.\nFjällluften närmar sig!\nKenny: \'Jag tror jag hör fotsteg!\'\nDu gör framsteg, mästare!\nStatyn väntar på sin besökare!\nEn rask promenad... på några timmar.\nKenny putsar sin luva åt dig!\nDu är officiellt \'i området\'!\nLokal GPS: \'Varmare!\'\nKenny kan nästan känna doften av din beslutsamhet.\nNedräkningen har börjat!';
+      'Nu händer det grejer!\nKenny börjar bli taggad!\nInte illa! Fortsätt så!\nDu kan jogga hit på... ett tag.\nFjällluften närmar sig!\nKenny: \'Jag tror jag hör fotsteg!\'\nDu gör framsteg, mästarn!\nStatyn väntar på sin besökare!\nEn rask promenad... på några timmar.\nKenny putsar sin luva åt dig!\nDu är officiellt \'i området\'!\nLokal GPS: \'Varmare!\'\nKenny kan nästan känna doften av din beslutsamhet.\nNedräkningen har börjat!';
 
   @override
   String get msgGettingCloser =>

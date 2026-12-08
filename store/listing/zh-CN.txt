@@ -5,7 +5,7 @@ SHORT:
 寻找特罗姆瑟 Finnlandsfjellet 山上的 Kenny 雕像：指南针、提示音和自拍
 
 FULL:
-Where Is Kenny? 带你找到一座重 14 kg 的 3D 打印 Kenny 雕像。2025 年夏天，它神秘地出现在挪威特罗姆瑟（Tromsø）的 Finnlandsfjellet 山上，还登上了挪威全国新闻。
+Where Is Kenny? 带你找到一座重 14 公斤的 3D 打印 Kenny 雕像。2025 年夏天，它神秘地出现在挪威特罗姆瑟（Tromsø）的 Finnlandsfjellet 山上，还登上了挪威全国新闻。
 
 功能：
 • 实时显示与 Kenny 的距离（米或英尺）
