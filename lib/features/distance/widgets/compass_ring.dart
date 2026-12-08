@@ -293,20 +293,19 @@ class _RingPainter extends CustomPainter {
       canvas.translate(p.dx, p.dy);
       canvas.rotate(dotDeg * math.pi / 180); // up = outward = towards Kenny
       final s = 0.6 + 0.4 * chevron; // grows slightly as it appears
+      // Solid navigation arrow with a notched tail.
       final path = Path()
-        ..moveTo(-5.5 * s, 2.5 * s)
-        ..lineTo(0, -3.5 * s)
-        ..lineTo(5.5 * s, 2.5 * s);
+        ..moveTo(0, -5.5 * s)
+        ..lineTo(4.8 * s, 4 * s)
+        ..lineTo(0, 1.8 * s)
+        ..lineTo(-4.8 * s, 4 * s)
+        ..close();
       canvas.drawPath(
         path,
         Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 2.2
-          ..strokeCap = StrokeCap.round
-          ..strokeJoin = StrokeJoin.round
+          ..style = PaintingStyle.fill
           ..color = core.withValues(alpha: 0.8 * visible * chevron),
-      );
-      canvas.restore();
+      );      canvas.restore();
     }
   }
   @override
