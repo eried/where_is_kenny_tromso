@@ -22,6 +22,7 @@ class CompassRing extends StatefulWidget {
     required this.child,
     this.color = const Color(0xFFFF6B35),
     this.headings,
+    this.flat,
   });
 
   /// Degrees from true north to Kenny.
@@ -31,6 +32,9 @@ class CompassRing extends StatefulWidget {
 
   /// Compass readings (null = no compass). Injectable for tests.
   final Stream<HeadingReading>? headings;
+
+  /// Phone held flat (null = unknown). Injectable for tests.
+  final Stream<bool>? flat;
 
   /// Content in the middle of the ring (the distance).
   final Widget child;
@@ -42,6 +46,13 @@ class CompassRing extends StatefulWidget {
 class _CompassRingState extends State<CompassRing> {
   final _smoother = AngleSmoother(alpha: 0.3);
   StreamSubscription<HeadingReading>? _sub;
+  StreamSubscription<bool>? _flatSub;
+  Timer? _stillTimer;
+  bool _flat = false;
+  bool _moving = false;
+
+  /// Chevron shows while the phone is flat or turning, then fades to the dot.
+  bool get _showChevron => _flat || _moving;
   double? _heading;
   bool _needsCalibration = false;
 
@@ -52,6 +63,7 @@ class _CompassRingState extends State<CompassRing> {
   void initState() {
     super.initState();
     _listen();
+    _listenFlat();
     _update();
   }
 
@@ -64,17 +76,36 @@ class _CompassRingState extends State<CompassRing> {
       _heading = null;
       _listen();
     }
+    if (old.flat != widget.flat) {
+      _flatSub?.cancel();
+      _flat = false;
+      _listenFlat();
+    }
     _update();
   }
 
   void _listen() {
     _sub = widget.headings?.listen((r) {
       if (!mounted) return;
+      final before = _heading;
       setState(() {
         _heading = _smoother.add(r.heading);
+        if (before != null && NavigationMath.relative(_heading!, before).abs() > 1.5) {
+          _moving = true;
+          _stillTimer?.cancel();
+          _stillTimer = Timer(const Duration(milliseconds: 1500), () {
+            if (mounted) setState(() => _moving = false);
+          });
+        }
         _needsCalibration = r.needsCalibration;
         _update();
       });
+    });
+  }
+
+  void _listenFlat() {
+    _flatSub = widget.flat?.listen((f) {
+      if (mounted) setState(() => _flat = f);
     });
   }
 
@@ -89,6 +120,8 @@ class _CompassRingState extends State<CompassRing> {
   @override
   void dispose() {
     _sub?.cancel();
+    _flatSub?.cancel();
+    _stillTimer?.cancel();
     super.dispose();
   }
 
@@ -128,9 +161,15 @@ class _CompassRingState extends State<CompassRing> {
                   tween: Tween(end: _dotDeg),
                   duration: const Duration(milliseconds: 900),
                   curve: Curves.easeOut,
-                  builder: (context, tail, _) => CustomPaint(
-                    size: Size.square(d),
-                    painter: _RingPainter(dotDeg: dot, tailDeg: tail, color: widget.color),
+                  builder: (context, tail, _) => TweenAnimationBuilder<double>(
+                    key: const ValueKey('kenny-chevron'),
+                    tween: Tween(end: _showChevron ? 1 : 0),
+                    duration: const Duration(milliseconds: 600),
+                    curve: Curves.easeInOut,
+                    builder: (context, chevron, _) => CustomPaint(
+                      size: Size.square(d),
+                      painter: _RingPainter(dotDeg: dot, tailDeg: tail, chevron: chevron, color: widget.color),
+                    ),
                   ),
                 ),
             ),
@@ -155,10 +194,13 @@ class _CompassRingState extends State<CompassRing> {
 }
 
 class _RingPainter extends CustomPainter {
-  _RingPainter({required this.dotDeg, required this.tailDeg, required this.color});
+  _RingPainter({required this.dotDeg, required this.tailDeg, required this.chevron, required this.color});
 
   final double dotDeg;
   final double tailDeg;
+
+  /// 0 = plain dot, 1 = chevron pointing at Kenny; crossfades in between.
+  final double chevron;
   final Color color;
 
   static const _fullTrail = 20.0; // trail at full strength from this length
@@ -193,19 +235,38 @@ class _RingPainter extends CustomPainter {
         canvas.drawArc(rect, (from - 90) * math.pi / 180, gap / steps * math.pi / 180, false, trail);
       }
     }
-    // Glowing dot.
+    // Glowing dot, crossfading into a small chevron that points at Kenny.
     final p = at(dotDeg, r);
-    canvas.drawCircle(
-      p,
-      6,
-      Paint()
-        ..color = color.withValues(alpha: 0.32)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 5),
-    );
-    canvas.drawCircle(p, 3, Paint()..color = Color.lerp(color, Colors.white, 0.25)!.withValues(alpha: 0.7));
+    final glow = Paint()
+      ..color = color.withValues(alpha: 0.32)
+      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 5);
+    canvas.drawCircle(p, 6, glow);
+    final core = Color.lerp(color, Colors.white, 0.25)!;
+    if (chevron < 1) {
+      canvas.drawCircle(p, 3 * (1 - chevron * 0.5), Paint()..color = core.withValues(alpha: 0.7 * (1 - chevron)));
+    }
+    if (chevron > 0) {
+      canvas.save();
+      canvas.translate(p.dx, p.dy);
+      canvas.rotate(dotDeg * math.pi / 180); // up = outward = towards Kenny
+      final s = 0.6 + 0.4 * chevron; // grows slightly as it appears
+      final path = Path()
+        ..moveTo(-5.5 * s, 2.5 * s)
+        ..lineTo(0, -3.5 * s)
+        ..lineTo(5.5 * s, 2.5 * s);
+      canvas.drawPath(
+        path,
+        Paint()
+          ..style = PaintingStyle.stroke
+          ..strokeWidth = 2.2
+          ..strokeCap = StrokeCap.round
+          ..strokeJoin = StrokeJoin.round
+          ..color = core.withValues(alpha: 0.8 * chevron),
+      );
+      canvas.restore();
+    }
   }
-
   @override
   bool shouldRepaint(_RingPainter old) =>
-      old.dotDeg != dotDeg || old.tailDeg != tailDeg || old.color != color;
+      old.dotDeg != dotDeg || old.tailDeg != tailDeg || old.chevron != chevron || old.color != color;
 }

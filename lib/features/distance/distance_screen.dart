@@ -45,6 +45,7 @@ class _DistanceScreenState extends State<DistanceScreen> {
 
   // 1.1.0: compass arrow, warmer/colder, found-Kenny celebration
   final Stream<HeadingReading>? _headings = HeadingService().readings;
+  final Stream<bool>? _flat = HeadingService().isFlat;
   final HotColdTracker _hotCold = HotColdTracker();
   final FoundKennyTracker _foundTracker = FoundKennyTracker();
   Trend _trend = Trend.none;
@@ -573,6 +574,7 @@ class _DistanceScreenState extends State<DistanceScreen> {
                             bearingToKenny: _currentDistance!.bearingToKenny,
                             diameter: ringDiameter,
                             headings: _headings,
+                            flat: _flat,
                             child: number,
                           )
                         else

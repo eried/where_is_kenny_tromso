@@ -82,6 +82,43 @@ void main() {
       await c.close();
     });
 
+    testWidgets('chevron appears while turning or flat, then fades back to the dot', (t) async {
+      double chevron() => t
+          .widget<TweenAnimationBuilder<double>>(find.byKey(const ValueKey('kenny-chevron')))
+          .tween
+          .end!;
+      final c = StreamController<HeadingReading>();
+      final flat = StreamController<bool>();
+      await t.pumpWidget(wrap(CompassRing(
+        bearingToKenny: 90,
+        diameter: 280,
+        headings: c.stream,
+        flat: flat.stream,
+        child: const Text('355 m'),
+      )));
+      c.add(const HeadingReading(0));
+      await t.pump();
+      expect(chevron(), 0); // still, not flat: dot
+
+      c.add(const HeadingReading(40)); // turning
+      await t.pump();
+      await t.pump();
+      expect(chevron(), 1);
+      await t.pump(const Duration(milliseconds: 1600)); // stopped turning
+      expect(chevron(), 0);
+
+      flat.add(true);
+      await t.pump();
+      await t.pump();
+      expect(chevron(), 1);
+      flat.add(false);
+      await t.pump();
+      await t.pump();
+      expect(chevron(), 0);
+      await t.pumpAndSettle();
+      await c.close();
+      await flat.close();
+    });
     testWidgets('asks for calibration when the compass is unsure', (t) async {
       final c = StreamController<HeadingReading>();
       await t.pumpWidget(wrap(ring(headings: c.stream)));
@@ -172,5 +209,16 @@ void main() {
     expect(ShareService.hashtags.first, '#WhereIsKennyNorway');
     expect(copied, startsWith('#WhereIsKennyNorway #WhereIsKenny'));
     expect(ShareService.caption('Hi'), startsWith('Hi\n#WhereIsKennyNorway'));
+  });
+
+  test('flatness from gravity, with hysteresis', () async {
+    final g = Stream.fromIterable(<(double, double, double)>[
+      (0, 9.8, 0.5), // upright
+      (0, 3.0, 9.3), // ~18° tilt: flat
+      (0, 6.2, 7.6), // ~39°: still flat (hysteresis)
+      (0, 7.5, 6.3), // ~50°: not flat
+      (0, 0, 9.8), // flat again
+    ]);
+    expect(await HeadingService.flatnessFromGravity(g).toList(), [false, true, false, true]);
   });
 }
