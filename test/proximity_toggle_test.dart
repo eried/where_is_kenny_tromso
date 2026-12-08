@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:where_is_kenny/features/distance/widgets/proximity_beeper.dart';
 import 'package:where_is_kenny/services/audio_service.dart';
+import 'package:where_is_kenny/l10n/gen/app_localizations.dart';
 
 /// Records beeper calls instead of touching real audio.
 class FakeAudioService extends AudioService {
@@ -15,6 +16,8 @@ class FakeAudioService extends AudioService {
 }
 
 Widget host(FakeAudioService audio, bool enabled) => MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
       home: Scaffold(
         body: ProximityBeeperToggle(
           audioService: audio,

@@ -32,8 +32,11 @@ class NavigationMath {
   static const _cardinals = ['N', 'NE', 'E', 'SE', 'S', 'SW', 'W', 'NW'];
 
   /// 8-point compass label for a bearing.
-  static String cardinal(double bearing) =>
-      _cardinals[((normalize360(bearing) + 22.5) ~/ 45) % 8];
+  static String cardinal(double bearing) => _cardinals[cardinalIndex(bearing)];
+
+  /// 0 = N, 1 = NE ... 7 = NW.
+  static int cardinalIndex(double bearing) =>
+      ((normalize360(bearing) + 22.5) ~/ 45) % 8;
 }
 
 /// Low-pass filter for angles that wraps correctly (359 -> 1 is +2, not -358).

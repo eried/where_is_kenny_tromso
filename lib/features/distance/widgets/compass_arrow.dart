@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:material_ui/material_ui.dart';
+import '../../../l10n/gen/app_localizations.dart';
 
 import '../../../services/heading_service.dart';
 import '../../../services/navigation_math.dart';
@@ -95,22 +96,26 @@ class _CompassArrowState extends State<CompassArrow> {
     super.dispose();
   }
 
-  String get _caption {
-    final dir = NavigationMath.cardinal(widget.bearingToKenny);
+  String _caption(AppLocalizations l) {
+    final names = l.cardinals.split(',').map((s) => s.trim()).toList();
+    final index = NavigationMath.cardinalIndex(widget.bearingToKenny);
+    final dir = names.length == 8 ? names[index] : NavigationMath.cardinal(widget.bearingToKenny);
     final h = _heading;
-    if (h == null) return 'Kenny is to the $dir';
+    if (h == null) return l.compassKennyIsTo(dir);
     final rel = NavigationMath.relative(widget.bearingToKenny, h);
-    if (rel.abs() <= 15) return 'Straight ahead · $dir';
-    final side = rel > 0 ? 'right' : 'left';
-    return 'Turn $side ${rel.abs().round()}° · $dir';
+    if (rel.abs() <= 15) return l.compassStraightAhead(dir);
+    final deg = rel.abs().round();
+    return rel > 0 ? l.compassTurnRight(deg, dir) : l.compassTurnLeft(deg, dir);
   }
 
   @override
   Widget build(BuildContext context) {
     const dur = Duration(milliseconds: 250);
     final s = widget.size;
+    final l = AppLocalizations.of(context);
+    final caption = _caption(l);
     return Semantics(
-      label: 'Direction to Kenny: $_caption',
+      label: l.compassSemantics(caption),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -140,7 +145,7 @@ class _CompassArrowState extends State<CompassArrow> {
           ),
           const SizedBox(height: 6),
           Text(
-            _caption,
+            caption,
             key: const ValueKey('compass-caption'),
             style: TextStyle(color: widget.color.withValues(alpha: 0.9), fontSize: widget.compact ? 12 : 15),
           ),
@@ -148,7 +153,7 @@ class _CompassArrowState extends State<CompassArrow> {
             Padding(
               padding: const EdgeInsets.only(top: 2),
               child: Text(
-                'Compass unsure: wave your phone in a figure 8',
+                l.compassCalibrate,
                 style: TextStyle(color: Colors.white.withValues(alpha: 0.5), fontSize: 12),
               ),
             ),

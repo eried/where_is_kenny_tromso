@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'package:material_ui/material_ui.dart';
+import '../../l10n/gen/app_localizations.dart';
 import 'package:flutter/services.dart';
 import 'package:model_viewer_plus/model_viewer_plus.dart';
 import 'model_part.dart';
@@ -235,7 +236,7 @@ class _ModelViewerScreenState extends State<ModelViewerScreen> {
                 ),
                 const SizedBox(width: 6),
                 Text(
-                  'Parts',
+                  AppLocalizations.of(context).modelParts,
                   style: TextStyle(
                     color: Colors.white,
                     fontSize: 13,
@@ -568,9 +569,9 @@ class _ModelViewerScreenState extends State<ModelViewerScreen> {
                                         size: 16,
                                       ),
                                       const SizedBox(width: 6),
-                                      const Text(
-                                        'Wireframe',
-                                        style: TextStyle(
+                                      Text(
+                                        AppLocalizations.of(context).modelWireframe,
+                                        style: const TextStyle(
                                           color: Colors.white,
                                           fontSize: 11,
                                           fontWeight: FontWeight.w600,
@@ -647,7 +648,7 @@ class _ModelViewerScreenState extends State<ModelViewerScreen> {
                                     children: part.metadata!.entries.map((entry) {
                                       final key = entry.key;
                                       final value = entry.value;
-                                      final display = key == 'material' ? 'printed in $value' : '$key: $value';
+                                      final display = key == 'material' ? AppLocalizations.of(context).modelPrintedIn('$value') : '$key: $value';
 
                                       return Padding(
                                         padding: const EdgeInsets.only(bottom: 6),

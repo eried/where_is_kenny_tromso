@@ -10,8 +10,13 @@ import 'package:where_is_kenny/features/distance/widgets/hot_cold_badge.dart';
 import 'package:where_is_kenny/services/heading_service.dart';
 import 'package:where_is_kenny/services/hot_cold_tracker.dart';
 import 'package:where_is_kenny/services/share_service.dart';
+import 'package:where_is_kenny/l10n/gen/app_localizations.dart';
 
-Widget wrap(Widget w) => MaterialApp(home: Scaffold(body: Center(child: w)));
+Widget wrap(Widget w) => MaterialApp(
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      home: Scaffold(body: Center(child: w)),
+    );
 
 String caption(WidgetTester t) =>
     t.widget<Text>(find.byKey(const ValueKey('compass-caption'))).data!;
@@ -110,6 +115,8 @@ void main() {
       ui.Image? shared;
       var photoTaps = 0;
       await t.pumpWidget(MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: FoundKennyCelebration(
           foundCount: 3,
           now: DateTime(2026, 12, 8),
@@ -120,7 +127,7 @@ void main() {
       await t.pump(const Duration(seconds: 4)); // let confetti finish
 
       expect(find.text('I FOUND KENNY!'), findsOneWidget);
-      expect(find.text('8 Dec 2026 · visit #3'), findsOneWidget);
+      expect(find.text('Dec 8, 2026 · visit #3'), findsOneWidget);
       expect(find.text('#WhereIsKennyNorway'), findsOneWidget);
 
       await t.runAsync(() async {
@@ -140,10 +147,12 @@ void main() {
 
     testWidgets('first visit shows just the date', (t) async {
       await t.pumpWidget(MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
         home: FoundKennyCelebration(foundCount: 1, now: DateTime(2026, 7, 1)),
       ));
       await t.pump(const Duration(seconds: 4));
-      expect(find.text('1 Jul 2026'), findsOneWidget);
+      expect(find.text('Jul 1, 2026'), findsOneWidget);
     });
   });
 
@@ -161,6 +170,6 @@ void main() {
     await ShareService.copyHashtags();
     expect(ShareService.hashtags.first, '#WhereIsKennyNorway');
     expect(copied, startsWith('#WhereIsKennyNorway #WhereIsKenny'));
-    expect(ShareService.caption(), contains('#WhereIsKennyNorway'));
+    expect(ShareService.caption('Hi'), startsWith('Hi\n#WhereIsKennyNorway'));
   });
 }

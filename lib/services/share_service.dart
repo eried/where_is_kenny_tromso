@@ -23,8 +23,9 @@ class ShareService {
 
   static String get hashtagLine => hashtags.join(' ');
 
-  static String caption() =>
-      'I found Kenny on Finnlandsfjellet, Tromsø! 🧡\n$hashtagLine';
+  /// [intro] is the translated first line ("I found Kenny..."); hashtags
+  /// stay the same in every language so posts are found under one tag.
+  static String caption(String intro) => '$intro\n$hashtagLine';
 
   /// Instagram drops text passed by the share sheet, so hashtags also go to
   /// the clipboard and the user can paste them into their post.
@@ -38,21 +39,21 @@ class ShareService {
     return box.localToGlobal(Offset.zero) & box.size;
   }
 
-  static Future<void> shareCard(BuildContext context, Uint8List png) async {
+  static Future<void> shareCard(BuildContext context, Uint8List png, String intro) async {
     final origin = _origin(context);
     await copyHashtags();
     await SharePlus.instance.share(ShareParams(
-      text: caption(),
+      text: caption(intro),
       files: [XFile.fromData(png, mimeType: 'image/png', name: 'found_kenny.png')],
       sharePositionOrigin: origin,
     ));
   }
 
-  static Future<void> sharePhoto(BuildContext context, String path) async {
+  static Future<void> sharePhoto(BuildContext context, String path, String intro) async {
     final origin = _origin(context);
     await copyHashtags();
     await SharePlus.instance.share(ShareParams(
-      text: caption(),
+      text: caption(intro),
       files: [XFile(path, mimeType: 'image/jpeg')],
       sharePositionOrigin: origin,
     ));

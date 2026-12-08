@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../../../l10n/gen/app_localizations.dart';
 
 import '../../../services/hot_cold_tracker.dart';
 
@@ -18,12 +19,13 @@ class HotColdBadge extends StatelessWidget {
           opacity: anim,
           child: ScaleTransition(scale: anim, child: child),
         ),
-        child: trend == Trend.none ? const SizedBox.shrink() : _pill(),
+        child: trend == Trend.none ? const SizedBox.shrink() : _pill(context),
       ),
     );
   }
 
-  Widget _pill() {
+  Widget _pill(BuildContext context) {
+    final l = AppLocalizations.of(context);
     final warm = trend == Trend.warmer;
     final color = warm ? const Color(0xFFFF6B35) : const Color(0xFF4FC3F7);
     return Container(
@@ -40,7 +42,7 @@ class HotColdBadge extends StatelessWidget {
           Icon(warm ? Icons.local_fire_department : Icons.ac_unit, color: color, size: 20),
           const SizedBox(width: 6),
           Text(
-            warm ? 'Warmer!' : 'Colder…',
+            warm ? l.warmer : l.colder,
             style: TextStyle(color: color, fontSize: 16, fontWeight: FontWeight.w700),
           ),
         ],

@@ -4,6 +4,8 @@ import 'dart:ui' as ui;
 import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
 import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:intl/intl.dart';
+import '../../../l10n/gen/app_localizations.dart';
 
 import '../../../services/share_service.dart';
 
@@ -78,7 +80,7 @@ class _FoundKennyCelebrationState extends State<FoundKennyCelebration>
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.maybeOf(context)
-            ?.showSnackBar(SnackBar(content: Text('Could not share: $e')));
+            ?.showSnackBar(SnackBar(content: Text(AppLocalizations.of(context).shareError('$e'))));
       }
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -86,6 +88,7 @@ class _FoundKennyCelebrationState extends State<FoundKennyCelebration>
   }
 
   Future<void> _shareCard(BuildContext buttonContext) => _run(() async {
+        final intro = AppLocalizations.of(context).shareCaption;
         final image = await _captureCard();
         if (widget.onShareCard != null) {
           if (!buttonContext.mounted) return;
@@ -93,11 +96,12 @@ class _FoundKennyCelebrationState extends State<FoundKennyCelebration>
         }
         final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
         if (!buttonContext.mounted) return;
-        await ShareService.shareCard(buttonContext, bytes!.buffer.asUint8List());
+        await ShareService.shareCard(buttonContext, bytes!.buffer.asUint8List(), intro);
       });
 
   Future<void> _takePhoto(BuildContext buttonContext) => _run(() async {
         if (widget.onTakePhoto != null) return widget.onTakePhoto!(buttonContext);
+        final intro = AppLocalizations.of(context).shareCaption;
         final photo = await ImagePicker().pickImage(
           source: ImageSource.camera,
           preferredCameraDevice: CameraDevice.front,
@@ -105,12 +109,13 @@ class _FoundKennyCelebrationState extends State<FoundKennyCelebration>
           maxWidth: 2400,
         );
         if (photo == null || !buttonContext.mounted) return;
-        await ShareService.sharePhoto(buttonContext, photo.path);
+        await ShareService.sharePhoto(buttonContext, photo.path, intro);
       });
 
   @override
   Widget build(BuildContext context) {
     final now = widget.now ?? DateTime.now();
+    final l = AppLocalizations.of(context);
     return Material(
       type: MaterialType.transparency,
       child: Stack(
@@ -147,7 +152,7 @@ class _FoundKennyCelebrationState extends State<FoundKennyCelebration>
                                 key: const ValueKey('take-photo'),
                                 onPressed: _busy ? null : () => _takePhoto(btnCtx),
                                 icon: const Icon(Icons.photo_camera_front),
-                                label: const Text('Take selfie'),
+                                label: Text(l.takeSelfie, maxLines: 1, overflow: TextOverflow.ellipsis),
                                 style: FilledButton.styleFrom(
                                   backgroundColor: const Color(0xFFFF6B35),
                                   minimumSize: const Size.fromHeight(52),
@@ -162,7 +167,7 @@ class _FoundKennyCelebrationState extends State<FoundKennyCelebration>
                                 key: const ValueKey('share-card'),
                                 onPressed: _busy ? null : () => _shareCard(btnCtx),
                                 icon: const Icon(Icons.ios_share),
-                                label: const Text('Share'),
+                                label: Text(l.share, maxLines: 1, overflow: TextOverflow.ellipsis),
                                 style: OutlinedButton.styleFrom(
                                   foregroundColor: Colors.white,
                                   side: const BorderSide(color: Colors.white38),
@@ -175,8 +180,7 @@ class _FoundKennyCelebrationState extends State<FoundKennyCelebration>
                       ),
                       const SizedBox(height: 10),
                       Text(
-                        'Hashtags are copied when you share: paste them in your post\n'
-                        '${ShareService.hashtags.first}',
+                        '${l.hashtagsHint}\n${ShareService.hashtags.first}',
                         textAlign: TextAlign.center,
                         style: TextStyle(color: Colors.white.withValues(alpha: 0.55), fontSize: 13),
                       ),
@@ -184,7 +188,7 @@ class _FoundKennyCelebrationState extends State<FoundKennyCelebration>
                       TextButton(
                         key: const ValueKey('close-celebration'),
                         onPressed: () => Navigator.of(context).pop(),
-                        child: const Text('Close', style: TextStyle(color: Colors.white70)),
+                        child: Text(l.close, style: const TextStyle(color: Colors.white70)),
                       ),
                     ],
                   ),
@@ -203,14 +207,10 @@ class _ShareCard extends StatelessWidget {
   final DateTime date;
   final int foundCount;
 
-  static const _months = [
-    'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
-    'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
-  ];
-
   @override
   Widget build(BuildContext context) {
-    final dateText = '${date.day} ${_months[date.month - 1]} ${date.year}';
+    final l = AppLocalizations.of(context);
+    final dateText = DateFormat.yMMMd(l.localeName).format(date);
     return Container(
       padding: const EdgeInsets.fromLTRB(24, 24, 24, 20),
       decoration: BoxDecoration(
@@ -228,9 +228,10 @@ class _ShareCard extends StatelessWidget {
         children: [
           Image.asset('assets/images/kenny_splash_icon.png', height: 120),
           const SizedBox(height: 12),
-          const Text(
-            'I FOUND KENNY!',
-            style: TextStyle(
+          Text(
+            l.cardTitle,
+            textAlign: TextAlign.center,
+            style: const TextStyle(
               color: Colors.white,
               fontSize: 32,
               fontWeight: FontWeight.w900,
@@ -244,7 +245,7 @@ class _ShareCard extends StatelessWidget {
           ),
           const SizedBox(height: 2),
           Text(
-            foundCount > 1 ? '$dateText · visit #$foundCount' : dateText,
+            foundCount > 1 ? l.cardVisit(dateText, foundCount) : dateText,
             key: const ValueKey('card-date'),
             style: TextStyle(color: Colors.white.withValues(alpha: 0.85), fontSize: 14),
           ),

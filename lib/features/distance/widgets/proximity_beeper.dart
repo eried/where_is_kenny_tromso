@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../../../l10n/gen/app_localizations.dart';
 import '../../../services/audio_service.dart';
 
 class ProximityBeeperToggle extends StatefulWidget {
@@ -89,7 +90,7 @@ class _ProximityBeeperToggleState extends State<ProximityBeeperToggle> {
           ),
         ),
         Text(
-          _isEnabled ? 'Sound ON' : 'Sound OFF',
+          _isEnabled ? AppLocalizations.of(context).soundOn : AppLocalizations.of(context).soundOff,
           style: TextStyle(
             fontSize: 12,
             color: _isEnabled ? Colors.orange : Colors.grey,
