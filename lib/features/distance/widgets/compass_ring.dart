@@ -222,10 +222,10 @@ class _RingPainter extends CustomPainter {
       p,
       6,
       Paint()
-        ..color = color.withValues(alpha: 0.55)
+        ..color = color.withValues(alpha: 0.32)
         ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 5),
     );
-    canvas.drawCircle(p, 3, Paint()..color = Color.lerp(color, Colors.white, 0.45)!);
+    canvas.drawCircle(p, 3, Paint()..color = Color.lerp(color, Colors.white, 0.25)!.withValues(alpha: 0.7));
   }
 
   @override
