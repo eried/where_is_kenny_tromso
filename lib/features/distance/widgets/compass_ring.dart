@@ -169,7 +169,7 @@ class _RingPainter extends CustomPainter {
   final double tailDeg;
   final Color color;
 
-  static const _minTrail = 16.0;
+  static const _fullTrail = 20.0; // trail at full strength from this length
   static const _maxTrail = 70.0;
 
   @override
@@ -196,37 +196,36 @@ class _RingPainter extends CustomPainter {
       canvas.drawLine(at(deg, r), at(deg, r - len), tick);
     }
 
-    // Trail: from the lagging end to the dot, at least a short tail on the
-    // side the dot last came from.
-    var gap = dotDeg - tailDeg;
-    final sign = gap < 0 ? -1.0 : 1.0;
-    if (gap.abs() < _minTrail) gap = _minTrail * sign;
-    gap = gap.clamp(-_maxTrail, _maxTrail);
-    const steps = 18;
-    final rect = Rect.fromCircle(center: c, radius: r);
-    final trail = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeCap = StrokeCap.round
-      ..strokeWidth = 3
-      ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 2.5);
-    for (var s = 0; s < steps; s++) {
-      final t0 = s / steps;
-      final from = dotDeg - gap * (1 - t0);
-      final sweep = gap / steps;
-      trail.color = color.withValues(alpha: 0.45 * t0 * t0);
-      canvas.drawArc(rect, (from - 90) * math.pi / 180, sweep * math.pi / 180, false, trail);
+    // Trail: from the lagging end to the dot. It only exists while the dot
+    // moves; once the phone is still, the lagging end catches up and the
+    // trail shrinks and fades away smoothly.
+    final gap = (dotDeg - tailDeg).clamp(-_maxTrail, _maxTrail);
+    if (gap.abs() > 0.5) {
+      final fade = (gap.abs() / _fullTrail).clamp(0.0, 1.0);
+      const steps = 18;
+      final rect = Rect.fromCircle(center: c, radius: r);
+      final trail = Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeCap = StrokeCap.round
+        ..strokeWidth = 2.5
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 2);
+      for (var s = 0; s < steps; s++) {
+        final t0 = s / steps;
+        final from = dotDeg - gap * (1 - t0);
+        trail.color = color.withValues(alpha: 0.45 * fade * t0 * t0);
+        canvas.drawArc(rect, (from - 90) * math.pi / 180, gap / steps * math.pi / 180, false, trail);
+      }
     }
-
     // Glowing dot.
     final p = at(dotDeg, r);
     canvas.drawCircle(
       p,
-      10,
+      6,
       Paint()
         ..color = color.withValues(alpha: 0.55)
-        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8),
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 5),
     );
-    canvas.drawCircle(p, 5, Paint()..color = Color.lerp(color, Colors.white, 0.45)!);
+    canvas.drawCircle(p, 3, Paint()..color = Color.lerp(color, Colors.white, 0.45)!);
   }
 
   @override
