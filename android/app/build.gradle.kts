@@ -26,6 +26,7 @@ android {
 
     defaultConfig {
         applicationId = "com.eried.whereiskenny"
+        manifestPlaceholders["appLabel"] = "Where Is Kenny"
         minSdk = flutter.minSdkVersion
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
@@ -44,7 +45,14 @@ android {
     }
 
     buildTypes {
+        // Debug/profile builds install as a separate app ("Kenny DEV") next to
+        // the Play Store version, so they can be field-tested on a real phone.
+        debug {
+            applicationIdSuffix = ".dev"
+            manifestPlaceholders["appLabel"] = "Kenny DEV"
+        }
         release {
+            manifestPlaceholders["appLabel"] = "Where Is Kenny"
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",

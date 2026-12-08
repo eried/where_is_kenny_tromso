@@ -35,6 +35,13 @@ class SettingsService {
   set soundEnabled(bool enabled) {
     _prefs?.setBool(_soundEnabledKey, enabled);
   }
+
+  // Number of visits to Kenny (stored only on this device)
+  static const String _foundCountKey = 'found_count';
+  int get foundCount => _prefs?.getInt(_foundCountKey) ?? 0;
+  set foundCount(int n) {
+    _prefs?.setInt(_foundCountKey, n);
+  }
 }
 
 // Global instance

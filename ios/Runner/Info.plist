@@ -31,7 +31,11 @@
 		<false/>
 		<!-- Location (foreground only; the Always key is present only because the geolocator
 	     binary references that API and App Store Connect rejects a missing purpose string) -->
-		<key>NSLocationWhenInUseUsageDescription</key>
+		<key>NSCameraUsageDescription</key>
+	<string>Take a photo with Kenny to share when you find him.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Pick a photo with Kenny to share.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
 		<string>Where Is Kenny uses your location to show how far you are from the Kenny sculpture in Tromsø.</string>
 		<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
 		<string>Where Is Kenny uses your location to show how far you are from the Kenny sculpture in Tromsø. Location is only used while the app is open.</string>

@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:geolocator/geolocator.dart';
 import '../config/constants.dart';
+import 'navigation_math.dart';
 
 enum LocationErrorType {
   serviceDisabled,
@@ -94,6 +95,7 @@ class LocationService {
         userLongitude: position.longitude,
         userAltitude: position.altitude,
         accuracy: position.accuracy,
+        bearingToKenny: NavigationMath.bearing(position.latitude, position.longitude, KennyLocation.latitude, KennyLocation.longitude),
       ));
     });
   }
@@ -173,12 +175,16 @@ class DistanceInfo {
   final double userAltitude;
   final double accuracy;
 
+  /// Degrees from true north to Kenny.
+  final double bearingToKenny;
+
   DistanceInfo({
     required this.distanceMeters,
     required this.userLatitude,
     required this.userLongitude,
     required this.userAltitude,
     required this.accuracy,
+    this.bearingToKenny = 0,
   });
 
   /// Get distance in appropriate unit based on size

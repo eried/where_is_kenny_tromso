@@ -1,9 +1,9 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../services/ads_service.dart';
 import '../../config/constants.dart';
+import '../../services/share_service.dart';
 
 class AboutScreen extends StatefulWidget {
   const AboutScreen({super.key});
@@ -284,8 +284,7 @@ class _AboutScreenState extends State<AboutScreen> {
             Center(
               child: GestureDetector(
                 onTap: () async {
-                  const hashtags = '#WhereIsKenny #KennyTromsø #Finnlandsfjellet #SouthPark #Tromso';
-                  await Clipboard.setData(const ClipboardData(text: hashtags));
+                  await ShareService.copyHashtags();
                   if (context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
@@ -312,8 +311,8 @@ class _AboutScreenState extends State<AboutScreen> {
                       color: Colors.pink.withValues(alpha: 0.5),
                     ),
                   ),
-                  child: const Text(
-                    '#WhereIsKenny #KennyTromsø\n#Finnlandsfjellet #SouthPark #Tromso',
+                  child: Text(
+                    ShareService.hashtags.join(' '),
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: Colors.white,
