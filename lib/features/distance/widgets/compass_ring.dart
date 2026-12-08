@@ -48,11 +48,27 @@ class _CompassRingState extends State<CompassRing> {
   StreamSubscription<HeadingReading>? _sub;
   StreamSubscription<bool>? _flatSub;
   Timer? _stillTimer;
-  bool _flat = false;
+  Timer? _hideTimer;
+  late bool _flat = widget.flat == null; // no accelerometer: assume flat
   bool _moving = false;
+  bool _faded = false;
 
-  /// Chevron shows while the phone is flat or turning, then fades to the dot.
-  bool get _showChevron => _flat || _moving;
+  /// How long the chevron stays once the phone is still.
+  static const hideAfter = Duration(seconds: 4);
+
+  /// Only shown while the phone is held flat (where the compass is right):
+  /// a dot while turning, a chevron once still, then it fades away until the
+  /// phone moves again. Without a compass the dot simply stays.
+  bool get _hasCompass => widget.headings != null;
+  bool get _visible => !_hasCompass || (_flat && !_faded);
+  bool get _showChevron => _hasCompass && !_moving;
+
+  void _startHideTimer() {
+    _hideTimer?.cancel();
+    _hideTimer = Timer(hideAfter, () {
+      if (mounted) setState(() => _faded = true);
+    });
+  }
   double? _heading;
   bool _needsCalibration = false;
 
@@ -78,7 +94,7 @@ class _CompassRingState extends State<CompassRing> {
     }
     if (old.flat != widget.flat) {
       _flatSub?.cancel();
-      _flat = false;
+      _flat = widget.flat == null;
       _listenFlat();
     }
     _update();
@@ -92,9 +108,13 @@ class _CompassRingState extends State<CompassRing> {
         _heading = _smoother.add(r.heading);
         if (before != null && NavigationMath.relative(_heading!, before).abs() > 1.5) {
           _moving = true;
+          _faded = false;
+          _hideTimer?.cancel();
           _stillTimer?.cancel();
-          _stillTimer = Timer(const Duration(milliseconds: 1500), () {
-            if (mounted) setState(() => _moving = false);
+          _stillTimer = Timer(const Duration(milliseconds: 700), () {
+            if (!mounted) return;
+            setState(() => _moving = false);
+            _startHideTimer();
           });
         }
         _needsCalibration = r.needsCalibration;
@@ -105,7 +125,13 @@ class _CompassRingState extends State<CompassRing> {
 
   void _listenFlat() {
     _flatSub = widget.flat?.listen((f) {
-      if (mounted) setState(() => _flat = f);
+      if (!mounted) return;
+      setState(() {
+        _flat = f;
+        _faded = false;
+      });
+      if (f && !_moving) _startHideTimer();
+      if (!f) _hideTimer?.cancel();
     });
   }
 
@@ -122,6 +148,7 @@ class _CompassRingState extends State<CompassRing> {
     _sub?.cancel();
     _flatSub?.cancel();
     _stillTimer?.cancel();
+    _hideTimer?.cancel();
     super.dispose();
   }
 
@@ -166,9 +193,21 @@ class _CompassRingState extends State<CompassRing> {
                     tween: Tween(end: _showChevron ? 1 : 0),
                     duration: const Duration(milliseconds: 600),
                     curve: Curves.easeInOut,
-                    builder: (context, chevron, _) => CustomPaint(
-                      size: Size.square(d),
-                      painter: _RingPainter(dotDeg: dot, tailDeg: tail, chevron: chevron, color: widget.color),
+                    builder: (context, chevron, _) => TweenAnimationBuilder<double>(
+                      key: const ValueKey('kenny-visible'),
+                      tween: Tween(end: _visible ? 1 : 0),
+                      duration: const Duration(milliseconds: 500),
+                      curve: Curves.easeInOut,
+                      builder: (context, visible, _) => CustomPaint(
+                        size: Size.square(d),
+                        painter: _RingPainter(
+                          dotDeg: dot,
+                          tailDeg: tail,
+                          chevron: chevron,
+                          visible: visible,
+                          color: widget.color,
+                        ),
+                      ),
                     ),
                   ),
                 ),
@@ -194,13 +233,16 @@ class _CompassRingState extends State<CompassRing> {
 }
 
 class _RingPainter extends CustomPainter {
-  _RingPainter({required this.dotDeg, required this.tailDeg, required this.chevron, required this.color});
+  _RingPainter({required this.dotDeg, required this.tailDeg, required this.chevron, required this.visible, required this.color});
 
   final double dotDeg;
   final double tailDeg;
 
   /// 0 = plain dot, 1 = chevron pointing at Kenny; crossfades in between.
   final double chevron;
+
+  /// Overall opacity: 0 hides everything (phone not flat, or idle).
+  final double visible;
   final Color color;
 
   static const _fullTrail = 20.0; // trail at full strength from this length
@@ -208,6 +250,7 @@ class _RingPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
+    if (visible <= 0) return;
     final c = size.center(Offset.zero);
     final r = size.width / 2 - 10; // room for the glow
     Offset at(double deg, double radius) {
@@ -231,19 +274,19 @@ class _RingPainter extends CustomPainter {
       for (var s = 0; s < steps; s++) {
         final t0 = s / steps;
         final from = dotDeg - gap * (1 - t0);
-        trail.color = color.withValues(alpha: 0.45 * fade * t0 * t0);
+        trail.color = color.withValues(alpha: 0.45 * visible * fade * t0 * t0);
         canvas.drawArc(rect, (from - 90) * math.pi / 180, gap / steps * math.pi / 180, false, trail);
       }
     }
     // Glowing dot, crossfading into a small chevron that points at Kenny.
     final p = at(dotDeg, r);
     final glow = Paint()
-      ..color = color.withValues(alpha: 0.32)
+      ..color = color.withValues(alpha: 0.32 * visible)
       ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 5);
     canvas.drawCircle(p, 6, glow);
     final core = Color.lerp(color, Colors.white, 0.25)!;
     if (chevron < 1) {
-      canvas.drawCircle(p, 3 * (1 - chevron * 0.5), Paint()..color = core.withValues(alpha: 0.7 * (1 - chevron)));
+      canvas.drawCircle(p, 3 * (1 - chevron * 0.5), Paint()..color = core.withValues(alpha: 0.7 * visible * (1 - chevron)));
     }
     if (chevron > 0) {
       canvas.save();
@@ -261,12 +304,12 @@ class _RingPainter extends CustomPainter {
           ..strokeWidth = 2.2
           ..strokeCap = StrokeCap.round
           ..strokeJoin = StrokeJoin.round
-          ..color = core.withValues(alpha: 0.8 * chevron),
+          ..color = core.withValues(alpha: 0.8 * visible * chevron),
       );
       canvas.restore();
     }
   }
   @override
   bool shouldRepaint(_RingPainter old) =>
-      old.dotDeg != dotDeg || old.tailDeg != tailDeg || old.chevron != chevron || old.color != color;
+      old.dotDeg != dotDeg || old.tailDeg != tailDeg || old.chevron != chevron || old.visible != visible || old.color != color;
 }

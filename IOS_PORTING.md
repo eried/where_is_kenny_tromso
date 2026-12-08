@@ -118,4 +118,4 @@ New features are pure Flutter (no native code changes needed). Verify on a **rea
 5. **Take selfie** (image_picker): camera permission prompt shows `NSCameraUsageDescription` text (added to Info.plist), front camera opens, photo goes to the share sheet.
 6. App Privacy (App Store Connect): photos are NOT collected (they go straight to the user's share sheet), so no new data type.
 
-- **Compass chevron (sensors_plus):** the dot turns into a chevron while the phone is flat or turning. It reads the accelerometer through CoreMotion; no permission prompt or Info.plist key is needed. Check it on a real iPhone: lay the phone flat and the chevron should appear; hold it upright and still and it should fade back to the dot.
+- **Compass chevron (sensors_plus):** the direction marker only shows while the phone is flat (a dot while turning, a chevron once still, gone after 4 s idle). It reads the accelerometer through CoreMotion; no permission prompt or Info.plist key is needed. Check it on a real iPhone: upright = nothing; flat = chevron; turn = dot; leave it still = fades away.

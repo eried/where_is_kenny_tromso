@@ -82,11 +82,16 @@ void main() {
       await c.close();
     });
 
-    testWidgets('chevron appears while turning or flat, then fades back to the dot', (t) async {
-      double chevron() => t
-          .widget<TweenAnimationBuilder<double>>(find.byKey(const ValueKey('kenny-chevron')))
+    testWidgets('hidden unless flat; dot while turning, chevron when still, then fades', (t) async {
+      double tw(String key) => t
+          .widget<TweenAnimationBuilder<double>>(find.byKey(ValueKey(key)))
           .tween
           .end!;
+      Future<void> settle() async {
+        await t.pump();
+        await t.pump();
+      }
+
       final c = StreamController<HeadingReading>();
       final flat = StreamController<bool>();
       await t.pumpWidget(wrap(CompassRing(
@@ -97,24 +102,34 @@ void main() {
         child: const Text('355 m'),
       )));
       c.add(const HeadingReading(0));
-      await t.pump();
-      expect(chevron(), 0); // still, not flat: dot
-
-      c.add(const HeadingReading(40)); // turning
-      await t.pump();
-      await t.pump();
-      expect(chevron(), 1);
-      await t.pump(const Duration(milliseconds: 1600)); // stopped turning
-      expect(chevron(), 0);
+      await settle();
+      expect(tw('kenny-visible'), 0); // not flat yet: nothing shown
 
       flat.add(true);
-      await t.pump();
-      await t.pump();
-      expect(chevron(), 1);
-      flat.add(false);
-      await t.pump();
-      await t.pump();
-      expect(chevron(), 0);
+      await settle();
+      expect(tw('kenny-visible'), 1);
+      expect(tw('kenny-chevron'), 1); // flat and still: chevron
+
+      c.add(const HeadingReading(40)); // turning
+      await settle();
+      expect(tw('kenny-visible'), 1);
+      expect(tw('kenny-chevron'), 0); // dot while moving
+
+      await t.pump(const Duration(milliseconds: 800)); // stopped
+      expect(tw('kenny-chevron'), 1);
+      expect(tw('kenny-visible'), 1);
+
+      await t.pump(const Duration(seconds: 4) + const Duration(milliseconds: 100));
+      expect(tw('kenny-visible'), 0); // idle: fades away
+
+      c.add(const HeadingReading(80)); // moves again: back
+      await settle();
+      expect(tw('kenny-visible'), 1);
+
+      flat.add(false); // tilted up: hidden
+      await settle();
+      expect(tw('kenny-visible'), 0);
+
       await t.pumpAndSettle();
       await c.close();
       await flat.close();
