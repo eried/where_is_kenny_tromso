@@ -5,7 +5,7 @@ A Flutter app (Android + iOS) that guides you to the 14 kg, 3D-printed Kenny sta
 [Get it on Google Play](https://play.google.com/store/apps/details?id=com.eried.whereiskenny) · Found him? Post it with **#WhereIsKennyNorway**
 
 <p>
-  <img src="store/screenshots/phone/1_compass.png" width="200" alt="Compass arrow and distance">
+  <img src="store/screenshots/phone/1_compass.png" width="200" alt="Compass ring and distance">
   <img src="store/screenshots/phone/2_warmer.png" width="200" alt="Warmer / colder">
   <img src="store/screenshots/phone/3_found.png" width="200" alt="Found Kenny card">
   <img src="store/screenshots/phone/4_about.png" width="200" alt="The story">
@@ -14,7 +14,7 @@ A Flutter app (Android + iOS) that guides you to the 14 kg, 3D-printed Kenny sta
 ## Features
 
 - **Distance to Kenny**: live GPS distance (3D, including altitude), metric or imperial.
-- **Compass arrow**: points where to walk ("Turn left 40°"), with true-north correction and a calibration hint.
+- **Compass ring**: hold the phone flat and a small glowing arrow on a faint ring around the distance points at Kenny (true-north corrected). It shows as a dot while you turn and fades away when idle.
 - **Warmer / colder** hints that ignore GPS jitter.
 - **Proximity beeper**: steady rhythm that speeds up as you get closer.
 - **"You found Kenny!"**: confetti, sound, a shareable card and a **Take selfie** button. Sharing goes through the phone's own share sheet, so there's no server and no account; hashtags are copied for Instagram.
@@ -56,7 +56,7 @@ Not translated on purpose: soundboard names and audio, hashtags, news headlines,
 lib/
   app.dart                     navigation, locale selection
   config/                      Kenny's coordinates, distance messages
-  features/distance/           distance screen, compass arrow, warmer/colder, celebration
+  features/distance/           distance screen, compass ring, warmer/colder, celebration
   features/soundboard/         soundboard (assets/config/sounds.json)
   features/model_viewer/       3D model (assets/config/model_config.json)
   features/about/              story, credits, privacy links
