@@ -1,7 +1,7 @@
 name: where_is_kenny
 description: "Find Kenny from South Park! Distance tracker, soundboard, and 3D model explorer."
 publish_to: 'none'
-version: 1.0.1+20
+version: 1.0.1+21
 
 environment:
   sdk: ^3.10.4
@@ -35,6 +35,8 @@ dependencies:
 
 dev_dependencies:
   flutter_test:
+    sdk: flutter
+  integration_test:
     sdk: flutter
   flutter_lints: ^6.0.0
   flutter_launcher_icons: ^0.14.3

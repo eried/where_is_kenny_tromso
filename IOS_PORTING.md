@@ -1,7 +1,7 @@
 # iOS port & TestFlight handoff — Where Is Kenny
 
 Prepared on Windows (2026-12-08). Everything below the "Mac steps" line has to happen on a Mac.
-Android package / iOS bundle ID: **`com.eried.whereiskenny`** · version **1.0.1 (build 20)**
+Android package / iOS bundle ID: **`com.eried.whereiskenny`** · version **1.0.1 (build 21)** · Apple team **`WA6DVMW865`** (set in the Xcode project)
 
 ---
 
@@ -20,6 +20,21 @@ Android package / iOS bundle ID: **`com.eried.whereiskenny`** · version **1.0.1
 | Android fixes | Startup ANR (seen in Play Console, Galaxy A13): `MobileAds.initialize()` was awaited before `runApp`. It is now deferred. Gradle 9.5 / AGP 9.3.1 / Kotlin 2.4.20. **R8 keep rules** (`android/app/proguard-rules.pro`): without them the release build crashed at launch (WorkManager's Room DB, pulled in by GMA 25.x, was stripped). `kotlin.incremental=false` works around a Windows cross-drive Kotlin cache bug. |
 | Checks | `flutter analyze`: 0 issues. `flutter test`: 5/5 pass. **Android release APK tested on an Android 15 emulator**: launch, live distance, Sounds, 3D model, About → Reveal → Maps, second launch → consent → banner after 30 s. No crashes. Signed `app-release.aab` builds (not uploaded to Play). |
 
+## Mac status (2026-12-08)
+
+| Area | State |
+|---|---|
+| Simulator run | Works on iPhone 18 Pro (iOS 27.2) and iPad Pro 13" with Flutter 3.50.2 / Xcode 27.2. |
+| iOS bug fixed | **Proximity beep was silent on iOS** (`DarwinAudioError: Failed to set source`). audioplayers writes in-memory bytes to an extensionless temp file on iOS, and AVPlayer can't tell it's a WAV. Fixed by passing `mimeType: 'audio/wav'` to `BytesSource` in `audio_service.dart`. |
+| Smoke test | `integration_test/smoke_test.dart` walks the checklist below on a device: unit toggle, beep, every sound button, 3D model, About → Reveal → Maps. Passes. |
+| Checked | Location deny/allow, distance at Kenny and Tromsø centre, no ads on first launch, consent form on second launch, iPad portrait, release build compiles. |
+| Not checked yet | Test banner after tapping Consent, audible sound / silent switch on a real phone, iPad landscape. |
+
+Mac notes:
+- In Xcode 27 the Simulator app lives at `/Applications/Xcode.app/Contents/Applications/DeviceHub.app`, so `open -a Simulator` fails. `xcrun simctl` works.
+- Flutter 3.50.2 is installed side by side at `~/dev/flutter-3.50.2` (the shared `~/dev/flutter` is older). Use `export PATH=~/dev/flutter-3.50.2/bin:$PATH`.
+- Run the smoke test: install the app and pre-grant location (`xcrun simctl privacy <id> grant location com.eried.whereiskenny`), then `flutter test integration_test/smoke_test.dart -d <id>`. Without the grant it stalls on the location prompt.
+
 ---
 
 ## Mac steps
@@ -33,7 +48,7 @@ Android package / iOS bundle ID: **`com.eried.whereiskenny`** · version **1.0.1
 ```bash
 git pull
 flutter clean && flutter pub get
-open -a Simulator                 # boot e.g. iPhone 17 Pro
+open -a Simulator                 # Xcode 27: open the DeviceHub app instead (see Mac notes)
 flutter devices                   # note the simulator id
 flutter run -d <simulator-id>     # debug build, hot reload with r
 ```
@@ -92,7 +107,16 @@ Export compliance is pre-answered via `ITSAppUsesNonExemptEncryption=false`.
 
 **Screenshots** (needed for review/App Store, not internal TestFlight): 6.9" iPhone (1320×2868). iPad 13" (2064×2752) is also required while `TARGETED_DEVICE_FAMILY = 1,2`. To skip iPad, set the device family to iPhone only in Xcode (Runner → General → Supported Destinations). The Android captures are in `store_assets/` and can be redone at iOS sizes from the Simulator (⌘S).
 
-### 6. ⚠️ App Review risks (read before external TestFlight / App Store)
+### 6. After TestFlight: publishing on the App Store
+TestFlight builds and App Store releases come from the same uploaded build. There's no separate upload.
+1. In App Store Connect → the app → **iOS App** version **1.0.1**: fill in description, keywords, support URL, privacy policy URL, category, age rating questionnaire, App Privacy answers (§4), and upload screenshots.
+2. **Build** section → pick the TestFlight build you tested.
+3. **App Review Information**: contact details, and a note explaining that the app finds the real Kenny sculpture in Tromsø (no login needed; location works anywhere, it just shows a long distance).
+4. Pricing and availability: free, pick countries.
+5. **Add for Review** → **Submit**. Review usually takes 1–2 days. Choose manual or automatic release; after approval, manual means you press **Release**.
+If rejected (likely reason: §7), you answer in Resolution Center or upload a new build and resubmit.
+
+### 7. ⚠️ App Review risks (read before external TestFlight / App Store)
 - **Guideline 5.2 (intellectual property)**: the app uses South Park character names, show audio clips (`assets/sounds/`, sourced from a sound-clip site) and the Kenny likeness. Google Play accepted it, but Apple is noticeably stricter about third-party trademarks and copyrighted audio. The in-app disclaimer helps but doesn't grant rights. Expect a possible 5.2.1/5.2.2 rejection. Mitigations: lead with the real Tromsø sculpture (art/tourism angle, which the store text already does), avoid show names/imagery in the app name, icon and screenshots, and consider dropping or replacing the show audio clips for iOS.
 - **Guideline 4.2 (minimum functionality)**: fine as long as the distance finder, sounds and 3D viewer all work. Make sure none of them is a broken WebView or a silent button on review devices.
 - Internal TestFlight testers are **not** affected by either point (no review).

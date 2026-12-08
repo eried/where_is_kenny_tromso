@@ -351,7 +351,7 @@ class AudioService {
       _lastBeepTime = now;
       try {
         await _beepPlayer!.stop();
-        await _beepPlayer!.play(BytesSource(beepData));
+        await _beepPlayer!.play(BytesSource(beepData, mimeType: 'audio/wav'));
       } catch (e) {
         debugPrint('Beep error: $e');
         _isPlayingBeep = false;
@@ -376,7 +376,7 @@ class AudioService {
     _lastBeepTime = DateTime.now();
     try {
       await _beepPlayer!.stop();
-      await _beepPlayer!.play(BytesSource(beepData));
+      await _beepPlayer!.play(BytesSource(beepData, mimeType: 'audio/wav'));
     } catch (e) {
       debugPrint('Immediate beep error: $e');
       _isPlayingBeep = false;
