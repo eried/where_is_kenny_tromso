@@ -1,122 +1,77 @@
 # Where Is Kenny?
 
-A cross-platform Flutter app to find Kenny from South Park! Features distance tracking to Kenny's figure in Tromso, Norway, a soundboard with Kenny sounds, and a 3D model explorer.
+A Flutter app (Android + iOS) that guides you to the 14 kg, 3D-printed Kenny statue on **Finnlandsfjellet, Tromsø, Norway**, the one that appeared in summer 2025 and made national news.
+
+[Get it on Google Play](https://play.google.com/store/apps/details?id=com.eried.whereiskenny) · Found him? Post it with **#WhereIsKennyNorway**
+
+<p>
+  <img src="store/screenshots/phone/1_compass.png" width="200" alt="Compass arrow and distance">
+  <img src="store/screenshots/phone/2_warmer.png" width="200" alt="Warmer / colder">
+  <img src="store/screenshots/phone/3_found.png" width="200" alt="Found Kenny card">
+  <img src="store/screenshots/phone/4_about.png" width="200" alt="The story">
+</p>
 
 ## Features
 
-### 1. Distance Tracker
-- Real-time GPS distance to Kenny's location (69.705561°N, 18.832721°E, 488.8m altitude)
-- Animated distance display with color coding (green = close, red = far)
-- Automatic metric/imperial unit detection
-- Optional proximity beep with variable pitch
+- **Distance to Kenny**: live GPS distance (3D, including altitude), metric or imperial.
+- **Compass arrow**: points where to walk ("Turn left 40°"), with true-north correction and a calibration hint.
+- **Warmer / colder** hints that ignore GPS jitter.
+- **Proximity beeper**: steady rhythm that speeds up as you get closer.
+- **"You found Kenny!"**: confetti, sound, a shareable card and a **Take selfie** button. Sharing goes through the phone's own share sheet, so there's no server and no account; hashtags are copied for Instagram.
+- **Soundboard** and an interactive **3D model** of the statue.
+- **The story**: the artist, the news coverage and the official response.
+- **13 languages** following the phone's language: English, Norsk, Deutsch, Español, Français, Italiano, Nederlands, Svenska, Suomi, Polski, 中文, 日本語, 한국어.
 
-### 2. Kenny Soundboard
-- Grid of Kenny sound buttons
-- Easy to add new sounds via JSON config
-- Visual feedback and animations
+Privacy: location is used only on the phone; ads via Google AdMob with a consent form in the EEA/UK/CH. See [privacy_policy.md](privacy_policy.md).
 
-### 3. 3D Model Explorer
-- GLTF/GLB model viewer
-- X-ray mode with slider to reveal parts
-- Tap-to-focus on individual parts
-- Touch rotation for detailed inspection
-- Part info overlay
+## Development
 
-## Getting Started
-
-### Prerequisites
-- Flutter SDK 3.10.4+
-- Android Studio / Xcode (for mobile builds)
-- Chrome (for web builds)
-
-### Installation
+Requires Flutter 3.50+ (Dart 3.14). Android: AGP 9, Gradle 9.5, Java 17+.
 
 ```bash
-# Clone the repository
-git clone https://github.com/yourusername/where_is_kenny.git
-cd where_is_kenny
-
-# Get dependencies
 flutter pub get
-
-# Run on web
-flutter run -d chrome
-
-# Run on Android
-flutter run -d android
-
-# Run on iOS
-flutter run -d ios
+flutter test          # 80+ unit/widget tests (beeper timing, compass math, l10n, ...)
+flutter run           # debug build installs as "Kenny DEV" (com.eried.whereiskenny.dev)
 ```
 
-### Adding Sound Files
+Debug and profile builds use Google's test ad units and a separate app ID, so they install next to the Play Store version for field testing.
 
-1. Download Kenny sounds from [MyInstants](https://www.myinstants.com/en/search/?name=kenny)
-2. Add MP3 files to `assets/sounds/`
-3. Update `assets/config/sounds.json` with new entries
-4. Rebuild the app
-
-Required sounds:
-- `beep.mp3` - Proximity beep
-- `killed_kenny.mp3` - "They killed Kenny!"
-- `kenny_crying.mp3`, `kenny_muffled.mp3`, etc.
-
-### Adding 3D Models
-
-1. Export your model as GLTF/GLB format (Blender recommended)
-2. Add files to `assets/models/`
-3. Update `assets/config/model_config.json`
-4. Rebuild the app
-
-## Building for Production
+Release:
 
 ```bash
-# Web
-flutter build web --release
-
-# Android APK
-flutter build apk --release
-
-# Android App Bundle (for Play Store)
-flutter build appbundle --release
-
-# iOS (requires Mac with Xcode)
-flutter build ios --release
+flutter build appbundle --release   # needs android/key.properties + keystore (not in git)
 ```
 
-## Project Structure
+iOS is built on a Mac: see [IOS_PORTING.md](IOS_PORTING.md).
+
+### Translations
+
+UI texts live in `lib/l10n/app_<lang>.arb` (English is the template). Distance messages are one joke per line, so each language can have its own. `flutter test` checks every language for missing keys and placeholders. Store listing texts are in `store/listing/`.
+
+Not translated on purpose: soundboard names and audio, hashtags, news headlines, and the South Park catchphrases.
+
+### Project layout
 
 ```
 lib/
-├── main.dart              # App entry point
-├── app.dart               # Main app with navigation
-├── config/
-│   └── constants.dart     # Kenny coordinates, settings
-├── features/
-│   ├── distance/          # Distance tracker feature
-│   ├── soundboard/        # Kenny soundboard feature
-│   └── model_viewer/      # 3D model explorer feature
-├── services/
-│   ├── location_service.dart
-│   ├── audio_service.dart
-│   └── unit_converter.dart
-└── shared/
-    └── theme/             # App theming
+  app.dart                     navigation, locale selection
+  config/                      Kenny's coordinates, distance messages
+  features/distance/           distance screen, compass arrow, warmer/colder, celebration
+  features/soundboard/         soundboard (assets/config/sounds.json)
+  features/model_viewer/       3D model (assets/config/model_config.json)
+  features/about/              story, credits, privacy links
+  services/                    location, heading, beeper, audio, ads, sharing
+  l10n/                        translations (.arb) + generated code
+test/                          unit and widget tests
+store/                         Play listing texts and screenshots
 ```
 
-## Kenny's Location
+## Kenny's location
 
-The app tracks distance to a Kenny figure located at:
-- **Latitude**: 69.705561°N
-- **Longitude**: 18.832721°E
-- **Altitude**: 488.8 meters
+69.705561° N, 18.832721° E, 488.8 m. (The app hides it behind a "Reveal" button: finding him is the fun part.)
 
-This is near Tromso, Norway!
+## Credits & disclaimer
 
-## License
+App and statue by [Erwin Ried](https://ried.cl). 3D model by JHN_K on Cults3D. Sounds from MyInstants.
 
-This project is for educational/personal use. South Park is a trademark of Comedy Central/Paramount.
-
-## Contributing
-
-Feel free to submit issues and pull requests!
+South Park, Kenny McCormick and related characters are trademarks of Comedy Central / Paramount Global. This is an unofficial fan project, not affiliated with or endorsed by them.

@@ -1,29 +1,15 @@
-# Sound Files
+# Sound files
 
-Add MP3 sound files to this folder. The app will look for these files:
+Soundboard clips (MP3) used by the Sounds tab. The list, labels and icons come from `assets/config/sounds.json`; every file listed there must exist here.
 
-## Required Sounds
+The proximity beep is **not** a file: it is generated in code (`lib/services/audio_service.dart`), one short tone per pitch, so there is no `beep.mp3`.
 
-1. `beep.mp3` - Simple beep for proximity detection (high pitch)
-2. `killed_kenny.mp3` - "Oh my God, they killed Kenny!"
-3. `kenny_crying.mp3` - Kenny crying sound
-4. `kenny_muffled.mp3` - Kenny's muffled voice
-5. `omg_kenny.mp3` - "OMG Kenny!"
-6. `kenny_dies.mp3` - Kenny death sound
-7. `woah_kenny.mp3` - "WOAH KENNY!"
+`woohoo.mp3` is also played by the "You found Kenny!" celebration.
 
-## Where to Download
+## Adding a sound
 
-Visit: https://www.myinstants.com/en/search/?name=kenny
+1. Put the MP3 in this folder (keep it short and small).
+2. Add an entry to `assets/config/sounds.json` (`id`, `file`, `label`, `icon`).
+3. Rebuild. Soundboard labels are intentionally not translated.
 
-Look for South Park related Kenny sounds and download them.
-
-## Adding New Sounds
-
-1. Add the MP3 file to this folder
-2. Edit `assets/config/sounds.json` to add the new sound entry
-3. Rebuild the app
-
-## Note
-
-Make sure sound files are properly licensed for your use case.
+Source: https://www.myinstants.com/en/search/?name=kenny. Check the licence of anything you add.

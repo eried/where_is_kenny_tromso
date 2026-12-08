@@ -1,0 +1,24 @@
+TITLE:
+Where Is Kenny
+
+SHORT:
+寻找特罗姆瑟 Finnlandsfjellet 山上的 Kenny 雕像：指南针、提示音和自拍
+
+FULL:
+Where Is Kenny? 带你找到一座重 14 kg 的 3D 打印 Kenny 雕像。2025 年夏天，它神秘地出现在挪威特罗姆瑟（Tromsø）的 Finnlandsfjellet 山上，还登上了挪威全国新闻。
+
+功能：
+• 实时显示与 Kenny 的距离（米或英尺）
+• 指南针箭头，告诉你该往哪走
+• 边走边提示“越来越近！/ 越来越远…”
+• 接近提示音，离得越近响得越快
+• 找到他时有庆祝动画，还能分享卡片、一键自拍（#WhereIsKennyNorway）
+• Kenny 音效板和可互动的雕像 3D 模型
+• 雕像背后的故事、作者和新闻报道
+• 支持 13 种语言
+
+请穿好应对北极天气的衣物，尊重 Kenny 周围的石圈，不留痕迹。
+
+你的位置信息仅在手机上用于计算距离，绝不会发送给我们。
+
+非官方粉丝项目。与 South Park Studios、Comedy Central 或 Paramount 无关，也未获其认可。

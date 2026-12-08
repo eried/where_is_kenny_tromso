@@ -123,7 +123,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get youFoundKenny => 'KENNY ZNALEZIONY!';
 
   @override
-  String get cardinals => 'Pn,PnW,W,PdW,Pd,PdZ,Z,PnZ';
+  String get cardinals => 'N,NE,E,SE,S,SW,W,NW';
 
   @override
   String compassKennyIsTo(String direction) {

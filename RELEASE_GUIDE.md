@@ -1,161 +1,52 @@
-# Where Is Kenny - Google Play Release Guide
+# Where Is Kenny: Android release guide
 
-**Package Name:** `com.eried.whereiskenny`
-**Version:** 1.0.0 (Build 1)
+Package `com.eried.whereiskenny`. The version comes from `pubspec.yaml` (`version: 1.1.0+21` means versionName 1.1.0, versionCode 21). Bump the `+N` for every upload; Play rejects a reused code.
 
-## Step 1: Create a Keystore for Signing
+## One-time: signing
 
-Run this command to create a keystore (you'll need this to sign your app):
-
-```bash
-keytool -genkey -v -keystore ~/whereiskenny-release-key.jks -keyalg RSA -keysize 2048 -validity 10000 -alias whereiskenny
-```
-
-**Important:** Save the keystore file and remember the passwords!
-
-## Step 2: Configure Signing in Flutter
-
-Create a file `android/key.properties` with this content:
+Signing is already wired in `android/app/build.gradle.kts`. It reads `android/key.properties`, which is git-ignored:
 
 ```properties
-storePassword=YOUR_KEYSTORE_PASSWORD
-keyPassword=YOUR_KEY_PASSWORD
+storePassword=...
+keyPassword=...
 keyAlias=whereiskenny
-storeFile=C:/Users/YOUR_USERNAME/whereiskenny-release-key.jks
+storeFile=C:/path/to/whereiskenny-release-key.jks
 ```
 
-Replace:
-- `YOUR_KEYSTORE_PASSWORD` - password you chose in Step 1
-- `YOUR_KEY_PASSWORD` - key password you chose in Step 1
-- `YOUR_USERNAME` - your Windows username
+Back up the `.jks` and its passwords; every future update needs them (or Play App Signing's upload-key reset). Without `key.properties` the release build falls back to debug signing, and Play will reject that.
 
-## Step 3: Update build.gradle.kts for Release Signing
-
-Add this to `android/app/build.gradle.kts` before the `android {` block:
-
-```kotlin
-def keystoreProperties = new Properties()
-def keystorePropertiesFile = rootProject.file('key.properties')
-if (keystorePropertiesFile.exists()) {
-    keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
-}
-```
-
-Then update the `buildTypes` section:
-
-```kotlin
-signingConfigs {
-    create("release") {
-        keyAlias = keystoreProperties['keyAlias']
-        keyPassword = keystoreProperties['keyPassword']
-        storeFile = keystoreProperties['storeFile'] ? file(keystoreProperties['storeFile']) : null
-        storePassword = keystoreProperties['storePassword']
-    }
-}
-
-buildTypes {
-    release {
-        signingConfig = signingConfigs.getByName("release")
-    }
-}
-```
-
-## Step 4: Build the Release Bundle
+## Build and check
 
 ```bash
-flutter build appbundle --release
+flutter analyze
+flutter test
+flutter build appbundle --release      # build/app/outputs/bundle/release/app-release.aab
 ```
 
-The output will be at: `build/app/outputs/bundle/release/app-release.aab`
-
-## Step 5: Google Play Console Setup
-
-### 5.1 Create App in Play Console
-
-1. Go to: https://play.google.com/console
-2. Click "Create app"
-3. Fill in:
-   - **App name:** Where Is Kenny
-   - **Default language:** English (United States)
-   - **App or game:** App
-   - **Free or paid:** Free
-4. Accept policies and create
-
-### 5.2 Set Up App Content
-
-Complete all required sections:
-- **App access:** All functionality available
-- **Ads:** No ads
-- **Content rating:** Complete questionnaire (likely PEGI 3+)
-- **Target audience:** Choose appropriate age groups
-- **Privacy policy:** You'll need a URL or mark as not required
-- **Data safety:** Complete the form about data collection
-
-### 5.3 Create Internal Testing Release
-
-1. Go to "Testing" → "Internal testing"
-2. Click "Create new release"
-3. Upload the AAB file from Step 4
-4. Add release notes (e.g., "Initial release")
-5. Review and roll out
-
-### 5.4 Add Internal Testers
-
-1. In "Internal testing", click "Testers" tab
-2. Create an email list with tester emails
-3. Copy the **testing link** that appears
-
-## Step 6: Get Your Testing Link
-
-After creating the internal testing release, you'll get a link like:
-
-```
-https://play.google.com/apps/internaltest/XXXXXXXXXX
-```
-
-Share this link with your testers. They'll need:
-1. A Gmail account
-2. To be added to your tester list
-3. To opt-in via the link
-4. To download from Play Store
-
-## Alternative: Direct APK Install (Faster Testing)
-
-Build an APK instead:
+Before uploading, smoke-test a release APK on an emulator. Release builds run R8, and `android/app/proguard-rules.pro` keeps the WorkManager/Room classes the ads SDK needs (without them the app crashed on launch).
 
 ```bash
 flutter build apk --release
+adb install -r build/app/outputs/flutter-apk/app-release.apk
 ```
 
-Output: `build/app/outputs/flutter-apk/app-release.apk`
+Field testing on a phone that has the Play version: use a debug or profile build, which installs as "Kenny DEV" (`com.eried.whereiskenny.dev`) with test ads.
 
-Send this file directly to testers for installation (they'll need to enable "Install from unknown sources").
+## Upload (Play Console)
 
-## Current Configuration
+1. **Test and release → Production → Create new release**. Drag the `.aab` in by hand: browser automation can't upload files this large.
+2. Release name `21 (1.1.0)` and release notes (keep a short English note; add translations if you like).
+3. **Publishing overview**: changes made elsewhere (Data safety, store listing) wait there too. Send everything for review together.
 
-✅ Package name: `com.eried.whereiskenny`
-✅ Version: 1.0.0 (Build 1)
-✅ App name: "Where Is Kenny"
-✅ Icons: Generated with sharp edges
-✅ Splash screen: Configured
-✅ Permissions: Location access
+## App content to keep in sync
 
-## Notes
-
-- **Keystore backup:** Keep `whereiskenny-release-key.jks` safe - you need it for ALL future updates
-- **Git ignore:** Add `android/key.properties` to `.gitignore` (never commit passwords)
-- **Internal testing:** Up to 100 testers, updates available in minutes
-- **Open testing:** Unlimited testers, updates take hours to review
-- **Production:** Full review process, can take days
+- **Ads:** yes (AdMob banner, after 30 s, never on first launch). The consent form (UMP) is configured in AdMob → Privacy & messaging.
+- **Data safety:** location (on-device), and through the ads SDK device IDs, approximate location (IP), app interactions, crash logs and diagnostics. All are shared for advertising, analytics and fraud prevention, and encrypted in transit. Photos and selfies are **not** collected (they go straight to the share sheet).
+- **Privacy policy URL:** `https://github.com/eried/where_is_kenny_tromso/blob/main/privacy_policy.md`. The repo must stay public.
+- **Store listing:** texts per language in `store/listing/<play-language-code>.txt` (Title ≤ 30, Short ≤ 80, Full ≤ 4000 characters). Screenshots in `store/screenshots/`.
 
 ## Troubleshooting
 
-### "Signing config not found"
-- Make sure `android/key.properties` exists
-- Check file paths in `key.properties`
-
-### "Upload failed - duplicate package"
-- Increment `versionCode` in `build.gradle.kts`
-
-### "Missing required sections"
-- Complete all sections in Play Console before releasing
+- *"Version code already used"*: bump `+N` in `pubspec.yaml`.
+- *Crash on launch only in release*: check R8 keep rules first (`adb logcat -b crash`).
+- *ANR on start*: never await ad/consent work before `runApp`; `AdsService` starts it after the first frame.

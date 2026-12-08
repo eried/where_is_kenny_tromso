@@ -41,7 +41,7 @@
   "tooFarSubtitle": "Podejdź bliżej Norwegii",
   "youFoundKenny": "KENNY ZNALEZIONY!",
 
-  "cardinals": "Pn,PnW,W,PdW,Pd,PdZ,Z,PnZ",
+  "cardinals": "N,NE,E,SE,S,SW,W,NW",
   "compassKennyIsTo": "Kenny jest w kierunku: {direction}",
   "compassStraightAhead": "Prosto przed tobą · {direction}",
   "compassTurnRight": "Skręć w prawo o {degrees}° · {direction}",
