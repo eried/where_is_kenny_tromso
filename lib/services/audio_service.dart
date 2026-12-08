@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'dart:math' as math;
 import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/foundation.dart';
+import 'beep_scheduler.dart';
 
 class AudioService {
   // Track active sound players for each sound (allow up to 5 simultaneous instances)
@@ -11,60 +12,24 @@ class AudioService {
   static const int _maxSimultaneousSounds = 5;
   static const Duration _cooldownDuration = Duration(seconds: 1);
 
-  AudioPlayer? _beepPlayer;
-  Timer? _beepTimer;
-  bool _isBeeping = false;
-  double _lastDistance = double.infinity;
-  bool _isPlayingBeep = false;
-  DateTime _lastBeepTime = DateTime.now();
+  // Proximity beeper: timing lives in BeepScheduler (pure Dart, unit tested),
+  // sound output in _AudioPlayersBeepSink below.
+  late final _AudioPlayersBeepSink _beepSink = _AudioPlayersBeepSink(_wavFor);
+  late final BeepScheduler _beeper = BeepScheduler(
+    _beepSink,
+    onReachedKenny: () => onReachedKenny?.call(),
+  );
 
-  // Cached beep sounds for different frequencies and durations
+  // Generated beep waveforms, keyed by BeepProfile.soundKey
   final Map<String, Uint8List> _beepCache = {};
 
   // Callback when sound should auto-stop (reached Kenny)
   VoidCallback? onReachedKenny;
 
-  AudioService() {
-    _initBeepPlayer();
-  }
-
-  Future<void> _initBeepPlayer() async {
-    _beepPlayer = AudioPlayer();
-    _beepPlayer!.setReleaseMode(ReleaseMode.stop);
-    // Set audio context to mix with other audio without interrupting
-    await _beepPlayer!.setAudioContext(
-      AudioContext(
-        iOS: AudioContextIOS(
-          category: AVAudioSessionCategory.playback,
-          options: {AVAudioSessionOptions.mixWithOthers},
-        ),
-        android: AudioContextAndroid(
-          isSpeakerphoneOn: false,
-          stayAwake: false,
-          contentType: AndroidContentType.music,
-          usageType: AndroidUsageType.media,
-          audioFocus: AndroidAudioFocus.gainTransientMayDuck, // Duck other audio briefly, don't interrupt
-        ),
-      ),
-    );
-
-    // Listen for playback completion to properly reset flag
-    _beepPlayer!.onPlayerComplete.listen((_) {
-      _isPlayingBeep = false;
-    });
-
-    // Pre-generate beep sounds with different durations
-    // Longer beeps for slow intervals, shorter for fast
-    for (final freq in [400, 500, 600, 700, 800, 900, 1000, 1100, 1200]) {
-      // Standard 80ms beep for slow/medium intervals
-      _beepCache['${freq}_80'] = _generateBeepWav(frequency: freq.toDouble(), durationMs: 80);
-      // Short 40ms beep for fast intervals
-      _beepCache['${freq}_40'] = _generateBeepWav(frequency: freq.toDouble(), durationMs: 40);
-      // Very short 25ms beep for very fast intervals
-      _beepCache['${freq}_25'] = _generateBeepWav(frequency: freq.toDouble(), durationMs: 25);
-    }
-  }
-
+  Uint8List _wavFor(BeepProfile p) => _beepCache.putIfAbsent(
+        p.soundKey,
+        () => _generateBeepWav(frequency: p.frequencyHz.toDouble(), durationMs: p.durationMs),
+      );
   /// Generate a simple WAV beep sound in memory
   Uint8List _generateBeepWav({
     required double frequency,
@@ -233,172 +198,21 @@ class AudioService {
     }
   }
 
-  /// Start proximity beeping with slow progression
-  void startProximityBeep(double distanceMeters) {
-    if (_isBeeping) return;
-    _isBeeping = true;
-    _lastDistance = distanceMeters;
-    _updateBeepInterval(distanceMeters);
-  }
+  /// Start proximity beeping
+  void startProximityBeep(double distanceMeters) => _beeper.start(distanceMeters);
 
-  /// Update beep frequency based on distance - SLOW progression
-  void updateProximityBeep(double distanceMeters) {
-    if (!_isBeeping) return;
-
-    // Auto-stop when reached Kenny (under 5 meters)
-    if (distanceMeters < 5) {
-      stopProximityBeep();
-      onReachedKenny?.call();
-      return;
-    }
-
-    // Only update if distance changed significantly (>50m or >5%)
-    final change = (_lastDistance - distanceMeters).abs();
-    if (change > 50 || change > _lastDistance * 0.05) {
-      _lastDistance = distanceMeters;
-      _updateBeepInterval(distanceMeters);
-    }
-  }
-
-  void _updateBeepInterval(double distanceMeters) {
-    _beepTimer?.cancel();
-
-    // SLOW progression beep timing:
-    // >100km: Very slow (15-20 seconds between beeps)
-    // 50-100km: Slow (10-15 seconds)
-    // 10-50km: Moderate (5-10 seconds)
-    // 5-10km: Getting faster (3-5 seconds)
-    // 1-5km: Faster (1.5-3 seconds)
-    // 500m-1km: Fast (0.8-1.5 seconds)
-    // 100-500m: Very fast (0.4-0.8 seconds)
-    // 50-100m: Rapid (0.25-0.4 seconds)
-    // <50m: Crazy fast (0.1-0.25 seconds)
-
-    int intervalMs;
-    int frequencyHz;
-    int beepDurationMs;
-
-    if (distanceMeters > 100000) {
-      // >100km: Very calm, 15-20 seconds
-      final t = ((distanceMeters - 100000) / 100000).clamp(0.0, 1.0);
-      intervalMs = 15000 + (t * 5000).round();
-      frequencyHz = 400;
-      beepDurationMs = 80;
-    } else if (distanceMeters > 50000) {
-      // 50-100km: Slow, 10-15 seconds
-      final t = (distanceMeters - 50000) / 50000;
-      intervalMs = 10000 + (t * 5000).round();
-      frequencyHz = 450;
-      beepDurationMs = 80;
-    } else if (distanceMeters > 10000) {
-      // 10-50km: Moderate, 5-10 seconds
-      final t = (distanceMeters - 10000) / 40000;
-      intervalMs = 5000 + (t * 5000).round();
-      frequencyHz = 500;
-      beepDurationMs = 80;
-    } else if (distanceMeters > 5000) {
-      // 5-10km: Getting faster, 3-5 seconds
-      final t = (distanceMeters - 5000) / 5000;
-      intervalMs = 3000 + (t * 2000).round();
-      frequencyHz = 600;
-      beepDurationMs = 80;
-    } else if (distanceMeters > 1000) {
-      // 1-5km: Faster, 1.5-3 seconds
-      final t = (distanceMeters - 1000) / 4000;
-      intervalMs = 1500 + (t * 1500).round();
-      frequencyHz = 700;
-      beepDurationMs = 80;
-    } else if (distanceMeters > 500) {
-      // 500m-1km: Fast, 0.8-1.5 seconds
-      final t = (distanceMeters - 500) / 500;
-      intervalMs = 800 + (t * 700).round();
-      frequencyHz = 800;
-      beepDurationMs = 80;
-    } else if (distanceMeters > 100) {
-      // 100-500m: Very fast, 0.4-0.8 seconds
-      final t = (distanceMeters - 100) / 400;
-      intervalMs = 400 + (t * 400).round();
-      frequencyHz = 900;
-      beepDurationMs = 40; // Shorter beeps
-    } else if (distanceMeters > 50) {
-      // 50-100m: Rapid, 0.25-0.4 seconds
-      final t = (distanceMeters - 50) / 50;
-      intervalMs = 250 + (t * 150).round();
-      frequencyHz = 1000;
-      beepDurationMs = 40; // Shorter beeps
-    } else {
-      // <50m: Crazy fast, 0.1-0.25 seconds (minimum 100ms to avoid glitches)
-      final t = distanceMeters / 50;
-      intervalMs = 100 + (t * 150).round();
-      frequencyHz = 1100 + ((1 - t) * 100).round();
-      beepDurationMs = 25; // Very short beeps for fast intervals
-    }
-
-    // Get cached beep with appropriate duration
-    final cacheKey = '${(frequencyHz / 100).round() * 100}_$beepDurationMs';
-    final beepData = _beepCache[cacheKey] ??
-        _generateBeepWav(frequency: frequencyHz.toDouble(), durationMs: beepDurationMs);
-
-    _beepTimer = Timer.periodic(Duration(milliseconds: intervalMs), (_) async {
-      if (!_isBeeping || _beepPlayer == null) return;
-
-      // Skip if still playing or too soon since last beep
-      final now = DateTime.now();
-      final timeSinceLastBeep = now.difference(_lastBeepTime).inMilliseconds;
-      if (_isPlayingBeep || timeSinceLastBeep < (beepDurationMs + 20)) return;
-
-      _isPlayingBeep = true;
-      _lastBeepTime = now;
-      try {
-        await _beepPlayer!.stop();
-        await _beepPlayer!.play(BytesSource(beepData));
-      } catch (e) {
-        debugPrint('Beep error: $e');
-        _isPlayingBeep = false;
-        // Recreate player on error
-        _beepPlayer?.dispose();
-        _beepPlayer = AudioPlayer();
-        _beepPlayer!.setReleaseMode(ReleaseMode.stop);
-        _beepPlayer!.onPlayerComplete.listen((_) {
-          _isPlayingBeep = false;
-        });
-      }
-    });
-
-    // Play first beep immediately
-    _playImmediateBeep(beepData);
-  }
-
-  Future<void> _playImmediateBeep(Uint8List beepData) async {
-    if (_beepPlayer == null || _isPlayingBeep) return;
-
-    _isPlayingBeep = true;
-    _lastBeepTime = DateTime.now();
-    try {
-      await _beepPlayer!.stop();
-      await _beepPlayer!.play(BytesSource(beepData));
-    } catch (e) {
-      debugPrint('Immediate beep error: $e');
-      _isPlayingBeep = false;
-    }
-    // Note: _isPlayingBeep is reset by onPlayerComplete listener
-  }
+  /// Follow the distance; never restarts the rhythm (see BeepScheduler)
+  void updateProximityBeep(double distanceMeters) => _beeper.updateDistance(distanceMeters);
 
   /// Stop proximity beeping
-  void stopProximityBeep() {
-    _isBeeping = false;
-    _beepTimer?.cancel();
-    _beepTimer = null;
-    _beepPlayer?.stop();
-  }
+  void stopProximityBeep() => _beeper.stop();
 
   /// Check if beeping is active
-  bool get isBeeping => _isBeeping;
+  bool get isBeeping => _beeper.isRunning;
 
   void dispose() {
-    stopProximityBeep();
-    _beepPlayer?.dispose();
-
+    _beeper.dispose();
+    _beepSink.dispose();
     // Dispose all active sound players
     for (final playerList in _activePlayers.values) {
       for (final player in playerList) {
@@ -409,4 +223,88 @@ class AudioService {
     _lastPlayTime.clear();
     _beepCache.clear();
   }
+}
+
+/// Plays proximity beeps through one long-lived AudioPlayer.
+///
+/// - The waveform is loaded once per pitch and replayed (stop() with
+///   ReleaseMode.stop just rewinds on Android and iOS), instead of being
+///   re-prepared for every beep, which used to drop beeps at fast intervals.
+/// - Never waits for "completed" events, so nothing can get stuck.
+/// - If a beep is still starting when the next one is due, the new one is
+///   dropped instead of queued, and a hung platform call times out.
+class _AudioPlayersBeepSink implements BeepSink {
+  _AudioPlayersBeepSink(this._wavFor);
+
+  final Uint8List Function(BeepProfile) _wavFor;
+  AudioPlayer? _player;
+  String? _loadedKey;
+  bool _busy = false;
+
+  @override
+  Future<void> play(BeepProfile profile) async {
+    if (_busy) return; // previous beep still starting: skip, don't pile up
+    _busy = true;
+    try {
+      await _play(profile).timeout(const Duration(milliseconds: 700));
+    } catch (e) {
+      // Fresh player next time (covers released/broken native players).
+      await _reset();
+      rethrow;
+    } finally {
+      _busy = false;
+    }
+  }
+
+  Future<void> _play(BeepProfile profile) async {
+    final player = _player ?? await _createPlayer();
+    if (_loadedKey != profile.soundKey) {
+      await player.setSource(BytesSource(_wavFor(profile), mimeType: 'audio/wav'));
+      _loadedKey = profile.soundKey;
+    } else {
+      await player.stop(); // rewind, keeps the prepared source
+    }
+    await player.resume();
+  }
+
+  Future<AudioPlayer> _createPlayer() async {
+    final player = AudioPlayer();
+    await player.setReleaseMode(ReleaseMode.stop);
+    await player.setAudioContext(
+      AudioContext(
+        iOS: AudioContextIOS(
+          category: AVAudioSessionCategory.playback,
+          options: {AVAudioSessionOptions.mixWithOthers},
+        ),
+        android: AudioContextAndroid(
+          isSpeakerphoneOn: false,
+          stayAwake: false,
+          contentType: AndroidContentType.sonification,
+          usageType: AndroidUsageType.assistanceSonification,
+          // Mix with music/podcasts instead of ducking them on every beep.
+          audioFocus: AndroidAudioFocus.none,
+        ),
+      ),
+    );
+    _player = player;
+    return player;
+  }
+
+  Future<void> _reset() async {
+    final old = _player;
+    _player = null;
+    _loadedKey = null;
+    try {
+      await old?.dispose();
+    } catch (_) {}
+  }
+
+  @override
+  Future<void> stop() async {
+    try {
+      await _player?.stop();
+    } catch (_) {}
+  }
+
+  void dispose() => unawaited(_reset());
 }

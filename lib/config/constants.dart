@@ -42,7 +42,12 @@ class AdConfig {
 /// App configuration
 class AppConfig {
   static const String appName = 'Where Is Kenny?';
-  static const String appVersion = '1.0.0';
+  static const String appVersion = '1.0.1';
+
+  /// Same URL as the Play listing / App Store Connect. Served from the public
+  /// GitHub repo, so the repo must stay public (or move this to GitHub Pages).
+  static const String privacyPolicyUrl =
+      'https://github.com/eried/where_is_kenny_tromso/blob/main/privacy_policy.md';
 
   /// Distance thresholds for color coding (in meters)
   static const double closeDistance = 100;

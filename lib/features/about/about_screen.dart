@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../services/ads_service.dart';
+import '../../config/constants.dart';
 
 class AboutScreen extends StatefulWidget {
   const AboutScreen({super.key});
@@ -443,23 +444,38 @@ class _AboutScreenState extends State<AboutScreen> {
                 ],
               ),
             ),
-            // Ad consent: Google requires EEA users to be able to change it.
-            FutureBuilder<bool>(
-              future: adsService.isPrivacyOptionsRequired(),
-              builder: (context, snapshot) {
-                if (snapshot.data != true) return const SizedBox.shrink();
-                return Padding(
-                  padding: const EdgeInsets.only(top: 16),
-                  child: TextButton.icon(
-                    onPressed: adsService.showPrivacyOptions,
-                    icon: const Icon(Icons.privacy_tip_outlined, size: 18),
-                    label: const Text('Privacy settings'),
+            // Privacy: policy link always visible (Apple 5.1.1 + Play);
+            // ad-consent button for users where Google requires it (EEA/UK/CH).
+            Padding(
+              padding: const EdgeInsets.only(top: 16),
+              child: Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 8,
+                children: [
+                  TextButton.icon(
+                    onPressed: () => _launchUrl(AppConfig.privacyPolicyUrl),
+                    icon: const Icon(Icons.policy_outlined, size: 18),
+                    label: const Text('Privacy policy'),
                     style: TextButton.styleFrom(
                       foregroundColor: Colors.white.withValues(alpha: 0.6),
                     ),
                   ),
-                );
-              },
+                  FutureBuilder<bool>(
+                    future: adsService.isPrivacyOptionsRequired(),
+                    builder: (context, snapshot) {
+                      if (snapshot.data != true) return const SizedBox.shrink();
+                      return TextButton.icon(
+                        onPressed: adsService.showPrivacyOptions,
+                        icon: const Icon(Icons.privacy_tip_outlined, size: 18),
+                        label: const Text('Privacy settings'),
+                        style: TextButton.styleFrom(
+                          foregroundColor: Colors.white.withValues(alpha: 0.6),
+                        ),
+                      );
+                    },
+                  ),
+                ],
+              ),
             ),
             const SizedBox(height: 16),
           ],

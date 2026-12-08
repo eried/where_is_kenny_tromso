@@ -46,6 +46,18 @@ class _ProximityBeeperToggleState extends State<ProximityBeeperToggle> {
   @override
   void didUpdateWidget(ProximityBeeperToggle oldWidget) {
     super.didUpdateWidget(oldWidget);
+    // Follow the screen's state (e.g. auto sound-off on reaching Kenny).
+    // Without this the button kept showing "Sound ON" and needed two taps.
+    if (widget.initialEnabled != oldWidget.initialEnabled &&
+        widget.initialEnabled != _isEnabled) {
+      _isEnabled = widget.initialEnabled;
+      if (_isEnabled) {
+        widget.audioService.startProximityBeep(widget.distanceMeters);
+      } else {
+        widget.audioService.stopProximityBeep();
+      }
+      return;
+    }
     if (_isEnabled && widget.distanceMeters != oldWidget.distanceMeters) {
       widget.audioService.updateProximityBeep(widget.distanceMeters);
     }
