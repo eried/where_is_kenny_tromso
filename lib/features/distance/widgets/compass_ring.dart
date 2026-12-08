@@ -258,6 +258,23 @@ class _RingPainter extends CustomPainter {
       return c + Offset(math.sin(a), -math.cos(a)) * radius;
     }
 
+    // Very faint circle along the dot's path; fades in and out with the dot
+    // and is a touch brighter next to it.
+    final pathPaint = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1
+      ..shader = SweepGradient(
+        transform: GradientRotation((dotDeg - 90) * math.pi / 180),
+        colors: [
+          Colors.white.withValues(alpha: 0.13 * visible),
+          Colors.white.withValues(alpha: 0.05 * visible),
+          Colors.white.withValues(alpha: 0.05 * visible),
+          Colors.white.withValues(alpha: 0.13 * visible),
+        ],
+        stops: const [0, 0.25, 0.75, 1],
+      ).createShader(Rect.fromCircle(center: c, radius: r));
+    canvas.drawCircle(c, r, pathPaint);
+
     // Trail: from the lagging end to the dot. It only exists while the dot
     // moves; once the phone is still, the lagging end catches up and the
     // trail shrinks and fades away smoothly.
