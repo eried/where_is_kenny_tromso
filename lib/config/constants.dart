@@ -11,13 +11,15 @@ class KennyLocation {
 
 /// AdMob configuration per platform.
 ///
-/// iOS: create an iOS app in AdMob, then fill in [_iosBannerUnitId] AND set
-/// GADApplicationIdentifier in ios/Runner/Info.plist. Until then iOS release
-/// builds show no ads (null) and debug builds use Google's official test ads.
+/// Release builds use the real units below; debug builds use Google's official
+/// test ads. Both platforms use AdMob publisher 2419999212596356; the app ids
+/// are in android/app/src/main/AndroidManifest.xml (APPLICATION_ID) and
+/// ios/Runner/Info.plist (GADApplicationIdentifier).
 class AdConfig {
   static const String _androidBannerUnitId =
-      'ca-app-pub-1987794856464100/5192066510';
-  static const String? _iosBannerUnitId = null; // TODO(ios): real unit id
+      'ca-app-pub-2419999212596356/6350380680';
+  static const String _iosBannerUnitId =
+      'ca-app-pub-2419999212596356/6540410386';
 
   // Google's public test units - safe to tap during development.
   static const String _androidTestBanner =

@@ -79,7 +79,7 @@ Open `ios/Runner.xcworkspace` in Xcode → Runner target → **Signing & Capabil
 ### 4. Before TestFlight: account-side setup
 1. **Apple Developer**: register App ID `com.eried.whereiskenny` (Xcode automatic signing can do this).
 2. **App Store Connect**: New App → bundle ID above, name "Where Is Kenny", primary language English, SKU e.g. `whereiskenny-ios`.
-3. **AdMob** (same publisher `ca-app-pub-1987794856464100`): Apps → Add app → iOS → create a **banner** ad unit.
+3. **AdMob** (publisher `ca-app-pub-2419999212596356`, both platforms since 2026-12-09): iOS app `~1289625694`, banner `/6540410386` (done).
    - Put the iOS **app ID** (`...~...`) in `ios/Runner/Info.plist` → `GADApplicationIdentifier` (it currently holds Google's test app ID).
    - Put the **banner unit ID** (`.../...`) in `lib/config/constants.dart` → `AdConfig._iosBannerUnitId`.
    - Add the full SKAdNetwork list from Google's iOS quick-start to Info.plist (only Google's own ID is there now).
