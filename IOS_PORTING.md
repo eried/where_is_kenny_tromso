@@ -130,3 +130,16 @@ If rejected (likely reason: §7), you answer in Resolution Center or upload a ne
 - `lib/services/ads_service.dart`: consent + SDK init
 - `pubspec.yaml`: version/build number
 - Backup of the old pre-regeneration `ios/` folder is in git history (commit before this change).
+
+## 1.1.0 (branch `feature/1.1.0`): extra iPhone checks
+
+New features are pure Flutter (no native code changes needed). Verify on a **real iPhone** (the Simulator has no compass):
+
+1. **Compass arrow** (`flutter_compass`, CoreLocation true heading): stand somewhere, check the arrow points the same way as Apple Maps' bearing to Kenny (69.705561, 18.832721). Rotate the phone: dial "N" should stay north. Android adds 8.8° declination in `HeadingService`; iOS must NOT (already true north).
+2. **Warmer / Colder** pill appears after walking ~10 m closer/farther (GPS Simulator route is enough).
+3. **Found Kenny**: within 5 m → confetti, "woohoo" sound (check it plays with the silent switch ON and OFF; expected: plays, like the soundboard), haptic.
+4. **Share** (share_plus): on iPad the share popover must anchor to the button (no crash). Card PNG + caption appear in the sheet.
+5. **Take selfie** (image_picker): camera permission prompt shows `NSCameraUsageDescription` text (added to Info.plist), front camera opens, photo goes to the share sheet.
+6. App Privacy (App Store Connect): photos are NOT collected (they go straight to the user's share sheet), so no new data type.
+
+- **Compass chevron (sensors_plus):** the direction marker only shows while the phone is flat (a dot while turning, a chevron once still, gone after 4 s idle). It reads the accelerometer through CoreMotion; no permission prompt or Info.plist key is needed. Check it on a real iPhone: upright = nothing; flat = chevron; turn = dot; leave it still = fades away.

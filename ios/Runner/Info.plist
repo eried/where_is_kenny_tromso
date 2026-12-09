@@ -4,7 +4,23 @@
 	<dict>
 		<key>CADisableMinimumFrameDurationOnPhone</key>
 		<true/>
-		<key>CFBundleDevelopmentRegion</key>
+		<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>nb</string>
+		<string>de</string>
+		<string>es</string>
+		<string>fr</string>
+		<string>it</string>
+		<string>nl</string>
+		<string>sv</string>
+		<string>fi</string>
+		<string>pl</string>
+		<string>zh-Hans</string>
+		<string>ja</string>
+		<string>ko</string>
+	</array>
+	<key>CFBundleDevelopmentRegion</key>
 		<string>$(DEVELOPMENT_LANGUAGE)</string>
 		<key>CFBundleDisplayName</key>
 		<string>Where Is Kenny</string>
@@ -31,7 +47,11 @@
 		<false/>
 		<!-- Location (foreground only; the Always key is present only because the geolocator
 	     binary references that API and App Store Connect rejects a missing purpose string) -->
-		<key>NSLocationWhenInUseUsageDescription</key>
+		<key>NSCameraUsageDescription</key>
+	<string>Take a photo with Kenny to share when you find him.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Pick a photo with Kenny to share.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
 		<string>Where Is Kenny uses your location to show how far you are from the Kenny sculpture in Tromsø.</string>
 		<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
 		<string>Where Is Kenny uses your location to show how far you are from the Kenny sculpture in Tromsø. Location is only used while the app is open.</string>

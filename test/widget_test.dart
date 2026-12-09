@@ -1,5 +1,7 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:where_is_kenny/l10n/gen/app_localizations.dart';
+import 'dart:ui' show Locale;
 import 'package:where_is_kenny/config/constants.dart';
 import 'package:where_is_kenny/config/distance_messages.dart';
 import 'package:where_is_kenny/services/unit_converter.dart';
@@ -23,7 +25,7 @@ void main() {
   group('DistanceMessages', () {
     test('returns a non-empty message for every distance band', () {
       for (final d in [0.5, 5, 20, 75, 300, 800, 3000, 8000, 30000, 80000, 500000]) {
-        expect(DistanceMessages.getMessage(d.toDouble()), isNotEmpty, reason: 'distance $d');
+        expect(DistanceMessages.getMessage(d.toDouble(), lookupAppLocalizations(const Locale('en'))), isNotEmpty, reason: 'distance $d');
       }
     });
   });

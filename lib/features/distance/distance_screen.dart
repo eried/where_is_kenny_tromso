@@ -1,4 +1,6 @@
 import 'dart:async';
+import 'dart:math' as math;
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:google_mobile_ads/google_mobile_ads.dart';
@@ -13,6 +15,13 @@ import '../../config/distance_messages.dart';
 import '../about/about_screen.dart';
 import 'widgets/animated_distance.dart';
 import 'widgets/proximity_beeper.dart';
+import 'widgets/compass_ring.dart';
+import 'widgets/hot_cold_badge.dart';
+import 'widgets/found_kenny_celebration.dart';
+import '../../services/heading_service.dart';
+import '../../services/hot_cold_tracker.dart';
+import '../../services/found_kenny_tracker.dart';
+import '../../l10n/gen/app_localizations.dart';
 
 class DistanceScreen extends StatefulWidget {
   const DistanceScreen({super.key});
@@ -34,6 +43,15 @@ class _DistanceScreenState extends State<DistanceScreen> {
   String _currentMessage = "Mmmph mmph mmmph!";
   double _lastMessageDistance = -1;
 
+  // 1.1.0: compass arrow, warmer/colder, found-Kenny celebration
+  final Stream<HeadingReading>? _headings = HeadingService().readings;
+  final Stream<bool>? _flat = HeadingService().isFlat;
+  final HotColdTracker _hotCold = HotColdTracker();
+  final FoundKennyTracker _foundTracker = FoundKennyTracker();
+  Trend _trend = Trend.none;
+  Timer? _trendTimer;
+  bool _celebrating = false;
+
   // Ad banner state
   BannerAd? _bannerAd;
   bool _showAd = false;
@@ -43,15 +61,6 @@ class _DistanceScreenState extends State<DistanceScreen> {
   // Distance threshold for "too far away" (100km)
   static const double _tooFarThreshold = 100000;
 
-  // Kenny-themed loading messages
-  static const List<String> _loadingMessages = [
-    "Mmmph mmph mmmph!",
-    "Where's Kenny?",
-    "Oh my God, where's Kenny?!",
-    "Kenny? KENNY!",
-    "Looking for the golden statue...",
-    "Scanning for muffled sounds...",
-  ];
 
   @override
   void initState() {
@@ -146,10 +155,12 @@ class _DistanceScreenState extends State<DistanceScreen> {
           // Update message when distance changes significantly (10% change)
           final distanceChange = (_lastMessageDistance - distance.distanceMeters).abs();
           if (_lastMessageDistance < 0 || distanceChange > _lastMessageDistance * 0.1 || distanceChange > 50) {
-            _currentMessage = DistanceMessages.getMessage(distance.distanceMeters);
+            _currentMessage = DistanceMessages.getMessage(
+                distance.distanceMeters, AppLocalizations.of(context));
             _lastMessageDistance = distance.distanceMeters;
           }
         });
+        _onDistanceForFeatures(distance);
       },
       onError: (error) {
         setState(() {
@@ -167,6 +178,39 @@ class _DistanceScreenState extends State<DistanceScreen> {
     );
 
     await _locationService.startTracking();
+  }
+
+  void _onDistanceForFeatures(DistanceInfo d) {
+    final meters = d.distanceMeters;
+    if (meters < _tooFarThreshold && meters >= 5) {
+      final trend = _hotCold.update(meters, d.accuracy);
+      if (trend != Trend.none) {
+        HapticFeedback.selectionClick();
+        setState(() => _trend = trend);
+        _trendTimer?.cancel();
+        _trendTimer = Timer(const Duration(seconds: 4), () {
+          if (mounted) setState(() => _trend = Trend.none);
+        });
+      }
+    }
+    if (_foundTracker.update(meters)) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => _celebrate());
+    }
+  }
+
+  Future<void> _celebrate() async {
+    if (!mounted || _celebrating) return;
+    _trendTimer?.cancel();
+    setState(() {
+      _celebrating = true; // also hides the banner behind the overlay
+      _trend = Trend.none;
+    });
+    final count = settingsService.foundCount + 1;
+    settingsService.foundCount = count;
+    HapticFeedback.heavyImpact();
+    _audioService.playSound('celebrate', 'sounds/woohoo.mp3');
+    await showFoundKennyCelebration(context, foundCount: count);
+    if (mounted) setState(() => _celebrating = false);
   }
 
   void _toggleUnits() {
@@ -202,9 +246,9 @@ class _DistanceScreenState extends State<DistanceScreen> {
               color: isGood ? Colors.green : (isMedium ? Colors.orange : Colors.red),
             ),
             const SizedBox(width: 12),
-            const Text(
-              'GPS Accuracy',
-              style: TextStyle(color: Colors.white),
+            Text(
+              l.gpsAccuracyTitle,
+              style: const TextStyle(color: Colors.white),
             ),
           ],
         ),
@@ -213,20 +257,20 @@ class _DistanceScreenState extends State<DistanceScreen> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(
-              'Current accuracy: ${accuracy.toStringAsFixed(1)} meters',
+              l.gpsCurrentAccuracy(accuracy.toStringAsFixed(1)),
               style: const TextStyle(color: Colors.white, fontSize: 16),
             ),
             const SizedBox(height: 16),
-            _buildAccuracyRow(Icons.gps_fixed, Colors.green, '< 20m', 'Excellent'),
-            _buildAccuracyRow(Icons.gps_not_fixed, Colors.orange, '20-50m', 'Good'),
-            _buildAccuracyRow(Icons.gps_off, Colors.red, '> 50m', 'Poor'),
+            _buildAccuracyRow(Icons.gps_fixed, Colors.green, '< 20m', l.accuracyExcellent),
+            _buildAccuracyRow(Icons.gps_not_fixed, Colors.orange, '20-50m', l.accuracyGood),
+            _buildAccuracyRow(Icons.gps_off, Colors.red, '> 50m', l.accuracyPoor),
             const SizedBox(height: 16),
             Text(
               isGood
-                  ? 'Your GPS signal is excellent! Distance readings are very accurate.'
+                  ? l.gpsExcellentText
                   : isMedium
-                      ? 'GPS signal is good. Distance may vary by a few meters.'
-                      : 'GPS signal is weak. Try moving to an open area for better accuracy.',
+                      ? l.gpsGoodText
+                      : l.gpsPoorText,
               style: TextStyle(
                 color: Colors.white.withValues(alpha: 0.7),
                 fontSize: 14,
@@ -237,7 +281,7 @@ class _DistanceScreenState extends State<DistanceScreen> {
         actions: [
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
-            child: const Text('Got it', style: TextStyle(color: Colors.orange)),
+            child: Text(l.gotIt, style: const TextStyle(color: Colors.orange)),
           ),
         ],
       ),
@@ -272,16 +316,36 @@ class _DistanceScreenState extends State<DistanceScreen> {
     }
   }
 
+  AppLocalizations get l => AppLocalizations.of(context);
+
+  String _pickLoadingMessage() {
+    final all = DistanceMessages.lines(l.loadingMessages);
+    return all[DateTime.now().second % all.length];
+  }
+
+  String _getErrorText(LocationErrorType type) {
+    switch (type) {
+      case LocationErrorType.serviceDisabled:
+        return l.errorGpsOffText;
+      case LocationErrorType.permissionDenied:
+        return l.errorPermissionText;
+      case LocationErrorType.permissionDeniedForever:
+        return l.errorBlockedText;
+      case LocationErrorType.reducedAccuracy:
+        return l.errorReducedText;
+    }
+  }
+
   String _getErrorTitle(LocationErrorType type) {
     switch (type) {
       case LocationErrorType.serviceDisabled:
-        return 'GPS is Off';
+        return l.errorGpsOffTitle;
       case LocationErrorType.permissionDenied:
-        return 'Location Access Needed';
+        return l.errorPermissionTitle;
       case LocationErrorType.permissionDeniedForever:
-        return 'Location Blocked';
+        return l.errorBlockedTitle;
       case LocationErrorType.reducedAccuracy:
-        return 'Precise Location Needed';
+        return l.errorReducedTitle;
     }
   }
 
@@ -301,13 +365,13 @@ class _DistanceScreenState extends State<DistanceScreen> {
   String _getActionLabel(LocationErrorType type) {
     switch (type) {
       case LocationErrorType.serviceDisabled:
-        return 'Enable GPS';
+        return l.actionEnableGps;
       case LocationErrorType.permissionDenied:
-        return 'Grant Permission';
+        return l.actionGrantPermission;
       case LocationErrorType.permissionDeniedForever:
-        return 'Open Settings';
+        return l.actionOpenSettings;
       case LocationErrorType.reducedAccuracy:
-        return 'Open Settings';
+        return l.actionOpenSettings;
     }
   }
 
@@ -333,6 +397,7 @@ class _DistanceScreenState extends State<DistanceScreen> {
     _locationService.dispose();
     _audioService.dispose();
     _adTimer?.cancel();
+    _trendTimer?.cancel();
     _bannerAd?.dispose();
     super.dispose();
   }
@@ -356,7 +421,7 @@ class _DistanceScreenState extends State<DistanceScreen> {
             const CircularProgressIndicator(color: Colors.orange),
             const SizedBox(height: 24),
             Text(
-              _loadingMessages[DateTime.now().second % _loadingMessages.length],
+              _pickLoadingMessage(),
               style: const TextStyle(
                 color: Colors.white70,
                 fontSize: 20,
@@ -393,7 +458,7 @@ class _DistanceScreenState extends State<DistanceScreen> {
               ),
               const SizedBox(height: 8),
               Text(
-                _error!.message,
+                _getErrorText(_error!.type),
                 textAlign: TextAlign.center,
                 style: const TextStyle(color: Colors.white70),
               ),
@@ -416,7 +481,7 @@ class _DistanceScreenState extends State<DistanceScreen> {
                 TextButton.icon(
                   onPressed: _startTracking,
                   icon: const Icon(Icons.refresh, size: 18),
-                  label: const Text('Check Again'),
+                  label: Text(l.actionCheckAgain),
                   style: TextButton.styleFrom(
                     foregroundColor: Colors.white70,
                   ),
@@ -448,7 +513,7 @@ class _DistanceScreenState extends State<DistanceScreen> {
                   const SizedBox(width: 48),
                   Expanded(
                     child: Text(
-                      'Distance to Kenny',
+                      l.distanceTitle,
                       textAlign: TextAlign.center,
                       style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                             color: Colors.white70,
@@ -477,32 +542,69 @@ class _DistanceScreenState extends State<DistanceScreen> {
                   fontSize: 14,
                 ),
               ),
-              const Spacer(),
-              // Main distance display or "too far" message
-              if (isTooFar)
-                _buildTooFarMessage()
-              else
-                AnimatedDistanceDisplayFancy(
-                  distanceMeters: distance,
-                  unitSystem: _unitSystem,
-                ),
-              const SizedBox(height: 24),
-              // Direction indicator with random message
-              AnimatedSwitcher(
-                duration: const Duration(milliseconds: 300),
-                child: Text(
-                  _currentMessage,
-                  key: ValueKey(_currentMessage),
-                  style: const TextStyle(
-                    color: Colors.white54,
-                    fontSize: 18,
-                  ),
-                  textAlign: TextAlign.center,
+              // Middle block: arrow and message keep their size, only the big
+              // number shrinks when space runs out (short screens, banner ad,
+              // number grows near Kenny).
+              Expanded(
+                child: LayoutBuilder(
+                  builder: (context, box) {
+                    // The ring wraps the number; message + badge need ~130 px.
+                    final ringDiameter =
+                        math.min(box.maxWidth - 8, box.maxHeight - 130).clamp(0.0, 340.0);
+                    final showRing = !isTooFar &&
+                        distance >= 5 &&
+                        _currentDistance != null &&
+                        ringDiameter >= 170;
+                    final number = FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: isTooFar
+                          ? _buildTooFarMessage()
+                          : AnimatedDistanceDisplayFancy(
+                              distanceMeters: distance,
+                              unitSystem: _unitSystem,
+                            ),
+                    );
+                    return Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        // Main distance display (inside the compass ring when
+                        // there is room) or the "too far" message.
+                        if (showRing)
+                          CompassRing(
+                            bearingToKenny: _currentDistance!.bearingToKenny,
+                            diameter: ringDiameter,
+                            headings: _headings,
+                            flat: _flat,
+                            child: number,
+                          )
+                        else
+                          Flexible(child: number),
+                        const SizedBox(height: 16),
+                        // Direction indicator with random message
+                        AnimatedSwitcher(
+                          duration: const Duration(milliseconds: 300),
+                          child: Text(
+                            _currentMessage,
+                            key: ValueKey(_currentMessage),
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                              color: Colors.white54,
+                              fontSize: 18,
+                            ),
+                            textAlign: TextAlign.center,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        HotColdBadge(trend: _trend),
+                        const SizedBox(height: 8),
+                      ],
+                    );
+                  },
                 ),
               ),
-              const Spacer(),
               // Ad banner (only shown after 30 seconds and not on first open)
-              if (_showAd && _bannerAd != null)
+              if (_showAd && _bannerAd != null && !_celebrating)
                 Container(
                   margin: const EdgeInsets.only(bottom: 16),
                   height: _bannerAd!.size.height.toDouble(),
@@ -526,7 +628,7 @@ class _DistanceScreenState extends State<DistanceScreen> {
                         ),
                       ),
                       Text(
-                        _unitSystem == UnitSystem.metric ? 'Metric' : 'Imperial',
+                        _unitSystem == UnitSystem.metric ? l.unitMetric : l.unitImperial,
                         style: const TextStyle(
                           fontSize: 14,
                           color: Colors.white54,
@@ -566,7 +668,7 @@ class _DistanceScreenState extends State<DistanceScreen> {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          'Accuracy (m)',
+                          l.accuracyLabel,
                           style: TextStyle(
                             fontSize: 14,
                             color: accuracyColor.withValues(alpha: 0.8),
@@ -595,9 +697,9 @@ class _DistanceScreenState extends State<DistanceScreen> {
           color: Colors.orange.withValues(alpha: 0.7),
         ),
         const SizedBox(height: 16),
-        const Text(
-          "You're too far away!",
-          style: TextStyle(
+        Text(
+          l.tooFarTitle,
+          style: const TextStyle(
             fontSize: 36,
             fontWeight: FontWeight.bold,
             color: Colors.white,
@@ -605,7 +707,7 @@ class _DistanceScreenState extends State<DistanceScreen> {
         ),
         const SizedBox(height: 8),
         Text(
-          "Come closer to Norway",
+          l.tooFarSubtitle,
           style: TextStyle(
             fontSize: 20,
             color: Colors.white.withValues(alpha: 0.6),

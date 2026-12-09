@@ -5,6 +5,21 @@ import 'features/soundboard/soundboard_screen.dart';
 import 'features/model_viewer/model_viewer_screen.dart';
 // import 'features/splash/splash_screen.dart'; // COMMENTED OUT - Using native splash only
 import 'shared/theme/app_theme.dart';
+import 'l10n/gen/app_localizations.dart';
+
+/// Picks the first device language we support, else English.
+/// Norwegian phones may report "no" or "nn" (Nynorsk): both get Bokmål.
+Locale resolveAppLocale(List<Locale>? preferred, Iterable<Locale> supported) {
+  const english = Locale('en');
+  for (final locale in preferred ?? const <Locale>[]) {
+    var code = locale.languageCode.toLowerCase();
+    if (code == 'no' || code == 'nn') code = 'nb';
+    for (final s in supported) {
+      if (s.languageCode == code) return s;
+    }
+  }
+  return english;
+}
 
 class WhereIsKennyApp extends StatelessWidget {
   const WhereIsKennyApp({super.key});
@@ -12,8 +27,13 @@ class WhereIsKennyApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Where Is Kenny?',
+      onGenerateTitle: (context) => AppLocalizations.of(context).appTitle,
       debugShowCheckedModeBanner: false,
+      // Follows the device language; English when it isn't supported.
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      localeListResolutionCallback: (locales, supported) =>
+          resolveAppLocale(locales, supported),
       theme: AppTheme.darkTheme,
       home: const _OrientationWrapper(),
     );
@@ -62,26 +82,27 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
     ModelViewerScreen(),
   ];
 
-  final List<NavigationItem> _navItems = const [
+  List<NavigationItem> _navItems(AppLocalizations l) => [
     NavigationItem(
       icon: Icons.location_on_outlined,
       activeIcon: Icons.location_on,
-      label: 'Distance',
+      label: l.navDistance,
     ),
     NavigationItem(
       icon: Icons.volume_up_outlined,
       activeIcon: Icons.volume_up,
-      label: 'Sounds',
+      label: l.navSounds,
     ),
     NavigationItem(
       icon: Icons.view_in_ar_outlined,
       activeIcon: Icons.view_in_ar,
-      label: '3D Model',
+      label: l.navModel,
     ),
   ];
 
   @override
   Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
     return Scaffold(
       body: IndexedStack(
         index: _currentIndex,
@@ -100,7 +121,7 @@ class _MainNavigationScreenState extends State<MainNavigationScreen> {
         child: BottomNavigationBar(
           currentIndex: _currentIndex,
           onTap: (index) => setState(() => _currentIndex = index),
-          items: _navItems
+          items: _navItems(l)
               .map(
                 (item) => BottomNavigationBarItem(
                   icon: Icon(item.icon),

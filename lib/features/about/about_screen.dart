@@ -1,8 +1,10 @@
 import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter/services.dart';
+import '../../l10n/gen/app_localizations.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../services/ads_service.dart';
+import '../../config/constants.dart';
+import '../../services/share_service.dart';
 
 class AboutScreen extends StatefulWidget {
   const AboutScreen({super.key});
@@ -13,6 +15,8 @@ class AboutScreen extends StatefulWidget {
 
 class _AboutScreenState extends State<AboutScreen> {
   bool _locationRevealed = false;
+
+  AppLocalizations get l => AppLocalizations.of(context);
 
   /// Returns true if the URL was opened.
   Future<bool> _launchUrl(String url) async {
@@ -31,19 +35,20 @@ class _AboutScreenState extends State<AboutScreen> {
       builder: (context) => AlertDialog(
         backgroundColor: const Color(0xFF1a1a2e),
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: const Row(
+        title: Row(
           children: [
-            Icon(Icons.warning_amber, color: Colors.orange),
-            SizedBox(width: 12),
-            Text(
-              'Reveal Location?',
-              style: TextStyle(color: Colors.white),
+            const Icon(Icons.warning_amber, color: Colors.orange),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                l.revealTitle,
+                style: const TextStyle(color: Colors.white),
+              ),
             ),
           ],
         ),
         content: Text(
-          'Are you sure you want to reveal Kenny\'s exact location?\n\n'
-          'Half the fun is finding him yourself on Finnlandsfjellet!',
+          l.revealBody,
           style: TextStyle(
             color: Colors.white.withValues(alpha: 0.8),
             fontSize: 14,
@@ -53,7 +58,7 @@ class _AboutScreenState extends State<AboutScreen> {
           TextButton(
             onPressed: () => Navigator.of(context).pop(),
             child: Text(
-              'Keep it Hidden',
+              l.keepHidden,
               style: TextStyle(color: Colors.white.withValues(alpha: 0.6)),
             ),
           ),
@@ -62,7 +67,7 @@ class _AboutScreenState extends State<AboutScreen> {
               Navigator.of(context).pop();
               setState(() => _locationRevealed = true);
             },
-            child: const Text('Reveal', style: TextStyle(color: Colors.orange)),
+            child: Text(l.reveal, style: const TextStyle(color: Colors.orange)),
           ),
         ],
       ),
@@ -75,7 +80,7 @@ class _AboutScreenState extends State<AboutScreen> {
       backgroundColor: const Color(0xFF1a1a2e),
       appBar: AppBar(
         backgroundColor: const Color(0xFF0f0f1a),
-        title: const Text('About Kenny'),
+        title: Text(l.aboutTitle),
         leading: IconButton(
           icon: const Icon(Icons.close),
           onPressed: () => Navigator.of(context).pop(),
@@ -118,10 +123,11 @@ class _AboutScreenState extends State<AboutScreen> {
               ),
             ),
             const SizedBox(height: 24),
-            const Center(
+            Center(
               child: Text(
-                'The Kenny Statue',
-                style: TextStyle(
+                l.statueTitle,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
                   fontSize: 28,
                   fontWeight: FontWeight.bold,
                   color: Colors.white,
@@ -130,7 +136,7 @@ class _AboutScreenState extends State<AboutScreen> {
             ),
             Center(
               child: Text(
-                'Finnlandsfjellet, Tromsø, Norway',
+                l.statueSubtitle,
                 style: TextStyle(
                   fontSize: 16,
                   color: Colors.white.withValues(alpha: 0.6),
@@ -141,39 +147,16 @@ class _AboutScreenState extends State<AboutScreen> {
 
             // The Story
             _buildSection(
-              'The Mystery on the Mountain',
-              'In July 2025, hikers on Finnlandsfjellet mountain in Tromsø, Norway, '
-              'discovered something unusual. A golden bronze statue standing in a ring '
-              'of carefully arranged stones.\n\n'
-              'Aina Wikestad Sundfær (52) was hiking with her dog when she spotted '
-              'something shiny in the open landscape. At first, she thought it was '
-              'a Buddha or religious figure. But the hidden face and distinctive hood '
-              'revealed the truth. It was Kenny McCormick from South Park!\n\n'
-              'The mysterious appearance made national news and became a summer sensation '
-              'in northern Norway.',
+              l.mysteryTitle,
+              l.mysteryBody,
             ),
             const SizedBox(height: 24),
 
             // The Artist
-            _buildSection(
-              'The Artist Behind the Statue',
-              '',
-            ),
+            _buildSection(l.artistTitle, ''),
             const SizedBox(height: 8),
             Text(
-              'The mystery was solved when the artist came forward. Erwin Ried, '
-              'a Chilean software engineer living in Tromsø, created the statue.\n\n'
-              'Kenny had to "come out" earlier than planned when a local newspaper '
-              'discovered an old Reddit post about the statue\'s construction. The post sparked '
-              'an unexpected cultural divide. Americans criticized placing '
-              'a statue in pristine nature, while Norwegians embraced it with enthusiasm. '
-              'Some Norwegians even argued that Kenny "beriker naturen" (enriches nature), '
-              'adding character to the mountain landscape.\n\n'
-              'When asked why Kenny, Erwin explained:\n'
-              '"South Park is my favorite series! I feel Kenny and Tromsø are a good '
-              'match. He\'s going to love the snow, the northern lights (nordlys) and more."\n\n'
-              'Together with his friend Cristophe Dierick, Erwin carried the 14 kg Kenny '
-              'sculpture up to Finnlandsfjellet.',
+              l.artistBody,
               style: TextStyle(
                 fontSize: 15,
                 height: 1.6,
@@ -183,19 +166,10 @@ class _AboutScreenState extends State<AboutScreen> {
             const SizedBox(height: 24),
 
             // The Creation
-            _buildSection('The Creation', ''),
+            _buildSection(l.creationTitle, ''),
             const SizedBox(height: 8),
             Text(
-              'This isn\'t just any statue. It\'s a labor of love and engineering:\n\n'
-              '• 14 kilograms of ABS plastic\n'
-              '• 3D printed over two weeks\n'
-              '• Printed in multiple parts\n'
-              '• Countless hours of assembly and gluing\n'
-              '• Weather-resistant construction\n'
-              '• Carried up the mountain by two people\n\n'
-              'The statue was designed to withstand harsh Arctic conditions. '
-              'From freezing winters to midnight sun summers.\n\n'
-              'See Credits section below for 3D model and printing details.',
+              l.creationBody,
               style: TextStyle(
                 fontSize: 15,
                 height: 1.6,
@@ -205,7 +179,7 @@ class _AboutScreenState extends State<AboutScreen> {
             const SizedBox(height: 24),
 
             // The Location (Hidden by default)
-            _buildSection('The Location', ''),
+            _buildSection(l.locationTitle, ''),
             const SizedBox(height: 12),
             if (!_locationRevealed)
               _buildHiddenLocation()
@@ -215,30 +189,20 @@ class _AboutScreenState extends State<AboutScreen> {
 
             // Official Response
             _buildSection(
-              'Official Response',
-              'Henrik Romsaas, outdoor recreation advisor in Tromsø municipality, '
-              'told Nordlys newspaper:\n\n'
-              '"Kenny doesn\'t have permission to \'live\' on Finnlandsfjellet. '
-              'However, as long as there\'s no pollution from it and it doesn\'t '
-              'pose a danger to others or obstruct passage, I think it can just '
-              'stay there until someone decides otherwise."',
+              l.officialTitle,
+              l.officialBody,
             ),
             const SizedBox(height: 24),
 
             // Why Kenny?
             _buildSection(
-              'Why Kenny?',
-              '"Oh my God, they placed Kenny!"\n\n'
-              'Kenny McCormick is known for his muffled speech (due to his hood), '
-              'his unfortunate tendency to die in nearly every episode, and his '
-              'immortal catchphrase: "Oh my God, they killed Kenny! You bastard!"\n\n'
-              'The choice of Kenny represents humor, resilience, and the unexpected '
-              'joy of finding something absurd in a beautiful, remote place.',
+              l.whyTitle,
+              l.whyBody,
             ),
             const SizedBox(height: 32),
 
             // News Sources
-            _buildSection('In the News', ''),
+            _buildSection(l.newsTitle, ''),
             const SizedBox(height: 12),
             _buildNewsLink(
               'Dagbladet',
@@ -278,17 +242,16 @@ class _AboutScreenState extends State<AboutScreen> {
             const SizedBox(height: 24),
 
             // Tag Kenny Online
-            _buildSection('Tag Kenny Online', ''),
+            _buildSection(l.tagTitle, ''),
             const SizedBox(height: 12),
             Center(
               child: GestureDetector(
                 onTap: () async {
-                  const hashtags = '#WhereIsKenny #KennyTromsø #Finnlandsfjellet #SouthPark #Tromso';
-                  await Clipboard.setData(const ClipboardData(text: hashtags));
+                  await ShareService.copyHashtags();
                   if (context.mounted) {
                     ScaffoldMessenger.of(context).showSnackBar(
                       SnackBar(
-                        content: const Text('Hashtags copied to clipboard!'),
+                        content: Text(l.hashtagsCopied),
                         backgroundColor: Colors.green,
                         behavior: SnackBarBehavior.floating,
                         duration: const Duration(seconds: 2),
@@ -311,8 +274,8 @@ class _AboutScreenState extends State<AboutScreen> {
                       color: Colors.pink.withValues(alpha: 0.5),
                     ),
                   ),
-                  child: const Text(
-                    '#WhereIsKenny #KennyTromsø\n#Finnlandsfjellet #SouthPark #Tromso',
+                  child: Text(
+                    ShareService.hashtags.join(' '),
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       color: Colors.white,
@@ -327,7 +290,7 @@ class _AboutScreenState extends State<AboutScreen> {
             const SizedBox(height: 8),
             Center(
               child: Text(
-                'Tap to copy all hashtags',
+                l.tapToCopyHashtags,
                 style: TextStyle(
                   fontSize: 12,
                   color: Colors.white.withValues(alpha: 0.5),
@@ -339,20 +302,13 @@ class _AboutScreenState extends State<AboutScreen> {
 
             // Visit Kenny
             _buildSection(
-              'Visit Kenny',
-              'Kenny is waiting for you! Whether you\'re a South Park fan, a hiking '
-              'enthusiast, or someone who appreciates creative art installations, '
-              'the trek to meet Kenny is worth it.\n\n'
-              'Don\'t forget to:\n'
-              '• Take a photo with Kenny\n'
-              '• Respect the stone ring arrangement\n'
-              '• Leave no trace (except footprints)\n'
-              '• Share your visit online!',
+              l.visitTitle,
+              l.visitBody,
             ),
             const SizedBox(height: 32),
 
             // Credits
-            _buildSection('Credits', ''),
+            _buildSection(l.creditsTitle, ''),
             const SizedBox(height: 12),
             LayoutBuilder(
               builder: (context, constraints) {
@@ -360,25 +316,25 @@ class _AboutScreenState extends State<AboutScreen> {
                 final credits = [
                   _buildCreditLink(
                     icon: Icons.brush,
-                    label: 'App & Statue',
+                    label: l.creditAppStatue,
                     name: 'Erwin Ried',
                     url: 'https://ried.cl',
                   ),
                   _buildCreditLink(
                     icon: Icons.view_in_ar,
-                    label: '3D Model',
+                    label: l.credit3dModel,
                     name: 'JHN_K on Cults3D',
                     url: 'https://cults3d.com/en/3d-model/art/kenny-mccormick-south-park',
                   ),
                   _buildCreditLink(
                     icon: Icons.print,
-                    label: 'Printed on',
+                    label: l.creditPrintedOn,
                     name: 'BambuLab H2D by @eried',
                     url: 'https://makerworld.com/en/@eried',
                   ),
                   _buildCreditLink(
                     icon: Icons.volume_up,
-                    label: 'Sound effects',
+                    label: l.creditSounds,
                     name: 'MyInstants.com',
                     url: 'https://www.myinstants.com/en/search/?name=kenny',
                   ),
@@ -416,7 +372,7 @@ class _AboutScreenState extends State<AboutScreen> {
               child: Column(
                 children: [
                   Text(
-                    'DISCLAIMER',
+                    l.disclaimerTitle,
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.bold,
@@ -426,13 +382,7 @@ class _AboutScreenState extends State<AboutScreen> {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    'South Park, Kenny McCormick, and all related characters and elements '
-                    'are trademarks of Comedy Central / Paramount Global.\n\n'
-                    'This is an unofficial fan project. Neither this app nor its creator '
-                    'have any affiliation with, authorization from, or endorsement by '
-                    'Comedy Central, Paramount, South Park Studios, Matt Stone, or Trey Parker.\n\n'
-                    'This project was made with love and respect for the show. '
-                    'No copyright infringement is intended.',
+                    l.disclaimerBody,
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 11,
@@ -443,23 +393,38 @@ class _AboutScreenState extends State<AboutScreen> {
                 ],
               ),
             ),
-            // Ad consent: Google requires EEA users to be able to change it.
-            FutureBuilder<bool>(
-              future: adsService.isPrivacyOptionsRequired(),
-              builder: (context, snapshot) {
-                if (snapshot.data != true) return const SizedBox.shrink();
-                return Padding(
-                  padding: const EdgeInsets.only(top: 16),
-                  child: TextButton.icon(
-                    onPressed: adsService.showPrivacyOptions,
-                    icon: const Icon(Icons.privacy_tip_outlined, size: 18),
-                    label: const Text('Privacy settings'),
+            // Privacy: policy link always visible (Apple 5.1.1 + Play);
+            // ad-consent button for users where Google requires it (EEA/UK/CH).
+            Padding(
+              padding: const EdgeInsets.only(top: 16),
+              child: Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 8,
+                children: [
+                  TextButton.icon(
+                    onPressed: () => _launchUrl(AppConfig.privacyPolicyUrl),
+                    icon: const Icon(Icons.policy_outlined, size: 18),
+                    label: Text(l.privacyPolicy),
                     style: TextButton.styleFrom(
                       foregroundColor: Colors.white.withValues(alpha: 0.6),
                     ),
                   ),
-                );
-              },
+                  FutureBuilder<bool>(
+                    future: adsService.isPrivacyOptionsRequired(),
+                    builder: (context, snapshot) {
+                      if (snapshot.data != true) return const SizedBox.shrink();
+                      return TextButton.icon(
+                        onPressed: adsService.showPrivacyOptions,
+                        icon: const Icon(Icons.privacy_tip_outlined, size: 18),
+                        label: Text(l.privacySettings),
+                        style: TextButton.styleFrom(
+                          foregroundColor: Colors.white.withValues(alpha: 0.6),
+                        ),
+                      );
+                    },
+                  ),
+                ],
+              ),
             ),
             const SizedBox(height: 16),
           ],
@@ -481,14 +446,14 @@ class _AboutScreenState extends State<AboutScreen> {
             borderRadius: BorderRadius.circular(24),
             border: Border.all(color: Colors.orange),
           ),
-          child: const Row(
+          child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.lock_open, color: Colors.orange, size: 20),
-              SizedBox(width: 10),
+              const Icon(Icons.lock_open, color: Colors.orange, size: 20),
+              const SizedBox(width: 10),
               Text(
-                'Reveal Location',
-                style: TextStyle(
+                l.revealLocation,
+                style: const TextStyle(
                   color: Colors.orange,
                   fontWeight: FontWeight.bold,
                   fontSize: 16,
@@ -533,10 +498,10 @@ class _AboutScreenState extends State<AboutScreen> {
               children: [
                 Icon(Icons.location_on, color: Colors.green.withValues(alpha: 0.8)),
                 const SizedBox(width: 8),
-                const Expanded(
+                Expanded(
                   child: Text(
-                    'Kenny\'s Location',
-                    style: TextStyle(
+                    l.kennysLocation,
+                    style: const TextStyle(
                       fontSize: 16,
                       fontWeight: FontWeight.bold,
                       color: Colors.green,
@@ -551,12 +516,12 @@ class _AboutScreenState extends State<AboutScreen> {
               ],
             ),
             const SizedBox(height: 12),
-            _buildLocationRow('Latitude', '69.705561°N'),
-            _buildLocationRow('Longitude', '18.832721°E'),
-            _buildLocationRow('Altitude', '488.8 meters'),
+            _buildLocationRow(l.latitude, '69.705561°N'),
+            _buildLocationRow(l.longitude, '18.832721°E'),
+            _buildLocationRow(l.altitude, l.altitudeValue('488.8')),
             const SizedBox(height: 12),
             Text(
-              'Tap to open in Maps',
+              l.tapToOpenMaps,
               style: TextStyle(
                 fontSize: 12,
                 color: Colors.green.withValues(alpha: 0.7),

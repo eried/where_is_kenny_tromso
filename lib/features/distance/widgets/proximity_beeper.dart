@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../../../l10n/gen/app_localizations.dart';
 import '../../../services/audio_service.dart';
 
 class ProximityBeeperToggle extends StatefulWidget {
@@ -46,6 +47,18 @@ class _ProximityBeeperToggleState extends State<ProximityBeeperToggle> {
   @override
   void didUpdateWidget(ProximityBeeperToggle oldWidget) {
     super.didUpdateWidget(oldWidget);
+    // Follow the screen's state (e.g. auto sound-off on reaching Kenny).
+    // Without this the button kept showing "Sound ON" and needed two taps.
+    if (widget.initialEnabled != oldWidget.initialEnabled &&
+        widget.initialEnabled != _isEnabled) {
+      _isEnabled = widget.initialEnabled;
+      if (_isEnabled) {
+        widget.audioService.startProximityBeep(widget.distanceMeters);
+      } else {
+        widget.audioService.stopProximityBeep();
+      }
+      return;
+    }
     if (_isEnabled && widget.distanceMeters != oldWidget.distanceMeters) {
       widget.audioService.updateProximityBeep(widget.distanceMeters);
     }
@@ -77,7 +90,7 @@ class _ProximityBeeperToggleState extends State<ProximityBeeperToggle> {
           ),
         ),
         Text(
-          _isEnabled ? 'Sound ON' : 'Sound OFF',
+          _isEnabled ? AppLocalizations.of(context).soundOn : AppLocalizations.of(context).soundOff,
           style: TextStyle(
             fontSize: 12,
             color: _isEnabled ? Colors.orange : Colors.grey,

@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import '../../../l10n/gen/app_localizations.dart';
 import '../../../services/unit_converter.dart';
 import '../../../config/constants.dart';
 
@@ -224,9 +225,9 @@ class _AnimatedDistanceDisplayFancyState
             borderRadius: BorderRadius.circular(24),
             border: Border.all(color: Colors.green.withValues(alpha: 0.5)),
           ),
-          child: const Text(
-            'YOU FOUND KENNY!',
-            style: TextStyle(
+          child: Text(
+            AppLocalizations.of(context).youFoundKenny,
+            style: const TextStyle(
               fontSize: 22,
               fontWeight: FontWeight.bold,
               color: Colors.green,
