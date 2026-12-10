@@ -5,6 +5,18 @@ Android package / iOS bundle ID: **`com.eried.whereiskenny`** · version **1.0.1
 
 ---
 
+## ▶ Next for the Mac (from Windows, 2026-12-10)
+
+Android 1.1.0 (build 22) was submitted to Google Play review on 2026-12-10 and is tagged `v1.1.0`. To bring iOS level with it:
+
+1. `git pull` on `main`. Since your last iOS build, commit `fd2c9af` has native-speaker reviews of all 12 translations: many `lib/l10n/app_*.arb` strings changed (Spain-Spanish perfect tense, French in "tu", Norwegian "posituren" fix, Korean stone-ring wording, local South Park names in the zh/ja/ko About text). Run `flutter gen-l10n` and the tests.
+2. **App Store listing texts:** use `store/listing/<lang>.txt` (Play format: TITLE/SHORT/FULL). These were reviewed too. Several changed (es, fr, it, nl, pl, sv, fi, zh, ko).
+3. **Rebuild and upload:** bump the build number (pubspec is `1.1.0+22`; build 22 is used on Android, so use 23 or higher on iOS if App Store Connect already has 22), then build and upload to TestFlight, and submit the update.
+4. **Localized iOS permission prompts:** if the `InfoPlist.strings` localizations aren't done yet, do them now; the 13 languages are in the .arb files.
+5. **app-ads.txt:** the developer website is now `https://ried.cl` (set on Play). Use the same URL as the App Store "Marketing/Support URL" if possible, so AdMob can verify the iOS app against `https://ried.cl/app-ads.txt`.
+
+---
+
 ## What's already done (on Windows)
 
 | Area | State |
