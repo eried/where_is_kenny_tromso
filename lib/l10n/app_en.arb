@@ -53,7 +53,6 @@
   "@compassTurnRight": {"placeholders": {"degrees": {"type": "int"}, "direction": {"type": "String"}}},
   "compassTurnLeft": "Turn left {degrees}° · {direction}",
   "@compassTurnLeft": {"placeholders": {"degrees": {"type": "int"}, "direction": {"type": "String"}}},
-  "compassCalibrate": "Compass unsure: wave your phone in a figure 8",
   "compassSemantics": "Direction to Kenny: {caption}",
   "@compassSemantics": {"placeholders": {"caption": {"type": "String"}}},
 

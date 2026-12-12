@@ -46,7 +46,6 @@
   "compassStraightAhead": "Sempre dritto · {direction}",
   "compassTurnRight": "Gira a destra di {degrees}° · {direction}",
   "compassTurnLeft": "Gira a sinistra di {degrees}° · {direction}",
-  "compassCalibrate": "Bussola incerta: muovi il telefono a forma di 8",
   "compassSemantics": "Direzione verso Kenny: {caption}",
 
   "warmer": "Fuocherello!",

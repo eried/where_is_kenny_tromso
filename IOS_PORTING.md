@@ -5,6 +5,15 @@ Android package / iOS bundle ID: **`com.eried.whereiskenny`** · version **1.0.1
 
 ---
 
+## ▶ 1.1.1 (from Windows, 2026-12-12): compass uncertainty arc
+
+Android 1.1.1 (build 23) goes to Google Play, tag `v1.1.1`. For iOS:
+
+1. `git pull`, then `flutter pub get` and `cd ios && pod install`. **flutter_compass is now a local copy** in `packages/flutter_compass` (see its `PATCHED.md`). The iOS patch: when Core Location says the heading is invalid (negative accuracy), the plugin re-sends the last heading with 180° accuracy instead of going silent.
+2. What changed in the app: when the compass accuracy is worse than ±15°, the ring shows no dot, trail or arrow. A faint arc as wide as the uncertainty appears while the phone turns (the gyroscope tells when it turns), then fades away. The "Compass unsure: figure 8" text is gone.
+3. On the iPhone, check: near a car or other metal the arc should appear; after moving the phone in a figure 8 it should go back to the dot/arrow. iOS often reports 10–25° accuracy, so see whether the arc shows too often outdoors; if so, tell Windows (the limit is `HeadingReading.preciseLimit`).
+4. Use iOS build number 24 or higher, version 1.1.1.
+
 ## ▶ Next for the Mac (from Windows, 2026-12-10)
 
 Android 1.1.0 (build 22) was submitted to Google Play review on 2026-12-10 and is tagged `v1.1.0`. To bring iOS level with it:

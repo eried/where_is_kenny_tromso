@@ -146,9 +146,6 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get compassCalibrate => 'Kompas niepewny: zakreśl telefonem ósemkę';
-
-  @override
   String compassSemantics(String caption) {
     return 'Kierunek do Kenny\'ego: $caption';
   }

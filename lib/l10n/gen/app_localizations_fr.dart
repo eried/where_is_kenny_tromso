@@ -145,10 +145,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get compassCalibrate =>
-      'Boussole incertaine : fais un 8 avec ton téléphone';
-
-  @override
   String compassSemantics(String caption) {
     return 'Direction de Kenny : $caption';
   }

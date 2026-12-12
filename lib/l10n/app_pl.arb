@@ -46,7 +46,6 @@
   "compassStraightAhead": "Prosto przed tobą · {direction}",
   "compassTurnRight": "Skręć w prawo o {degrees}° · {direction}",
   "compassTurnLeft": "Skręć w lewo o {degrees}° · {direction}",
-  "compassCalibrate": "Kompas niepewny: zakreśl telefonem ósemkę",
   "compassSemantics": "Kierunek do Kenny'ego: {caption}",
 
   "warmer": "Cieplej!",

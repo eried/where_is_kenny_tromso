@@ -144,10 +144,6 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
-  String get compassCalibrate =>
-      'Kompasset er usikkert: vift mobilen i et åttetall';
-
-  @override
   String compassSemantics(String caption) {
     return 'Retning til Kenny: $caption';
   }

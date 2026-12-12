@@ -146,10 +146,6 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get compassCalibrate =>
-      'Bussola incerta: muovi il telefono a forma di 8';
-
-  @override
   String compassSemantics(String caption) {
     return 'Direzione verso Kenny: $caption';
   }

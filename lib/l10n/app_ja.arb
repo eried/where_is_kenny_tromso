@@ -46,7 +46,6 @@
   "compassStraightAhead": "正面 · {direction}",
   "compassTurnRight": "右に {degrees}° · {direction}",
   "compassTurnLeft": "左に {degrees}° · {direction}",
-  "compassCalibrate": "コンパスが不安定：スマホで8の字を描いてください",
   "compassSemantics": "Kenny の方向：{caption}",
 
   "warmer": "近づいてる！",

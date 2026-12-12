@@ -46,7 +46,6 @@
   "compassStraightAhead": "Rechtdoor · {direction}",
   "compassTurnRight": "Draai {degrees}° naar rechts · {direction}",
   "compassTurnLeft": "Draai {degrees}° naar links · {direction}",
-  "compassCalibrate": "Kompas twijfelt: beweeg je telefoon in een 8-vorm",
   "compassSemantics": "Richting naar Kenny: {caption}",
 
   "warmer": "Warmer!",

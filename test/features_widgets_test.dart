@@ -134,13 +134,77 @@ void main() {
       await c.close();
       await flat.close();
     });
-    testWidgets('asks for calibration when the compass is unsure', (t) async {
+    testWidgets('unsure compass: faint arc only while turning, no text, no arrow', (t) async {
+      double tw(String key) => t
+          .widget<TweenAnimationBuilder<double>>(find.byKey(ValueKey(key)))
+          .tween
+          .end!;
       final c = StreamController<HeadingReading>();
-      await t.pumpWidget(wrap(ring(headings: c.stream)));
-      c.add(const HeadingReading(0, accuracy: 45));
+      final flat = StreamController<bool>();
+      final turning = StreamController<bool>();
+      await t.pumpWidget(wrap(CompassRing(
+        bearingToKenny: 90,
+        diameter: 280,
+        headings: c.stream,
+        flat: flat.stream,
+        turning: turning.stream,
+        child: const Text('355 m'),
+      )));
+      flat.add(true);
+      c.add(const HeadingReading(0, accuracy: 15)); // good: dot/arrow
       await t.pump();
-      expect(find.textContaining('figure 8'), findsOneWidget);
+      await t.pump();
+      expect(tw('kenny-arc'), 0);
+      expect(tw('kenny-visible'), 1);
+
+      c.add(const HeadingReading(0, accuracy: 45)); // unsure
+      await t.pump();
+      expect(tw('kenny-arc'), 1);
+      expect(tw('kenny-visible'), 0); // still: nothing shown
+      expect(find.textContaining('figure 8'), findsNothing);
+
+      // Wobble alone (no gyro turn) doesn't bring it back.
+      c.add(const HeadingReading(4, accuracy: 45));
+      await t.pump();
+      expect(tw('kenny-visible'), 0);
+
+      turning.add(true);
+      await t.pump();
+      expect(tw('kenny-visible'), 1);
+
+      turning.add(false);
+      await t.pump(const Duration(milliseconds: 800));
+      expect(tw('kenny-visible'), 0); // stopped: fades away, no arrow
+
+      c.add(const HeadingReading(4, accuracy: 15)); // calibrated again
+      await t.pump();
+      expect(tw('kenny-arc'), 0);
+      await t.pump(const Duration(seconds: 5));
       await c.close();
+      await flat.close();
+      await turning.close();
+    });
+  });
+  group('HeadingService', () {
+    test('accuracy: unknown stays unknown, interference makes it unsure', () {
+      expect(HeadingService.effectiveAccuracy(-1, null), isNull);
+      expect(HeadingService.effectiveAccuracy(15, 53), 15);
+      expect(HeadingService.effectiveAccuracy(90, 53), 90);
+      expect(HeadingService.effectiveAccuracy(15, 120), 60); // magnet nearby
+      expect(HeadingService.effectiveAccuracy(null, 12), 60);
+      expect(HeadingReading(0, accuracy: HeadingService.effectiveAccuracy(15, 53)).uncertain, isFalse);
+      expect(const HeadingReading(0, accuracy: 30).uncertain, isTrue);
+      expect(const HeadingReading(0).uncertain, isFalse);
+    });
+    test('turning comes from rotation around the screen axis', () async {
+      final out = await HeadingService.turningFromRotation(Stream.fromIterable([
+        (0.0, 0.0, 0.05),
+        (0.4, 0.3, 0.1), // tilting while walking: not turning
+        (0.0, 0.0, 0.8),
+        (0.0, 0.0, 0.9),
+        (0.0, 0.0, 0.1),
+      ])).toList();
+      expect(out, [false, true, false]);
     });
   });
   testWidgets('HotColdBadge shows warmer/colder and keeps its height', (t) async {

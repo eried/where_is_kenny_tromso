@@ -46,7 +46,6 @@
   "compassStraightAhead": "正前方 · {direction}",
   "compassTurnRight": "右转 {degrees}° · {direction}",
   "compassTurnLeft": "左转 {degrees}° · {direction}",
-  "compassCalibrate": "指南针不准：请拿手机画个 8 字",
   "compassSemantics": "Kenny 的方向：{caption}",
 
   "warmer": "越来越近！",

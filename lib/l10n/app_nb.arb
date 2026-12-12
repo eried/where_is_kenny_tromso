@@ -46,7 +46,6 @@
   "compassStraightAhead": "Rett fram · {direction}",
   "compassTurnRight": "Drei {degrees}° til høyre · {direction}",
   "compassTurnLeft": "Drei {degrees}° til venstre · {direction}",
-  "compassCalibrate": "Kompasset er usikkert: vift mobilen i et åttetall",
   "compassSemantics": "Retning til Kenny: {caption}",
 
   "warmer": "Varmere!",

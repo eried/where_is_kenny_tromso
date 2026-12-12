@@ -145,10 +145,6 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
-  String get compassCalibrate =>
-      'Kompas twijfelt: beweeg je telefoon in een 8-vorm';
-
-  @override
   String compassSemantics(String caption) {
     return 'Richting naar Kenny: $caption';
   }

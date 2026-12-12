@@ -140,9 +140,6 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get compassCalibrate => '指南针不准：请拿手机画个 8 字';
-
-  @override
   String compassSemantics(String caption) {
     return 'Kenny 的方向：$caption';
   }

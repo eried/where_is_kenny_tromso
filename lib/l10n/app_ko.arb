@@ -46,7 +46,6 @@
   "compassStraightAhead": "직진 · {direction}",
   "compassTurnRight": "오른쪽으로 {degrees}° · {direction}",
   "compassTurnLeft": "왼쪽으로 {degrees}° · {direction}",
-  "compassCalibrate": "나침반이 불안정해요: 휴대폰으로 8자를 그려 주세요",
   "compassSemantics": "Kenny 방향: {caption}",
 
   "warmer": "가까워졌다!",

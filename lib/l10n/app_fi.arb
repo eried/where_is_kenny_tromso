@@ -46,7 +46,6 @@
   "compassStraightAhead": "Suoraan edessä · {direction}",
   "compassTurnRight": "Käänny oikealle {degrees}° · {direction}",
   "compassTurnLeft": "Käänny vasemmalle {degrees}° · {direction}",
-  "compassCalibrate": "Kompassi epävarma: liikuttele puhelinta kahdeksikon muotoisesti",
   "compassSemantics": "Suunta Kennyyn: {caption}",
 
   "warmer": "Lämpenee!",

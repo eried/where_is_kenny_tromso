@@ -140,9 +140,6 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get compassCalibrate => 'コンパスが不安定：スマホで8の字を描いてください';
-
-  @override
   String compassSemantics(String caption) {
     return 'Kenny の方向：$caption';
   }

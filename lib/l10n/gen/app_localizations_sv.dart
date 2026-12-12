@@ -144,10 +144,6 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
-  String get compassCalibrate =>
-      'Kompassen är osäker: vifta med telefonen i en åtta';
-
-  @override
   String compassSemantics(String caption) {
     return 'Riktning till Kenny: $caption';
   }

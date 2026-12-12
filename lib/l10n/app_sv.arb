@@ -46,7 +46,6 @@
   "compassStraightAhead": "Rakt fram · {direction}",
   "compassTurnRight": "Sväng höger {degrees}° · {direction}",
   "compassTurnLeft": "Sväng vänster {degrees}° · {direction}",
-  "compassCalibrate": "Kompassen är osäker: vifta med telefonen i en åtta",
   "compassSemantics": "Riktning till Kenny: {caption}",
 
   "warmer": "Varmare!",

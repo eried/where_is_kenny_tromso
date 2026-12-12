@@ -46,7 +46,6 @@
   "compassStraightAhead": "Tout droit · {direction}",
   "compassTurnRight": "Tourne de {degrees}° à droite · {direction}",
   "compassTurnLeft": "Tourne de {degrees}° à gauche · {direction}",
-  "compassCalibrate": "Boussole incertaine : fais un 8 avec ton téléphone",
   "compassSemantics": "Direction de Kenny : {caption}",
 
   "warmer": "Tu chauffes !",

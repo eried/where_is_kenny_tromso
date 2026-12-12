@@ -140,9 +140,6 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get compassCalibrate => '나침반이 불안정해요: 휴대폰으로 8자를 그려 주세요';
-
-  @override
   String compassSemantics(String caption) {
     return 'Kenny 방향: $caption';
   }

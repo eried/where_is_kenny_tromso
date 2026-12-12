@@ -145,10 +145,6 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
-  String get compassCalibrate =>
-      'Kompassi epävarma: liikuttele puhelinta kahdeksikon muotoisesti';
-
-  @override
   String compassSemantics(String caption) {
     return 'Suunta Kennyyn: $caption';
   }

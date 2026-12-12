@@ -46,7 +46,6 @@
   "compassStraightAhead": "Geradeaus · {direction}",
   "compassTurnRight": "{degrees}° nach rechts · {direction}",
   "compassTurnLeft": "{degrees}° nach links · {direction}",
-  "compassCalibrate": "Kompass unsicher: Handy in einer Acht schwenken",
   "compassSemantics": "Richtung zu Kenny: {caption}",
 
   "warmer": "Wärmer!",

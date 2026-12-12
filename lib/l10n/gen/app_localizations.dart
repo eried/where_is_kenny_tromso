@@ -357,12 +357,6 @@ abstract class AppLocalizations {
   /// **'Turn left {degrees}° · {direction}'**
   String compassTurnLeft(int degrees, String direction);
 
-  /// No description provided for @compassCalibrate.
-  ///
-  /// In en, this message translates to:
-  /// **'Compass unsure: wave your phone in a figure 8'**
-  String get compassCalibrate;
-
   /// No description provided for @compassSemantics.
   ///
   /// In en, this message translates to:

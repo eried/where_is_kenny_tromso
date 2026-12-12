@@ -46,7 +46,6 @@
   "compassStraightAhead": "Todo recto · {direction}",
   "compassTurnRight": "Gira {degrees}° a la derecha · {direction}",
   "compassTurnLeft": "Gira {degrees}° a la izquierda · {direction}",
-  "compassCalibrate": "Brújula imprecisa: mueve el móvil dibujando un 8",
   "compassSemantics": "Dirección hacia Kenny: {caption}",
 
   "warmer": "¡Caliente!",
