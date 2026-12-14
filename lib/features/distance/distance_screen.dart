@@ -642,9 +642,11 @@ class _DistanceScreenState extends State<DistanceScreen> {
                     onTap: _showAccuracyInfo,
                     child: Column(
                       children: [
+                        // Same 64px box as the IconButtons beside it, so the labels line up.
                         Container(
                           width: 48,
                           height: 48,
+                          margin: const EdgeInsets.all(8),
                           decoration: BoxDecoration(
                             shape: BoxShape.circle,
                             border: Border.all(color: accuracyColor, width: 2),
@@ -656,7 +658,6 @@ class _DistanceScreenState extends State<DistanceScreen> {
                             ),
                           ),
                         ),
-                        const SizedBox(height: 4),
                         Text(
                           l.accuracyLabel,
                           style: TextStyle(fontSize: 14, color: accuracyColor.withValues(alpha: 0.8)),
