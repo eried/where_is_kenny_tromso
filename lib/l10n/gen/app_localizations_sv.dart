@@ -57,6 +57,25 @@ class AppLocalizationsSv extends AppLocalizations {
       'GPS-signalen är svag. Gå till en öppen plats för bättre noggrannhet.';
 
   @override
+  String get compassTitle => 'Kompass';
+
+  @override
+  String compassAccuracy(String degrees) {
+    return 'Kompassens noggrannhet: ±$degrees°';
+  }
+
+  @override
+  String get compassAccuracyUnknown => 'Kompassens noggrannhet: okänd';
+
+  @override
+  String get compassGoodText =>
+      'Bra: pilen runt avståndet pekar rakt mot Kenny.';
+
+  @override
+  String get compassCalibrateText =>
+      'Inte exakt just nu. Rör telefonen i en åtta några gånger, en bit från bilar och metall.';
+
+  @override
   String get gotIt => 'Uppfattat';
 
   @override

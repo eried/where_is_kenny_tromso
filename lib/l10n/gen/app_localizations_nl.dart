@@ -57,6 +57,25 @@ class AppLocalizationsNl extends AppLocalizations {
       'Het GPS-signaal is zwak. Ga naar een open plek voor meer nauwkeurigheid.';
 
   @override
+  String get compassTitle => 'Kompas';
+
+  @override
+  String compassAccuracy(String degrees) {
+    return 'Nauwkeurigheid kompas: ±$degrees°';
+  }
+
+  @override
+  String get compassAccuracyUnknown => 'Nauwkeurigheid kompas: onbekend';
+
+  @override
+  String get compassGoodText =>
+      'Goed: de pijl rond de afstand wijst recht naar Kenny.';
+
+  @override
+  String get compassCalibrateText =>
+      'Nu niet nauwkeurig. Beweeg je telefoon een paar keer in een achtje, uit de buurt van auto\'s en metaal.';
+
+  @override
   String get gotIt => 'Begrepen';
 
   @override

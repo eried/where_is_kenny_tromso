@@ -17,6 +17,11 @@
   "gpsExcellentText": "GPS信号は最高です！距離はとても正確です。",
   "gpsGoodText": "GPS信号は良好です。距離に数メートルの誤差が出ることがあります。",
   "gpsPoorText": "GPS信号が弱いです。見晴らしのいい場所に移動すると精度が上がります。",
+  "compassTitle": "コンパス",
+  "compassAccuracy": "コンパスの精度：±{degrees}°",
+  "compassAccuracyUnknown": "コンパスの精度：不明",
+  "compassGoodText": "良好：距離のまわりの矢印がまっすぐ Kenny を指しています。",
+  "compassCalibrateText": "今は正確ではありません。車や金属から離れて、スマホを8の字に数回動かしてください。",
   "gotIt": "OK",
 
   "errorGpsOffTitle": "GPSがオフです",

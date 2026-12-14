@@ -17,6 +17,11 @@
   "gpsExcellentText": "Ton signal GPS est excellent ! La distance est très précise.",
   "gpsGoodText": "Le signal GPS est bon. La distance peut varier de quelques mètres.",
   "gpsPoorText": "Le signal GPS est faible. Va dans un endroit dégagé pour une meilleure précision.",
+  "compassTitle": "Boussole",
+  "compassAccuracy": "Précision de la boussole : ±{degrees}°",
+  "compassAccuracyUnknown": "Précision de la boussole : inconnue",
+  "compassGoodText": "Bien : la flèche autour de la distance pointe droit vers Kenny.",
+  "compassCalibrateText": "Pas précise pour l'instant. Fais quelques huit avec ton téléphone, loin des voitures et du métal.",
   "gotIt": "Compris",
 
   "errorGpsOffTitle": "GPS désactivé",

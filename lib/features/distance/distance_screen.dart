@@ -47,6 +47,8 @@ class _DistanceScreenState extends State<DistanceScreen> {
   final Stream<HeadingReading>? _headings = HeadingService().readings;
   final Stream<bool>? _flat = HeadingService().isFlat;
   final Stream<bool>? _turning = HeadingService().isTurning;
+  StreamSubscription<HeadingReading>? _headingSub;
+  double? _compassAccuracy;
   final HotColdTracker _hotCold = HotColdTracker();
   final FoundKennyTracker _foundTracker = FoundKennyTracker();
   Trend _trend = Trend.none;
@@ -62,10 +64,10 @@ class _DistanceScreenState extends State<DistanceScreen> {
   // Distance threshold for "too far away" (100km)
   static const double _tooFarThreshold = 100000;
 
-
   @override
   void initState() {
     super.initState();
+    _headingSub = _headings?.listen((r) => _compassAccuracy = r.accuracy, onError: (_) {});
     // Load saved settings
     _unitSystem = settingsService.unitSystem;
     _soundEnabled = settingsService.soundEnabled;
@@ -156,8 +158,7 @@ class _DistanceScreenState extends State<DistanceScreen> {
           // Update message when distance changes significantly (10% change)
           final distanceChange = (_lastMessageDistance - distance.distanceMeters).abs();
           if (_lastMessageDistance < 0 || distanceChange > _lastMessageDistance * 0.1 || distanceChange > 50) {
-            _currentMessage = DistanceMessages.getMessage(
-                distance.distanceMeters, AppLocalizations.of(context));
+            _currentMessage = DistanceMessages.getMessage(distance.distanceMeters, AppLocalizations.of(context));
             _lastMessageDistance = distance.distanceMeters;
           }
         });
@@ -168,10 +169,7 @@ class _DistanceScreenState extends State<DistanceScreen> {
           if (error is LocationError) {
             _error = error;
           } else {
-            _error = LocationError(
-              LocationErrorType.permissionDenied,
-              error.toString(),
-            );
+            _error = LocationError(LocationErrorType.permissionDenied, error.toString());
           }
           _isLoading = false;
         });
@@ -216,9 +214,7 @@ class _DistanceScreenState extends State<DistanceScreen> {
 
   void _toggleUnits() {
     setState(() {
-      _unitSystem = _unitSystem == UnitSystem.metric
-          ? UnitSystem.imperial
-          : UnitSystem.metric;
+      _unitSystem = _unitSystem == UnitSystem.metric ? UnitSystem.imperial : UnitSystem.metric;
       settingsService.unitSystem = _unitSystem;
     });
   }
@@ -247,37 +243,41 @@ class _DistanceScreenState extends State<DistanceScreen> {
               color: isGood ? Colors.green : (isMedium ? Colors.orange : Colors.red),
             ),
             const SizedBox(width: 12),
-            Text(
-              l.gpsAccuracyTitle,
-              style: const TextStyle(color: Colors.white),
-            ),
+            Text(l.gpsAccuracyTitle, style: const TextStyle(color: Colors.white)),
           ],
         ),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              l.gpsCurrentAccuracy(accuracy.toStringAsFixed(1)),
-              style: const TextStyle(color: Colors.white, fontSize: 16),
-            ),
-            const SizedBox(height: 16),
-            _buildAccuracyRow(Icons.gps_fixed, Colors.green, '< 20m', l.accuracyExcellent),
-            _buildAccuracyRow(Icons.gps_not_fixed, Colors.orange, '20-50m', l.accuracyGood),
-            _buildAccuracyRow(Icons.gps_off, Colors.red, '> 50m', l.accuracyPoor),
-            const SizedBox(height: 16),
-            Text(
-              isGood
-                  ? l.gpsExcellentText
-                  : isMedium
-                      ? l.gpsGoodText
-                      : l.gpsPoorText,
-              style: TextStyle(
-                color: Colors.white.withValues(alpha: 0.7),
-                fontSize: 14,
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                l.gpsCurrentAccuracy(accuracy.toStringAsFixed(1)),
+                style: const TextStyle(color: Colors.white, fontSize: 16),
               ),
-            ),
-          ],
+              const SizedBox(height: 16),
+              _buildAccuracyRow(Icons.gps_fixed, Colors.green, '< 20m', l.accuracyExcellent),
+              _buildAccuracyRow(Icons.gps_not_fixed, Colors.orange, '20-50m', l.accuracyGood),
+              _buildAccuracyRow(Icons.gps_off, Colors.red, '> 50m', l.accuracyPoor),
+              const SizedBox(height: 16),
+              Text(
+                isGood
+                    ? l.gpsExcellentText
+                    : isMedium
+                    ? l.gpsGoodText
+                    : l.gpsPoorText,
+                style: TextStyle(color: Colors.white.withValues(alpha: 0.7), fontSize: 14),
+              ),
+              if (_headings != null) ...[
+                const SizedBox(height: 20),
+                // Live, so the figure 8 visibly helps while the dialog is open.
+                StreamBuilder<HeadingReading>(
+                  stream: _headings,
+                  builder: (context, snap) => _buildCompassInfo(snap.data?.accuracy ?? _compassAccuracy),
+                ),
+              ],
+            ],
+          ),
         ),
         actions: [
           TextButton(
@@ -286,6 +286,34 @@ class _DistanceScreenState extends State<DistanceScreen> {
           ),
         ],
       ),
+    );
+  }
+
+  Widget _buildCompassInfo(double? accuracy) {
+    final good = accuracy != null && accuracy <= HeadingReading.preciseLimit;
+    final color = good ? Colors.green : Colors.orange;
+    return Column(
+      key: const ValueKey('compass-info'),
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Icon(Icons.explore, color: color, size: 22),
+            const SizedBox(width: 8),
+            Text(l.compassTitle, style: const TextStyle(color: Colors.white, fontSize: 18)),
+          ],
+        ),
+        const SizedBox(height: 8),
+        Text(
+          accuracy == null ? l.compassAccuracyUnknown : l.compassAccuracy(accuracy.round().toString()),
+          style: const TextStyle(color: Colors.white, fontSize: 16),
+        ),
+        const SizedBox(height: 8),
+        Text(
+          good ? l.compassGoodText : l.compassCalibrateText,
+          style: TextStyle(color: good ? Colors.white.withValues(alpha: 0.7) : Colors.orange, fontSize: 14),
+        ),
+      ],
     );
   }
 
@@ -394,6 +422,7 @@ class _DistanceScreenState extends State<DistanceScreen> {
 
   @override
   void dispose() {
+    _headingSub?.cancel();
     _distanceSubscription?.cancel();
     _locationService.dispose();
     _audioService.dispose();
@@ -407,9 +436,7 @@ class _DistanceScreenState extends State<DistanceScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color(0xFF1a1a2e),
-      body: SafeArea(
-        child: _buildBody(),
-      ),
+      body: SafeArea(child: _buildBody()),
     );
   }
 
@@ -423,11 +450,7 @@ class _DistanceScreenState extends State<DistanceScreen> {
             const SizedBox(height: 24),
             Text(
               _pickLoadingMessage(),
-              style: const TextStyle(
-                color: Colors.white70,
-                fontSize: 20,
-                fontStyle: FontStyle.italic,
-              ),
+              style: const TextStyle(color: Colors.white70, fontSize: 20, fontStyle: FontStyle.italic),
             ),
           ],
         ),
@@ -444,17 +467,12 @@ class _DistanceScreenState extends State<DistanceScreen> {
               Icon(
                 _getErrorIcon(_error!.type),
                 size: 64,
-                color: _error!.type == LocationErrorType.reducedAccuracy
-                    ? Colors.orange
-                    : Colors.red,
+                color: _error!.type == LocationErrorType.reducedAccuracy ? Colors.orange : Colors.red,
               ),
               const SizedBox(height: 16),
               Text(
                 _getErrorTitle(_error!.type),
-                style: Theme.of(context)
-                    .textTheme
-                    .headlineSmall
-                    ?.copyWith(color: Colors.white),
+                style: Theme.of(context).textTheme.headlineSmall?.copyWith(color: Colors.white),
                 textAlign: TextAlign.center,
               ),
               const SizedBox(height: 8),
@@ -483,9 +501,7 @@ class _DistanceScreenState extends State<DistanceScreen> {
                   onPressed: _startTracking,
                   icon: const Icon(Icons.refresh, size: 18),
                   label: Text(l.actionCheckAgain),
-                  style: TextButton.styleFrom(
-                    foregroundColor: Colors.white70,
-                  ),
+                  style: TextButton.styleFrom(foregroundColor: Colors.white70),
                 ),
               ],
             ],
@@ -516,21 +532,15 @@ class _DistanceScreenState extends State<DistanceScreen> {
                     child: Text(
                       l.distanceTitle,
                       textAlign: TextAlign.center,
-                      style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                            color: Colors.white70,
-                            letterSpacing: 2,
-                          ),
+                      style: Theme.of(
+                        context,
+                      ).textTheme.headlineSmall?.copyWith(color: Colors.white70, letterSpacing: 2),
                     ),
                   ),
                   IconButton(
-                    icon: Icon(
-                      Icons.info_outline,
-                      color: Colors.white.withValues(alpha: 0.6),
-                    ),
+                    icon: Icon(Icons.info_outline, color: Colors.white.withValues(alpha: 0.6)),
                     onPressed: () {
-                      Navigator.of(context).push(
-                        MaterialPageRoute(builder: (_) => const AboutScreen()),
-                      );
+                      Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AboutScreen()));
                     },
                   ),
                 ],
@@ -538,10 +548,7 @@ class _DistanceScreenState extends State<DistanceScreen> {
               const SizedBox(height: 8),
               Text(
                 'Finnlandsfjellet, Tromsø',
-                style: TextStyle(
-                  color: Colors.white.withValues(alpha: 0.4),
-                  fontSize: 14,
-                ),
+                style: TextStyle(color: Colors.white.withValues(alpha: 0.4), fontSize: 14),
               ),
               // Middle block: arrow and message keep their size, only the big
               // number shrinks when space runs out (short screens, banner ad,
@@ -550,20 +557,13 @@ class _DistanceScreenState extends State<DistanceScreen> {
                 child: LayoutBuilder(
                   builder: (context, box) {
                     // The ring wraps the number; message + badge need ~130 px.
-                    final ringDiameter =
-                        math.min(box.maxWidth - 8, box.maxHeight - 130).clamp(0.0, 340.0);
-                    final showRing = !isTooFar &&
-                        distance >= 5 &&
-                        _currentDistance != null &&
-                        ringDiameter >= 170;
+                    final ringDiameter = math.min(box.maxWidth - 8, box.maxHeight - 130).clamp(0.0, 340.0);
+                    final showRing = !isTooFar && distance >= 5 && _currentDistance != null && ringDiameter >= 170;
                     final number = FittedBox(
                       fit: BoxFit.scaleDown,
                       child: isTooFar
                           ? _buildTooFarMessage()
-                          : AnimatedDistanceDisplayFancy(
-                              distanceMeters: distance,
-                              unitSystem: _unitSystem,
-                            ),
+                          : AnimatedDistanceDisplayFancy(distanceMeters: distance, unitSystem: _unitSystem),
                     );
                     return Column(
                       mainAxisAlignment: MainAxisAlignment.center,
@@ -590,10 +590,7 @@ class _DistanceScreenState extends State<DistanceScreen> {
                             key: ValueKey(_currentMessage),
                             maxLines: 2,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                              color: Colors.white54,
-                              fontSize: 18,
-                            ),
+                            style: const TextStyle(color: Colors.white54, fontSize: 18),
                             textAlign: TextAlign.center,
                           ),
                         ),
@@ -623,18 +620,13 @@ class _DistanceScreenState extends State<DistanceScreen> {
                         onPressed: _toggleUnits,
                         iconSize: 48,
                         icon: Icon(
-                          _unitSystem == UnitSystem.metric
-                              ? Icons.straighten
-                              : Icons.square_foot,
+                          _unitSystem == UnitSystem.metric ? Icons.straighten : Icons.square_foot,
                           color: Colors.white70,
                         ),
                       ),
                       Text(
                         _unitSystem == UnitSystem.metric ? l.unitMetric : l.unitImperial,
-                        style: const TextStyle(
-                          fontSize: 14,
-                          color: Colors.white54,
-                        ),
+                        style: const TextStyle(fontSize: 14, color: Colors.white54),
                       ),
                     ],
                   ),
@@ -660,21 +652,14 @@ class _DistanceScreenState extends State<DistanceScreen> {
                           child: Center(
                             child: Text(
                               accuracy.toStringAsFixed(0),
-                              style: TextStyle(
-                                color: accuracyColor,
-                                fontSize: 16,
-                                fontWeight: FontWeight.bold,
-                              ),
+                              style: TextStyle(color: accuracyColor, fontSize: 16, fontWeight: FontWeight.bold),
                             ),
                           ),
                         ),
                         const SizedBox(height: 4),
                         Text(
                           l.accuracyLabel,
-                          style: TextStyle(
-                            fontSize: 14,
-                            color: accuracyColor.withValues(alpha: 0.8),
-                          ),
+                          style: TextStyle(fontSize: 14, color: accuracyColor.withValues(alpha: 0.8)),
                         ),
                       ],
                     ),
@@ -693,28 +678,14 @@ class _DistanceScreenState extends State<DistanceScreen> {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Icon(
-          Icons.travel_explore,
-          size: 90,
-          color: Colors.orange.withValues(alpha: 0.7),
-        ),
+        Icon(Icons.travel_explore, size: 90, color: Colors.orange.withValues(alpha: 0.7)),
         const SizedBox(height: 16),
         Text(
           l.tooFarTitle,
-          style: const TextStyle(
-            fontSize: 36,
-            fontWeight: FontWeight.bold,
-            color: Colors.white,
-          ),
+          style: const TextStyle(fontSize: 36, fontWeight: FontWeight.bold, color: Colors.white),
         ),
         const SizedBox(height: 8),
-        Text(
-          l.tooFarSubtitle,
-          style: TextStyle(
-            fontSize: 20,
-            color: Colors.white.withValues(alpha: 0.6),
-          ),
-        ),
+        Text(l.tooFarSubtitle, style: TextStyle(fontSize: 20, color: Colors.white.withValues(alpha: 0.6))),
       ],
     );
   }

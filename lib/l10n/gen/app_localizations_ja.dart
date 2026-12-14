@@ -54,6 +54,24 @@ class AppLocalizationsJa extends AppLocalizations {
   String get gpsPoorText => 'GPS信号が弱いです。見晴らしのいい場所に移動すると精度が上がります。';
 
   @override
+  String get compassTitle => 'コンパス';
+
+  @override
+  String compassAccuracy(String degrees) {
+    return 'コンパスの精度：±$degrees°';
+  }
+
+  @override
+  String get compassAccuracyUnknown => 'コンパスの精度：不明';
+
+  @override
+  String get compassGoodText => '良好：距離のまわりの矢印がまっすぐ Kenny を指しています。';
+
+  @override
+  String get compassCalibrateText =>
+      '今は正確ではありません。車や金属から離れて、スマホを8の字に数回動かしてください。';
+
+  @override
   String get gotIt => 'OK';
 
   @override

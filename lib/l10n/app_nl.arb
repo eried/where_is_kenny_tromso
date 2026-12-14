@@ -17,6 +17,11 @@
   "gpsExcellentText": "Je GPS-signaal is uitstekend! De afstanden zijn heel nauwkeurig.",
   "gpsGoodText": "Het GPS-signaal is goed. De afstand kan een paar meter afwijken.",
   "gpsPoorText": "Het GPS-signaal is zwak. Ga naar een open plek voor meer nauwkeurigheid.",
+  "compassTitle": "Kompas",
+  "compassAccuracy": "Nauwkeurigheid kompas: ±{degrees}°",
+  "compassAccuracyUnknown": "Nauwkeurigheid kompas: onbekend",
+  "compassGoodText": "Goed: de pijl rond de afstand wijst recht naar Kenny.",
+  "compassCalibrateText": "Nu niet nauwkeurig. Beweeg je telefoon een paar keer in een achtje, uit de buurt van auto's en metaal.",
   "gotIt": "Begrepen",
 
   "errorGpsOffTitle": "GPS staat uit",

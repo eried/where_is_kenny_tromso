@@ -17,6 +17,11 @@
   "gpsExcellentText": "GPS-signaalisi on erinomainen! Etäisyydet ovat hyvin tarkkoja.",
   "gpsGoodText": "GPS-signaali on hyvä. Etäisyys voi heittää muutaman metrin.",
   "gpsPoorText": "GPS-signaali on heikko. Siirry avoimelle paikalle, niin tarkkuus paranee.",
+  "compassTitle": "Kompassi",
+  "compassAccuracy": "Kompassin tarkkuus: ±{degrees}°",
+  "compassAccuracyUnknown": "Kompassin tarkkuus: tuntematon",
+  "compassGoodText": "Hyvä: etäisyyden ympärillä oleva nuoli osoittaa suoraan Kennyyn.",
+  "compassCalibrateText": "Ei juuri nyt tarkka. Liikuta puhelinta muutaman kerran kahdeksikon muotoisesti, kaukana autoista ja metallista.",
   "gotIt": "Selvä",
 
   "errorGpsOffTitle": "GPS on pois päältä",

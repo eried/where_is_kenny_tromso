@@ -17,6 +17,11 @@
   "gpsExcellentText": "GPS 信号极佳！距离读数非常准确。",
   "gpsGoodText": "GPS 信号良好。距离可能有几米误差。",
   "gpsPoorText": "GPS 信号较弱。请移动到开阔处以提高精度。",
+  "compassTitle": "指南针",
+  "compassAccuracy": "指南针精度：±{degrees}°",
+  "compassAccuracyUnknown": "指南针精度：未知",
+  "compassGoodText": "良好：距离周围的箭头直接指向 Kenny。",
+  "compassCalibrateText": "目前不够准确。请远离汽车和金属，把手机按“8”字形晃动几次。",
   "gotIt": "知道了",
 
   "errorGpsOffTitle": "GPS 已关闭",

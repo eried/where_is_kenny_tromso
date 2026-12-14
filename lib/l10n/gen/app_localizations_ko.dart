@@ -54,6 +54,24 @@ class AppLocalizationsKo extends AppLocalizations {
   String get gpsPoorText => 'GPS 신호가 약해요. 탁 트인 곳으로 이동하면 더 정확해져요.';
 
   @override
+  String get compassTitle => '나침반';
+
+  @override
+  String compassAccuracy(String degrees) {
+    return '나침반 정확도: ±$degrees°';
+  }
+
+  @override
+  String get compassAccuracyUnknown => '나침반 정확도: 알 수 없음';
+
+  @override
+  String get compassGoodText => '좋음: 거리 주변의 화살표가 Kenny를 정확히 가리켜요.';
+
+  @override
+  String get compassCalibrateText =>
+      '지금은 정확하지 않아요. 자동차와 금속에서 떨어져 휴대폰을 8자 모양으로 몇 번 움직여 주세요.';
+
+  @override
   String get gotIt => '확인';
 
   @override

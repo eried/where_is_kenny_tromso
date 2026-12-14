@@ -57,6 +57,25 @@ class AppLocalizationsNb extends AppLocalizations {
       'GPS-signalet er svakt. Prøv å gå til et åpent område for bedre nøyaktighet.';
 
   @override
+  String get compassTitle => 'Kompass';
+
+  @override
+  String compassAccuracy(String degrees) {
+    return 'Kompassnøyaktighet: ±$degrees°';
+  }
+
+  @override
+  String get compassAccuracyUnknown => 'Kompassnøyaktighet: ukjent';
+
+  @override
+  String get compassGoodText =>
+      'Bra: Pilen rundt avstanden peker rett mot Kenny.';
+
+  @override
+  String get compassCalibrateText =>
+      'Ikke presist akkurat nå. Beveg telefonen i et åttetall noen ganger, unna biler og metall.';
+
+  @override
   String get gotIt => 'Skjønner';
 
   @override

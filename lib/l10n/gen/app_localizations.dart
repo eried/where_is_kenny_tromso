@@ -201,6 +201,36 @@ abstract class AppLocalizations {
   /// **'GPS signal is weak. Try moving to an open area for better accuracy.'**
   String get gpsPoorText;
 
+  /// No description provided for @compassTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Compass'**
+  String get compassTitle;
+
+  /// No description provided for @compassAccuracy.
+  ///
+  /// In en, this message translates to:
+  /// **'Compass accuracy: ±{degrees}°'**
+  String compassAccuracy(String degrees);
+
+  /// No description provided for @compassAccuracyUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Compass accuracy: unknown'**
+  String get compassAccuracyUnknown;
+
+  /// No description provided for @compassGoodText.
+  ///
+  /// In en, this message translates to:
+  /// **'Good: the arrow around the distance points straight to Kenny.'**
+  String get compassGoodText;
+
+  /// No description provided for @compassCalibrateText.
+  ///
+  /// In en, this message translates to:
+  /// **'Not precise right now. Move your phone in a figure 8 a few times, away from cars and metal.'**
+  String get compassCalibrateText;
+
   /// No description provided for @gotIt.
   ///
   /// In en, this message translates to:

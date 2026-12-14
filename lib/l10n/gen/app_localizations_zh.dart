@@ -54,6 +54,23 @@ class AppLocalizationsZh extends AppLocalizations {
   String get gpsPoorText => 'GPS 信号较弱。请移动到开阔处以提高精度。';
 
   @override
+  String get compassTitle => '指南针';
+
+  @override
+  String compassAccuracy(String degrees) {
+    return '指南针精度：±$degrees°';
+  }
+
+  @override
+  String get compassAccuracyUnknown => '指南针精度：未知';
+
+  @override
+  String get compassGoodText => '良好：距离周围的箭头直接指向 Kenny。';
+
+  @override
+  String get compassCalibrateText => '目前不够准确。请远离汽车和金属，把手机按“8”字形晃动几次。';
+
+  @override
   String get gotIt => '知道了';
 
   @override

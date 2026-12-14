@@ -57,6 +57,25 @@ class AppLocalizationsFi extends AppLocalizations {
       'GPS-signaali on heikko. Siirry avoimelle paikalle, niin tarkkuus paranee.';
 
   @override
+  String get compassTitle => 'Kompassi';
+
+  @override
+  String compassAccuracy(String degrees) {
+    return 'Kompassin tarkkuus: ±$degrees°';
+  }
+
+  @override
+  String get compassAccuracyUnknown => 'Kompassin tarkkuus: tuntematon';
+
+  @override
+  String get compassGoodText =>
+      'Hyvä: etäisyyden ympärillä oleva nuoli osoittaa suoraan Kennyyn.';
+
+  @override
+  String get compassCalibrateText =>
+      'Ei juuri nyt tarkka. Liikuta puhelinta muutaman kerran kahdeksikon muotoisesti, kaukana autoista ja metallista.';
+
+  @override
   String get gotIt => 'Selvä';
 
   @override

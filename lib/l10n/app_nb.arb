@@ -17,6 +17,11 @@
   "gpsExcellentText": "GPS-signalet ditt er utmerket! Avstanden er svært nøyaktig.",
   "gpsGoodText": "GPS-signalet er godt. Avstanden kan avvike med noen meter.",
   "gpsPoorText": "GPS-signalet er svakt. Prøv å gå til et åpent område for bedre nøyaktighet.",
+  "compassTitle": "Kompass",
+  "compassAccuracy": "Kompassnøyaktighet: ±{degrees}°",
+  "compassAccuracyUnknown": "Kompassnøyaktighet: ukjent",
+  "compassGoodText": "Bra: Pilen rundt avstanden peker rett mot Kenny.",
+  "compassCalibrateText": "Ikke presist akkurat nå. Beveg telefonen i et åttetall noen ganger, unna biler og metall.",
   "gotIt": "Skjønner",
 
   "errorGpsOffTitle": "GPS er av",

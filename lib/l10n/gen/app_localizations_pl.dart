@@ -57,6 +57,25 @@ class AppLocalizationsPl extends AppLocalizations {
       'Sygnał GPS jest słaby. Przejdź na otwarty teren, aby poprawić dokładność.';
 
   @override
+  String get compassTitle => 'Kompas';
+
+  @override
+  String compassAccuracy(String degrees) {
+    return 'Dokładność kompasu: ±$degrees°';
+  }
+
+  @override
+  String get compassAccuracyUnknown => 'Dokładność kompasu: nieznana';
+
+  @override
+  String get compassGoodText =>
+      'Dobrze: strzałka wokół odległości wskazuje prosto na Kenny\'ego.';
+
+  @override
+  String get compassCalibrateText =>
+      'Teraz niedokładny. Porusz telefonem kilka razy po ósemce, z dala od samochodów i metalu.';
+
+  @override
   String get gotIt => 'Jasne';
 
   @override

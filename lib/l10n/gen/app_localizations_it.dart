@@ -57,6 +57,25 @@ class AppLocalizationsIt extends AppLocalizations {
       'Il segnale GPS è debole. Spostati in un\'area aperta per una maggiore precisione.';
 
   @override
+  String get compassTitle => 'Bussola';
+
+  @override
+  String compassAccuracy(String degrees) {
+    return 'Precisione della bussola: ±$degrees°';
+  }
+
+  @override
+  String get compassAccuracyUnknown => 'Precisione della bussola: sconosciuta';
+
+  @override
+  String get compassGoodText =>
+      'Bene: la freccia intorno alla distanza punta dritta a Kenny.';
+
+  @override
+  String get compassCalibrateText =>
+      'Ora non è precisa. Muovi il telefono disegnando un otto qualche volta, lontano da auto e metallo.';
+
+  @override
   String get gotIt => 'Ok, capito';
 
   @override

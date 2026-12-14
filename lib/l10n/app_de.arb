@@ -17,6 +17,11 @@
   "gpsExcellentText": "Dein GPS-Signal ist hervorragend! Die Entfernung ist sehr genau.",
   "gpsGoodText": "Das GPS-Signal ist gut. Die Entfernung kann um ein paar Meter abweichen.",
   "gpsPoorText": "Das GPS-Signal ist schwach. Geh am besten ins Freie, um die Genauigkeit zu verbessern.",
+  "compassTitle": "Kompass",
+  "compassAccuracy": "Kompassgenauigkeit: ±{degrees}°",
+  "compassAccuracyUnknown": "Kompassgenauigkeit: unbekannt",
+  "compassGoodText": "Gut: Der Pfeil um die Entfernung zeigt direkt zu Kenny.",
+  "compassCalibrateText": "Gerade nicht genau. Bewege dein Handy ein paarmal in Form einer Acht, weg von Autos und Metall.",
   "gotIt": "Alles klar",
 
   "errorGpsOffTitle": "GPS ist aus",

@@ -19,6 +19,12 @@
   "gpsExcellentText": "Your GPS signal is excellent! Distance readings are very accurate.",
   "gpsGoodText": "GPS signal is good. Distance may vary by a few meters.",
   "gpsPoorText": "GPS signal is weak. Try moving to an open area for better accuracy.",
+  "compassTitle": "Compass",
+  "compassAccuracy": "Compass accuracy: ±{degrees}°",
+  "compassAccuracyUnknown": "Compass accuracy: unknown",
+  "compassGoodText": "Good: the arrow around the distance points straight to Kenny.",
+  "compassCalibrateText": "Not precise right now. Move your phone in a figure 8 a few times, away from cars and metal.",
+  "@compassAccuracy": {"placeholders": {"degrees": {"type": "String"}}},
   "gotIt": "Got it",
 
   "errorGpsOffTitle": "GPS is Off",

@@ -17,6 +17,11 @@
   "gpsExcellentText": "¡Tu señal GPS es excelente! La distancia es muy precisa.",
   "gpsGoodText": "La señal GPS es buena. La distancia puede variar unos metros.",
   "gpsPoorText": "La señal GPS es débil. Prueba en un lugar despejado para mejorar la precisión.",
+  "compassTitle": "Brújula",
+  "compassAccuracy": "Precisión de la brújula: ±{degrees}°",
+  "compassAccuracyUnknown": "Precisión de la brújula: desconocida",
+  "compassGoodText": "Bien: la flecha alrededor de la distancia apunta directa a Kenny.",
+  "compassCalibrateText": "Ahora mismo no es precisa. Mueve el móvil dibujando un ocho varias veces, lejos de coches y metal.",
   "gotIt": "Entendido",
 
   "errorGpsOffTitle": "GPS desactivado",
