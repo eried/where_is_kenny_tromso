@@ -54,7 +54,7 @@ tromsø,tromso,norway,statue,sculpture,hike,finnlandsfjellet,compass,treasure hu
 | Support URL | `https://ried.cl` |
 | Marketing URL | `https://ried.cl` (app-ads.txt lives there) |
 | Copyright | `2026 Erwin Ried` |
-| Version / build | 1.1.1, build 28 |
+| Version / build | 1.1.1, build 29 |
 
 ## 3. Privacy policy (sidebar → App Privacy)
 
@@ -118,7 +118,7 @@ The version page hides them: in "Product Page Information" open the **Header and
 
 ## 9. Submit
 
-Attach build 28 under "Build", Save, **Add for Review**, then **Submit to App Review**.
+Attach build 29 under "Build", Save, **Add for Review**, then **Submit to App Review**.
 After approval: AdMob → Apps → iOS row → **Add store** → pick the App Store listing.
 
 ## 10. Localizations (added for 1.1.1)
