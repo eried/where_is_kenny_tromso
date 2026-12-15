@@ -609,63 +609,77 @@ class _DistanceScreenState extends State<DistanceScreen> {
                   height: _bannerAd!.size.height.toDouble(),
                   child: AdWidget(ad: _bannerAd!),
                 ),
-              // Controls
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  // Unit toggle
-                  Column(
-                    children: [
-                      IconButton(
-                        onPressed: _toggleUnits,
-                        iconSize: 48,
-                        icon: Icon(
-                          _unitSystem == UnitSystem.metric ? Icons.straighten : Icons.square_foot,
-                          color: Colors.white70,
-                        ),
-                      ),
-                      Text(
-                        _unitSystem == UnitSystem.metric ? l.unitMetric : l.unitImperial,
-                        style: const TextStyle(fontSize: 14, color: Colors.white54),
-                      ),
-                    ],
-                  ),
-                  // Proximity beeper
-                  ProximityBeeperToggle(
-                    audioService: _audioService,
-                    distanceMeters: distance,
-                    initialEnabled: _soundEnabled,
-                    onToggled: _onSoundToggled,
-                  ),
-                  // Accuracy indicator (tappable)
-                  GestureDetector(
-                    onTap: _showAccuracyInfo,
-                    child: Column(
-                      children: [
-                        // Same 64px box as the IconButtons beside it, so the labels line up.
-                        Container(
-                          width: 48,
-                          height: 48,
-                          margin: const EdgeInsets.all(8),
-                          decoration: BoxDecoration(
-                            shape: BoxShape.circle,
-                            border: Border.all(color: accuracyColor, width: 2),
-                          ),
-                          child: Center(
-                            child: Text(
-                              accuracy.toStringAsFixed(0),
-                              style: TextStyle(color: accuracyColor, fontSize: 16, fontWeight: FontWeight.bold),
+              // Controls: three equal-width slots so each icon sits at the
+              // centre of its third, whatever the label width. Kept faded so
+              // they don't compete with the distance.
+              Opacity(
+                opacity: 0.6,
+                child: Row(
+                  children: [
+                    // Unit toggle
+                    Expanded(
+                      child: Column(
+                        children: [
+                          IconButton(
+                            onPressed: _toggleUnits,
+                            iconSize: 48,
+                            icon: Icon(
+                              _unitSystem == UnitSystem.metric ? Icons.straighten : Icons.square_foot,
+                              color: Colors.white70,
                             ),
                           ),
-                        ),
-                        Text(
-                          l.accuracyLabel,
-                          style: TextStyle(fontSize: 14, color: accuracyColor.withValues(alpha: 0.8)),
-                        ),
-                      ],
+                          Text(
+                            _unitSystem == UnitSystem.metric ? l.unitMetric : l.unitImperial,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(fontSize: 14, color: Colors.white54),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                ],
+                    // Proximity beeper
+                    Expanded(
+                      child: ProximityBeeperToggle(
+                        audioService: _audioService,
+                        distanceMeters: distance,
+                        initialEnabled: _soundEnabled,
+                        onToggled: _onSoundToggled,
+                      ),
+                    ),
+                    // Accuracy indicator (tappable)
+                    Expanded(
+                      child: GestureDetector(
+                        onTap: _showAccuracyInfo,
+                        child: Column(
+                          children: [
+                            // Same 64px box as the IconButtons beside it, so the labels line up.
+                            Container(
+                              width: 48,
+                              height: 48,
+                              margin: const EdgeInsets.all(8),
+                              decoration: BoxDecoration(
+                                shape: BoxShape.circle,
+                                border: Border.all(color: accuracyColor, width: 2),
+                              ),
+                              child: Center(
+                                child: Text(
+                                  accuracy.toStringAsFixed(0),
+                                  style: TextStyle(color: accuracyColor, fontSize: 16, fontWeight: FontWeight.bold),
+                                ),
+                              ),
+                            ),
+                            Text(
+                              l.accuracyLabel,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(fontSize: 14, color: accuracyColor.withValues(alpha: 0.8)),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
               ),
               const SizedBox(height: 40),
             ],

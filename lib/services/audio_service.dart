@@ -166,6 +166,25 @@ class AudioService {
     }
   }
 
+  /// Soundboard tap: stops the sound if it is still playing, otherwise plays it.
+  Future<void> toggleSound(String soundId, String assetPath) async {
+    final active = _activePlayers[soundId];
+    if (active != null && active.isNotEmpty) {
+      final players = List<AudioPlayer>.of(active);
+      active.clear();
+      _lastPlayTime.remove(soundId); // so the next tap plays right away
+      debugPrint('Sound $soundId stopped by a second tap');
+      for (final player in players) {
+        try {
+          await player.stop();
+        } catch (_) {}
+        await player.dispose();
+      }
+      return;
+    }
+    await playSound(soundId, assetPath);
+  }
+
   /// Play a sound directly from asset path
   Future<void> playSoundFromAsset(String assetPath) async {
     final player = AudioPlayer();

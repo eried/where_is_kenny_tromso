@@ -487,6 +487,12 @@ class _ModelViewerScreenState extends State<ModelViewerScreen> {
                                               if (obj.material.color && obj.material.color.setRGB) {
                                                 obj.material.color.setRGB(0, 0.9, 1);
                                               }
+                                              // Self-lit so the lines stay cyan whatever the
+                                              // environment lighting (they rendered black on iPhone).
+                                              if (obj.material.emissive && obj.material.emissive.setRGB) {
+                                                obj.material.emissive.setRGB(0, 0.9, 1);
+                                              }
+                                              if ('metalness' in obj.material) obj.material.metalness = 0;
                                               applied = true;
                                             }
                                           });

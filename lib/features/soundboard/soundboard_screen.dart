@@ -92,8 +92,8 @@ class _SoundboardScreenState extends State<SoundboardScreen> {
   }
 
   Future<void> _playSound(SoundItem sound, int index) async {
-    // Use AudioService which supports multiple simultaneous sounds
-    await _audioService.playSound(sound.id, 'sounds/${sound.file}');
+    // Tapping a sound that is still playing stops it.
+    await _audioService.toggleSound(sound.id, 'sounds/${sound.file}');
   }
 
   @override

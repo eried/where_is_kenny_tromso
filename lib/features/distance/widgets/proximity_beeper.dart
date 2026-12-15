@@ -91,8 +91,10 @@ class _ProximityBeeperToggleState extends State<ProximityBeeperToggle> {
         ),
         Text(
           _isEnabled ? AppLocalizations.of(context).soundOn : AppLocalizations.of(context).soundOff,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
           style: TextStyle(
-            fontSize: 12,
+            fontSize: 14,
             color: _isEnabled ? Colors.orange : Colors.grey,
           ),
         ),
