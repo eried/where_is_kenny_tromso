@@ -515,176 +515,188 @@ class _DistanceScreenState extends State<DistanceScreen> {
     final accuracy = _currentDistance?.accuracy ?? 0;
     final accuracyColor = accuracy < 20 ? Colors.green : (accuracy < 50 ? Colors.orange : Colors.red);
 
-    return Center(
-      child: ConstrainedBox(
-        constraints: const BoxConstraints(maxWidth: 500),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24),
-          child: Column(
-            children: [
-              const SizedBox(height: 40),
-              // Header with info button
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  const SizedBox(width: 48),
-                  Expanded(
-                    child: Text(
-                      l.distanceTitle,
-                      textAlign: TextAlign.center,
-                      style: Theme.of(
-                        context,
-                      ).textTheme.headlineSmall?.copyWith(color: Colors.white70, letterSpacing: 2),
-                    ),
-                  ),
-                  IconButton(
-                    icon: Icon(Icons.info_outline, color: Colors.white.withValues(alpha: 0.6)),
-                    onPressed: () {
-                      Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AboutScreen()));
-                    },
-                  ),
-                ],
-              ),
-              const SizedBox(height: 8),
-              Text(
-                'Finnlandsfjellet, Tromsø',
-                style: TextStyle(color: Colors.white.withValues(alpha: 0.4), fontSize: 14),
-              ),
-              // Middle block: arrow and message keep their size, only the big
-              // number shrinks when space runs out (short screens, banner ad,
-              // number grows near Kenny).
-              Expanded(
-                child: LayoutBuilder(
-                  builder: (context, box) {
-                    // The ring wraps the number; message + badge need ~130 px.
-                    final ringDiameter = math.min(box.maxWidth - 8, box.maxHeight - 130).clamp(0.0, 340.0);
-                    final showRing = !isTooFar && distance >= 5 && _currentDistance != null && ringDiameter >= 170;
-                    final number = FittedBox(
-                      fit: BoxFit.scaleDown,
-                      child: isTooFar
-                          ? _buildTooFarMessage()
-                          : AnimatedDistanceDisplayFancy(distanceMeters: distance, unitSystem: _unitSystem),
-                    );
-                    return Column(
+    return Column(
+      children: [
+        Expanded(
+          child: Center(
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 500),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 24),
+                child: Column(
+                  children: [
+                    const SizedBox(height: 40),
+                    // Header with info button
+                    Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        // Main distance display (inside the compass ring when
-                        // there is room) or the "too far" message.
-                        if (showRing)
-                          CompassRing(
-                            bearingToKenny: _currentDistance!.bearingToKenny,
-                            diameter: ringDiameter,
-                            headings: _headings,
-                            flat: _flat,
-                            turning: _turning,
-                            child: number,
-                          )
-                        else
-                          Flexible(child: number),
-                        const SizedBox(height: 16),
-                        // Direction indicator with random message
-                        AnimatedSwitcher(
-                          duration: const Duration(milliseconds: 300),
+                        const SizedBox(width: 48),
+                        Expanded(
                           child: Text(
-                            _currentMessage,
-                            key: ValueKey(_currentMessage),
-                            maxLines: 2,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(color: Colors.white54, fontSize: 18),
+                            l.distanceTitle,
                             textAlign: TextAlign.center,
+                            style: Theme.of(
+                              context,
+                            ).textTheme.headlineSmall?.copyWith(color: Colors.white70, letterSpacing: 2),
                           ),
                         ),
-                        const SizedBox(height: 8),
-                        HotColdBadge(trend: _trend),
-                        const SizedBox(height: 8),
+                        IconButton(
+                          icon: Icon(Icons.info_outline, color: Colors.white.withValues(alpha: 0.6)),
+                          onPressed: () {
+                            Navigator.of(context).push(MaterialPageRoute(builder: (_) => const AboutScreen()));
+                          },
+                        ),
                       ],
-                    );
-                  },
-                ),
-              ),
-              // Ad banner (only shown after 30 seconds and not on first open)
-              if (_showAd && _bannerAd != null && !_celebrating)
-                Container(
-                  margin: const EdgeInsets.only(bottom: 16),
-                  height: _bannerAd!.size.height.toDouble(),
-                  child: AdWidget(ad: _bannerAd!),
-                ),
-              // Controls: three equal-width slots so each icon sits at the
-              // centre of its third, whatever the label width. Kept faded so
-              // they don't compete with the distance.
-              Opacity(
-                opacity: 0.6,
-                child: Row(
-                  children: [
-                    // Unit toggle
-                    Expanded(
-                      child: Column(
-                        children: [
-                          IconButton(
-                            onPressed: _toggleUnits,
-                            iconSize: 48,
-                            icon: Icon(
-                              _unitSystem == UnitSystem.metric ? Icons.straighten : Icons.square_foot,
-                              color: Colors.white70,
-                            ),
-                          ),
-                          Text(
-                            _unitSystem == UnitSystem.metric ? l.unitMetric : l.unitImperial,
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(fontSize: 14, color: Colors.white54),
-                          ),
-                        ],
-                      ),
                     ),
-                    // Proximity beeper
-                    Expanded(
-                      child: ProximityBeeperToggle(
-                        audioService: _audioService,
-                        distanceMeters: distance,
-                        initialEnabled: _soundEnabled,
-                        onToggled: _onSoundToggled,
-                      ),
+                    const SizedBox(height: 8),
+                    Text(
+                      'Finnlandsfjellet, Tromsø',
+                      style: TextStyle(color: Colors.white.withValues(alpha: 0.4), fontSize: 14),
                     ),
-                    // Accuracy indicator (tappable)
+                    // Middle block: arrow and message keep their size, only the big
+                    // number shrinks when space runs out (short screens, banner ad,
+                    // number grows near Kenny).
                     Expanded(
-                      child: GestureDetector(
-                        onTap: _showAccuracyInfo,
-                        child: Column(
-                          children: [
-                            // Same 64px box as the IconButtons beside it, so the labels line up.
-                            Container(
-                              width: 48,
-                              height: 48,
-                              margin: const EdgeInsets.all(8),
-                              decoration: BoxDecoration(
-                                shape: BoxShape.circle,
-                                border: Border.all(color: accuracyColor, width: 2),
-                              ),
-                              child: Center(
+                      child: LayoutBuilder(
+                        builder: (context, box) {
+                          // The ring wraps the number; message + badge need ~130 px.
+                          final ringDiameter = math.min(box.maxWidth - 8, box.maxHeight - 130).clamp(0.0, 340.0);
+                          final showRing =
+                              !isTooFar && distance >= 5 && _currentDistance != null && ringDiameter >= 170;
+                          final number = FittedBox(
+                            fit: BoxFit.scaleDown,
+                            child: isTooFar
+                                ? _buildTooFarMessage()
+                                : AnimatedDistanceDisplayFancy(distanceMeters: distance, unitSystem: _unitSystem),
+                          );
+                          return Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              // Main distance display (inside the compass ring when
+                              // there is room) or the "too far" message.
+                              if (showRing)
+                                CompassRing(
+                                  bearingToKenny: _currentDistance!.bearingToKenny,
+                                  diameter: ringDiameter,
+                                  headings: _headings,
+                                  flat: _flat,
+                                  turning: _turning,
+                                  child: number,
+                                )
+                              else
+                                Flexible(child: number),
+                              const SizedBox(height: 16),
+                              // Direction indicator with random message
+                              AnimatedSwitcher(
+                                duration: const Duration(milliseconds: 300),
                                 child: Text(
-                                  accuracy.toStringAsFixed(0),
-                                  style: TextStyle(color: accuracyColor, fontSize: 16, fontWeight: FontWeight.bold),
+                                  _currentMessage,
+                                  key: ValueKey(_currentMessage),
+                                  maxLines: 2,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: const TextStyle(color: Colors.white54, fontSize: 18),
+                                  textAlign: TextAlign.center,
                                 ),
                               ),
-                            ),
-                            Text(
-                              l.accuracyLabel,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: TextStyle(fontSize: 14, color: accuracyColor.withValues(alpha: 0.8)),
-                            ),
-                          ],
-                        ),
+                              const SizedBox(height: 8),
+                              HotColdBadge(trend: _trend),
+                              const SizedBox(height: 8),
+                            ],
+                          );
+                        },
                       ),
                     ),
+                    // Ad banner (only shown after 30 seconds and not on first open)
+                    if (_showAd && _bannerAd != null && !_celebrating)
+                      Container(
+                        margin: const EdgeInsets.only(bottom: 16),
+                        height: _bannerAd!.size.height.toDouble(),
+                        child: AdWidget(ad: _bannerAd!),
+                      ),
                   ],
                 ),
               ),
-              const SizedBox(height: 40),
-            ],
+            ),
           ),
         ),
+        // Controls: full screen width (outside the page padding and the
+        // 500px column) in three equal slots, so each icon sits right above
+        // its tab in the bar below. Faded so they don't compete with the
+        // distance.
+        _controls(l, distance, accuracy, accuracyColor),
+        const SizedBox(height: 40),
+      ],
+    );
+  }
+
+  Widget _controls(AppLocalizations l, double distance, double accuracy, Color accuracyColor) {
+    return Opacity(
+      opacity: 0.6,
+      child: Row(
+        children: [
+          // Unit toggle
+          Expanded(
+            child: Column(
+              children: [
+                IconButton(
+                  onPressed: _toggleUnits,
+                  iconSize: 48,
+                  icon: Icon(
+                    _unitSystem == UnitSystem.metric ? Icons.straighten : Icons.square_foot,
+                    color: Colors.white70,
+                  ),
+                ),
+                Text(
+                  _unitSystem == UnitSystem.metric ? l.unitMetric : l.unitImperial,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: const TextStyle(fontSize: 14, color: Colors.white54),
+                ),
+              ],
+            ),
+          ),
+          // Proximity beeper
+          Expanded(
+            child: ProximityBeeperToggle(
+              audioService: _audioService,
+              distanceMeters: distance,
+              initialEnabled: _soundEnabled,
+              onToggled: _onSoundToggled,
+            ),
+          ),
+          // Accuracy indicator (tappable)
+          Expanded(
+            child: GestureDetector(
+              onTap: _showAccuracyInfo,
+              child: Column(
+                children: [
+                  // Same 64px box as the IconButtons beside it, so the labels line up.
+                  Container(
+                    width: 48,
+                    height: 48,
+                    margin: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                      shape: BoxShape.circle,
+                      border: Border.all(color: accuracyColor, width: 2),
+                    ),
+                    child: Center(
+                      child: Text(
+                        accuracy.toStringAsFixed(0),
+                        style: TextStyle(color: accuracyColor, fontSize: 16, fontWeight: FontWeight.bold),
+                      ),
+                    ),
+                  ),
+                  Text(
+                    l.accuracyLabel,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(fontSize: 14, color: accuracyColor.withValues(alpha: 0.8)),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
