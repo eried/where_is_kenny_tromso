@@ -14,9 +14,9 @@ Translations of the description can come from `store/listing/*.txt` (same text a
 | Subtitle (30) | `Find Tromsø's Kenny sculpture` |
 | Primary category | Travel |
 | Secondary category | Entertainment |
-| Content rights | "Does your app contain, show, or access third-party content?" → **Yes**, and confirm you have the rights (see section 7 first) |
+| Content rights | Answered **No** by the developer (Dec 2026) |
 
-## 2. Version page (Distribution → iOS App 1.1.0)
+## 2. Version page (Distribution → iOS App 1.1.1)
 
 **Promotional text (170):**
 ```
@@ -51,10 +51,10 @@ tromsø,tromso,norway,statue,sculpture,hike,finnlandsfjellet,compass,treasure hu
 
 | Field | Value |
 |---|---|
-| Support URL | `https://github.com/eried/where_is_kenny_tromso` |
-| Marketing URL | (empty) |
+| Support URL | `https://ried.cl` |
+| Marketing URL | `https://ried.cl` (app-ads.txt lives there) |
 | Copyright | `2026 Erwin Ried` |
-| Version / build | 1.1.0, build 22 (once uploaded) |
+| Version / build | 1.1.1, build 28 |
 
 ## 3. Privacy policy (sidebar → App Privacy)
 
@@ -84,11 +84,11 @@ Answer **None** everywhere except:
 - Profanity or Crude Humor → **Infrequent/Mild** (soundboard clips such as "bastards")
 - Cartoon or Fantasy Violence → **Infrequent/Mild** ("they killed Kenny")
 
-Expected result: **12+**. Also: unrestricted web access No, gambling No, user-generated content No.
+Result (Dec 2026): **9+** globally (12+ in Vietnam and Korea). Advertising = Yes in step 1. Also: unrestricted web access No, gambling No, user-generated content No.
 
 ## 6. Pricing and availability (sidebar → Pricing and Availability)
 
-Price: **Free (0)**. Availability: all countries.
+Price: **Free (0)**. Availability: 174 countries, all except **China mainland**.
 
 ## 7. App Review Information (version page, bottom)
 
@@ -110,9 +110,21 @@ Location is used only while the app is open, only on the device, and never sent 
 This is an independent, unofficial fan project about the sculpture. It is not affiliated with, sponsored or endorsed by South Park Studios, Comedy Central or Paramount.
 ```
 
-**Risk, decide before submitting:** guideline 5.2 (intellectual property). The disclaimer helps with "is this official?", but it does not give rights to the show's audio. `assets/sounds/` holds clips from the show (intro theme, "Oh my God, they killed Kenny" and others). If Apple asks for proof of permission and there is none, the usual fixes are: remove the soundboard on iOS, or replace the clips with original recordings. The sculpture, 3D model and finder do not have this problem.
+**Content rights:** the sounds in `assets/sounds/` are the developer's own AI-made sound-alikes, not audio copied from the show. The app still shows a third-party character (Kenny's name and look), but the developer answered Content Rights "No". If Apple raises guideline 5.2 anyway, explain the sounds are original and the app documents a real sculpture; the fallback is hiding the Sounds tab on iOS.
 
-## 8. Submit
+## 8. Screenshots
 
-Attach build 22 under "Build", Save, **Add for Review**, then **Submit to App Review**.
+The version page hides them: in "Product Page Information" open the **Header and Search Results ⌄** dropdown → **App Previews and Screenshots**. Required sets: **iPhone with Dynamic Island (medium display)**, 1206x2622 (`store/screenshots/ios/iphone-medium`, from the iPhone 17 Pro simulator), and **iPad 13"** (`store/screenshots/ios/ipad`). Don't use "Add for Review" on single assets in Asset Library: that puts them in a separate submission and blocks the version.
+
+## 9. Submit
+
+Attach build 28 under "Build", Save, **Add for Review**, then **Submit to App Review**.
 After approval: AdMob → Apps → iOS row → **Add store** → pick the App Store listing.
+
+## 10. Localizations (added for 1.1.1)
+
+12 languages besides English (German, Spanish (Spain), Finnish, French, Italian, Japanese, Korean, Dutch, Norwegian, Polish, Swedish, Chinese (Simplified)):
+- App Information: name `Where Is Kenny` and a translated subtitle (max 30 chars).
+- Version page: description = FULL, promotional text = SHORT from `store/listing/<locale>.txt`; English keywords; Support and Marketing URL `https://ried.cl`.
+- App Privacy: the privacy policy URL has to be set per language (Edit dialog, language switch inside it).
+Screenshots fall back to the English ones.
