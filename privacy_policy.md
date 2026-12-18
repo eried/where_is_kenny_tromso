@@ -40,4 +40,4 @@ The app is not directed at children under 13, and we do not knowingly collect pe
 We may update this policy from time to time. The "Last updated" date above shows the latest version.
 
 ## Contact
-Questions about this policy: erwinried@gmail.com
+Questions about this policy: erwinried (at) gmail (dot) com
